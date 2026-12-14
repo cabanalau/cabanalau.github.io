@@ -50,7 +50,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .hab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--lu-linea)}
 .hab>div{padding:24px 20px 24px 0;border-bottom:1px solid var(--lu-linea)}
 .hab>div+div{padding-left:20px;border-left:1px solid var(--lu-linea)}
-.hab b{display:block;font:400 32px/1 var(--lu-serif);color:var(--lu-cielo-texto);margin-bottom:12px}
+.hab b{display:block;font:600 30px/1 var(--lu-sans);color:var(--lu-cielo-texto);margin-bottom:12px}
 .hab ul{margin:10px 0 0;padding-left:16px;font-size:14px}
 @media(max-width:1000px){.hab{grid-template-columns:repeat(2,minmax(0,1fr))}.hab>div+div{border-left:0;padding-left:0}.hab>div:nth-child(even){padding-left:20px;border-left:1px solid var(--lu-linea)}}
 @media(max-width:520px){.hab{grid-template-columns:1fr}.hab>div:nth-child(even){padding-left:0;border-left:0}}
@@ -83,7 +83,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(max-width:900px){.portal{grid-template-columns:1fr}}
 .pasos{list-style:none;padding:0;margin:20px 0;counter-reset:p}
 .pasos li{counter-increment:p;padding:14px 0 14px 44px;position:relative;border-bottom:1px solid var(--lu-linea);font-size:15px}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:10px;font:400 24px/1 var(--lu-serif);color:var(--lu-cielo-texto)}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:10px;font:600 22px/1 var(--lu-sans);color:var(--lu-cielo-texto)}
 .v-video{width:100%;height:100%;object-fit:contain;background:#fff}
 footer{border-top:1px solid var(--lu-linea);padding-block:56px}
 footer .cols{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px;align-items:start}
@@ -289,7 +289,7 @@ footer p{margin:0 0 8px;font-size:15px}
 // API pública de La U (Apps Script). En el sitio publicado, fechas y precios salen de aquí.
 const API = 'https://script.google.com/macros/s/AKfycbxMJbzKh3USrmrs51x-LIJsRnAMNGSwkR2JyJ42wc_EMAVT3-bfJha5aFVVtDlry3uv4g/exec';
 // Las solicitudes en línea solo se envían cuando Andrés lo autorice.
-const SOLICITUDES_ACTIVAS = false;
+const SOLICITUDES_ACTIVAS = true;
 const WA = '573117814920';
 
 const T = window.LaUTarifas || null; // solo para la vista previa sin conexión

@@ -1,7 +1,7 @@
 /* =========================================================
    La U · Sistema de diseño · v2 (diciembre 2026)
    Paleta: blanco, azul cielo, arena clara, gris pizarra.
-   Tipos: Bodoni Moda (títulos, logo) + Inter (todo lo funcional).
+   Tipos: Bodoni Moda solo en el logo y el nombre de la portada; Inter en todo lo demás (pedido de Andrés, 14-dic: más legible).
    Fuentes: <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
    Todas las clases llevan el prefijo lu- para no chocar con estilos existentes.
    ========================================================= */
@@ -64,16 +64,16 @@
 /* ---------- Tipografía ---------- */
 .lu-logo{font-family:var(--lu-serif);font-optical-sizing:auto;font-weight:400;letter-spacing:-.01em;line-height:1;color:inherit;text-decoration:none;white-space:nowrap}
 .lu-hero-t{font:400 var(--lu-t-hero)/.95 var(--lu-serif);letter-spacing:-.02em;margin:0}
-.lu-h1{font:400 var(--lu-t-h1)/1.05 var(--lu-serif);letter-spacing:-.01em;color:var(--lu-tinta);margin:0}
-.lu-h2{font:400 var(--lu-t-h2)/1.1 var(--lu-serif);color:var(--lu-tinta);margin:0}
-.lu-h3{font:400 var(--lu-t-h3)/1.25 var(--lu-serif);color:var(--lu-tinta);margin:0}
+.lu-h1{font:600 var(--lu-t-h1)/1.05 var(--lu-sans);letter-spacing:-.02em;color:var(--lu-tinta);margin:0}
+.lu-h2{font:600 var(--lu-t-h2)/1.1 var(--lu-sans);color:var(--lu-tinta);margin:0}
+.lu-h3{font:600 var(--lu-t-h3)/1.25 var(--lu-sans);color:var(--lu-tinta);margin:0}
 .lu-lead{font-size:var(--lu-t-lead);line-height:1.6;color:var(--lu-pizarra);max-width:56ch}
 .lu-p{max-width:65ch;margin:0 0 1em}
 .lu-nota{font-size:var(--lu-t-small);color:var(--lu-suave);line-height:1.5}
 .lu-etiqueta{font:500 var(--lu-t-micro)/1.3 var(--lu-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--lu-suave)}
 .lu-legal{font-size:13px;line-height:1.55;color:var(--lu-suave)}
 .lu-cifra{font:500 var(--lu-t-body)/1.3 var(--lu-sans);font-variant-numeric:tabular-nums;color:var(--lu-tinta)}
-.lu-total{font:400 clamp(32px,4vw,44px)/1.05 var(--lu-serif);font-variant-numeric:lining-nums;color:var(--lu-tinta)}
+.lu-total{font:600 clamp(32px,4vw,44px)/1.05 var(--lu-sans);font-variant-numeric:lining-nums;color:var(--lu-tinta)}
 .lu-a{color:var(--lu-tinta);text-decoration:underline;text-decoration-color:var(--lu-cielo-borde);text-underline-offset:4px;text-decoration-thickness:1px}
 .lu-a:hover{text-decoration-color:var(--lu-tinta)}
 
@@ -135,7 +135,7 @@
 .lu-check{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
 .lu-check input{width:20px;height:20px;accent-color:var(--lu-pizarra);margin-top:2px;flex:none}
 .lu-grupo{border:0;padding:0;margin:0 0 var(--lu-7)}
-.lu-grupo legend{font:400 var(--lu-t-h3)/1.25 var(--lu-serif);color:var(--lu-tinta);padding:0;margin-bottom:var(--lu-5)}
+.lu-grupo legend{font:600 var(--lu-t-h3)/1.25 var(--lu-sans);color:var(--lu-tinta);padding:0;margin-bottom:var(--lu-5)}
 .lu-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--lu-5)}
 @media(max-width:600px){.lu-dos{grid-template-columns:1fr}}
 
@@ -178,7 +178,7 @@
 .lu-cal-top{display:flex;align-items:center;justify-content:space-between;gap:var(--lu-3);margin-bottom:var(--lu-4)}
 .lu-cal-meses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lu-7)}
 @media(max-width:760px){.lu-cal-meses{grid-template-columns:1fr}.lu-cal-meses .lu-mes+.lu-mes{display:none}}
-.lu-mes h4{font:400 20px/1 var(--lu-serif);color:var(--lu-tinta);text-align:center;margin:0 0 var(--lu-4)}
+.lu-mes h4{font:600 20px/1 var(--lu-sans);color:var(--lu-tinta);text-align:center;margin:0 0 var(--lu-4)}
 .lu-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
 .lu-dias .dsem{font:500 12px/1 var(--lu-sans);color:var(--lu-suave);text-align:center;padding:8px 0}
 .lu-dia{position:relative;aspect-ratio:1/1;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:var(--lu-radio-sm);background:transparent;color:var(--lu-tinta);font:400 15px/1 var(--lu-sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background var(--lu-tiempo)}
@@ -233,6 +233,6 @@
 /* ---------- Documento (contratos, cotizaciones; también para imprimir) ---------- */
 .lu-doc{background:#fff;color:var(--lu-pizarra);max-width:794px;margin:0 auto;padding:56px 64px;font-size:14px;line-height:1.6}
 .lu-doc-enc{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid var(--lu-linea);margin-bottom:40px}
-.lu-doc h1{font:400 30px/1.15 var(--lu-serif);color:var(--lu-tinta);margin:0 0 6px}
+.lu-doc h1{font:600 30px/1.15 var(--lu-sans);color:var(--lu-tinta);margin:0 0 6px}
 .lu-doc h2{font:500 12px/1.3 var(--lu-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lu-tinta);margin:28px 0 8px}
 @media print{.lu-doc{padding:0;max-width:none}.lu-nav,.lu-no-imprimir{display:none!important}}
