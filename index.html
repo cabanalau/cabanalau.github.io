@@ -74,12 +74,6 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .cerca p{margin:8px 0 0;font-size:15px}
 .opi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
 .opi blockquote{margin:0;padding:20px;background:#fff;border-radius:var(--lu-radio)}.opi cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--lu-suave)}
-.flex{margin-top:20px;padding-top:20px;border-top:1px solid var(--lu-linea)}
-.flex-op{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.flex-op button{all:unset;cursor:pointer;padding:10px 14px;border:1px solid var(--lu-linea-fuerte);border-radius:var(--lu-radio);font-size:15px;background:#fff}
-.flex-op button:hover,.flex-op button:focus-visible{border-color:var(--lu-cielo-borde);background:var(--lu-cielo)}
-.flex-noches{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
-.flex-noches select{min-height:44px;padding:0 10px;border:1px solid var(--lu-linea-fuerte);border-radius:var(--lu-radio);font:inherit;background:#fff}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lu-linea);box-shadow:0 -6px 20px rgba(43,39,36,.06)}
 .barra .info{flex:1;min-width:0;font-size:14px;line-height:1.3}.barra .info b{display:block;font-size:17px;color:var(--lu-tinta)}
 .barra .lu-btn{min-height:46px;padding:0 18px}
@@ -187,7 +181,13 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="video"><button class="lu-icon-btn" id="b-video" type="button" aria-label="Ver el recorrido en video"><svg class="lu-i"><use href="#i-play"/></svg></button><div><b style="font-weight:500;color:var(--lu-tinta)">Recorrido por la casa</b><div class="lu-nota">Video de casi 3 minutos</div></div></div>
 </div></section>
 
-<section class="lu-banda lu-banda-arena" id="casa"><div class="lu-wrap casa">
+<section class="lu-banda lu-banda-arena" id="instagram"><div class="lu-wrap">
+ <div class="ig-top"><div><span class="lu-etiqueta">Instagram</span><h2 class="lu-h2" style="margin-top:10px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/" style="text-decoration:none">@u.playaelfrances</a></h2></div>
+  <div class="fila" style="display:flex;gap:8px"><button class="lu-icon-btn" id="ig-ant" type="button" aria-label="Publicaciones anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="ig-sig" type="button" aria-label="Publicaciones siguientes"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div></div>
+ <div class="carrusel" id="carrusel" tabindex="0" aria-label="Publicaciones de Instagram"></div>
+</div></section>
+
+<section class="lu-banda" id="casa"><div class="lu-wrap casa">
  <div>
   <h2 class="lu-h1">La casa</h2>
   <p class="lu-lead" style="margin-top:20px">La U está en Guacamaya, Playa El Francés, en Santiago de Tolú (Sucre). Se alquila solo completa, para un grupo de hasta 20 personas entre adultos y menores. No alquilamos habitaciones sueltas ni ofrecemos pasadías.</p>
@@ -202,7 +202,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  </div>
 </div></section>
 
-<section class="lu-banda" id="habitaciones"><div class="lu-wrap">
+<section class="lu-banda lu-banda-arena" id="habitaciones"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Habitaciones</h2><p class="lu-lead">Todas tienen aire acondicionado.</p></div>
  <div class="hab" id="hab"></div>
 </div></section>
@@ -223,10 +223,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
     <label class="lu-check" style="margin:12px 0"><input type="checkbox" id="e-datos"><span>Autorizo el uso de mis datos para este aviso, según la <a class="lu-a" href="politica-de-datos.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
     <button class="lu-btn lu-btn-sec" type="button" id="e-enviar">Avísenme</button>
     <div class="lu-aviso" id="e-msg" role="status" style="margin-top:12px" hidden></div>
-   </div>
-   <div class="flex">
-    <div class="flex-noches"><b style="color:var(--lu-tinta);font-weight:600">¿Fechas flexibles?</b><span>Busca</span><select id="flex-n" aria-label="Número de noches"><option value="2">2 noches</option><option value="3" selected>3 noches</option><option value="4">4 noches</option><option value="5">5 noches</option><option value="7">7 noches</option></select><span>libres desde un</span><select id="flex-d" aria-label="Día de llegada"><option value="5">viernes</option><option value="4">jueves</option><option value="-1">cualquier día</option></select></div>
-    <div class="flex-op" id="flex-op"></div>
    </div>
   </div>
   <aside class="cot" aria-label="Tu cotización">
@@ -271,7 +267,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  </div>
 </div></section>
 
-<section class="lu-banda" id="condiciones"><div class="lu-wrap">
+<section class="lu-banda lu-banda-arena" id="condiciones"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Condiciones</h2><p class="lu-lead">Esto es lo principal. El contrato tiene el detalle completo.</p></div>
  <div class="cond">
   <div><h3 class="lu-h3">Horarios</h3><p>Llegada a las 12:00 m. Salida a las 2:00 p. m. Las reservas con salida y entrada el mismo día necesitan autorización.</p></div>
@@ -283,12 +279,12 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  </div>
 </div></section>
 
-<section class="lu-banda lu-banda-arena" id="preguntas"><div class="lu-wrap">
+<section class="lu-banda" id="preguntas"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Preguntas frecuentes</h2><p class="lu-lead">Si te queda alguna duda, escríbenos por WhatsApp.</p></div>
  <div class="lu-acordeon" id="faq" style="max-width:860px"></div>
 </div></section>
 
-<section class="lu-banda" id="cerca"><div class="lu-wrap">
+<section class="lu-banda lu-banda-arena" id="cerca"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Cerca de La U</h2><p class="lu-lead">Los tiempos son aproximados. Confirma horarios y precios con quien preste el servicio.</p></div>
  <div class="cerca">
   <div><h3 class="lu-h3">Islas de San Bernardo</h3><p>Paseos en lancha desde el muelle de Tolú a Múcura, Tintipán y Santa Cruz del Islote. Cerca de una hora de trayecto. Se reserva con un día de anticipación y depende del estado del mar.</p></div>
@@ -304,11 +300,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="opi" id="opi-lista"></div>
 </div></section>
 
-<section class="lu-banda" id="instagram"><div class="lu-wrap">
- <div class="ig-top"><div><span class="lu-etiqueta">Instagram</span><h2 class="lu-h2" style="margin-top:10px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/" style="text-decoration:none">@u.playaelfrances</a></h2></div>
-  <div class="fila" style="display:flex;gap:8px"><button class="lu-icon-btn" id="ig-ant" type="button" aria-label="Publicaciones anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="ig-sig" type="button" aria-label="Publicaciones siguientes"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div></div>
- <div class="carrusel" id="carrusel" tabindex="0" aria-label="Publicaciones de Instagram"></div>
-</div></section>
+
 
 <section class="lu-banda" id="mi-reserva" hidden><div class="lu-wrap portal">
  <div>
@@ -483,7 +475,7 @@ $('#meses').addEventListener('click', e => {
   const b = e.target.closest('.lu-dia'); if (!b || b.dataset.estado === 'pasado') return;
   const f = b.dataset.f; aviso($('#msg'), 'error', '');
   if (!llegada || salida || f <= llegada) {
-    if (ocupada(f)) { aviso($('#msg'), 'error', 'Esa noche ya está reservada. Elige otra fecha de llegada o usa las fechas flexibles.'); mostrarEspera(f); return; }
+    if (ocupada(f)) { aviso($('#msg'), 'error', 'Esa noche ya está reservada. Elige otra fecha de llegada.'); mostrarEspera(f); return; }
     $('#espera').hidden = true;
     llegada = f; salida = null;
   } else {
@@ -617,31 +609,6 @@ function barra() {
 { const zonas = ['solicitud'].map(id => document.getElementById(id)); let enForm = false;
   new IntersectionObserver(es => es.forEach(e => { enForm = e.isIntersecting; $('#barra').hidden = enForm; })).observe(zonas[0]); }
 
-// ---------- Fechas flexibles ----------
-function libresDesde(n, dia) {
-  const out = []; let f = HOY;
-  for (let i = 0; i < 270 && out.length < 6; i++, f = sumarDias(f, 1)) {
-    const w = new Date(f + 'T00:00:00Z').getUTCDay();
-    if (dia >= 0 && w !== dia) continue;
-    let ok = true; for (let k = 0; k < n; k++) if (ocupada(sumarDias(f, k))) { ok = false; break; }
-    if (ok) out.push(f);
-  }
-  return out;
-}
-function pintarFlex() {
-  const n = Number($('#flex-n').value), d = Number($('#flex-d').value);
-  const op = libresDesde(n, d);
-  $('#flex-op').innerHTML = op.length ? op.map(f => `<button type="button" data-f="${f}">${fCorta(f)} – ${fCorta(sumarDias(f, n))}</button>`).join('') : '<span class="lu-nota">No encontramos fechas así en los próximos meses. Escríbenos.</span>';
-}
-$('#flex-n').onchange = pintarFlex; $('#flex-d').onchange = pintarFlex;
-$('#flex-op').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  llegada = b.dataset.f; salida = sumarDias(llegada, Number($('#flex-n').value));
-  const [y, m] = llegada.split('-').map(Number); vista = [y, m - 1];
-  $('#espera').hidden = true; pintarCal(); cotizar();
-  $('#cot').scrollIntoView({behavior: 'smooth', block: 'start'});
-});
-
 // ---------- Lista de espera ----------
 let esperaFecha = null;
 function mostrarEspera(f) {
@@ -679,7 +646,7 @@ function fechasDelEnlace() {
 }
 let API_VERSION = 0;
 const desdeEnlace = fechasDelEnlace();
-pintarCal(); cotizar(); pintarFlex(); barra();
+pintarCal(); cotizar(); barra();
 if (desdeEnlace) setTimeout(() => $('#disponibilidad').scrollIntoView(), 300);
 // Conexión con el sistema: si la API responde, se usan las fechas y los valores reales.
 api({accion: 'disponibilidad'}).then(j => {
@@ -687,7 +654,7 @@ api({accion: 'disponibilidad'}).then(j => {
   OCUPADAS = j.ocupadas; modoApi = true;
   $('#aviso-previa').remove();
   if (desdeEnlace || location.search) fechasDelEnlace();
-  pintarCal(); cotizar(); pintarFlex();
+  pintarCal(); cotizar();
 }).catch(() => {});
 api({accion: 'salud'}).then(j => { API_VERSION = parseFloat(j.version) || 0; if (API_VERSION >= 0.2) document.querySelectorAll('.campo-extra').forEach(e => e.hidden = true); }).catch(() => {});
 }
