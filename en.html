@@ -77,6 +77,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .hab{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .hab::-webkit-scrollbar{display:none}
 .hab>div{flex:0 0 calc((100% - 64px)/5);min-width:200px;scroll-snap-align:start;padding:20px;background:var(--lu-arena);border-radius:var(--lu-radio)}
+.hab-p{margin:4px 0 0;font-size:14px;color:var(--lu-terracota);font-weight:500}
 .hab-camas{display:flex;gap:6px;color:var(--lu-teca);margin-bottom:12px}.hab-camas .lu-i{width:30px;height:30px;stroke-width:1.3}
 @media(max-width:760px){.hab{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible}.hab>div{min-width:0;padding:16px;background:#fff}.hab>div:first-child{grid-column:1/-1}}
 .hab ul{margin:10px 0 0;padding-left:16px;font-size:15px}
@@ -435,8 +436,9 @@ const HAB = [
   ['Fourth', ['Two bunk beds and one twin bed','Shared bathroom']],
   ['Fifth', ['Two bunk beds and one twin bed','Shared bathroom']]
 ];
+const HAB_P = [2, 4, 4, 5, 5];
 const HAB_I = [['king'],['semidoble','semidoble'],['doble','semidoble'],['camarote','camarote','sencilla'],['camarote','camarote','sencilla']];
-$('#hab').innerHTML = HAB.map(([n, l], i) => `<div><div class="hab-camas" aria-hidden="true">${HAB_I[i].map(c => `<svg class="lu-i"><use href="#i-${c}"/></svg>`).join('')}</div><h3 class="lu-h3">${n}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#hab').innerHTML = HAB.map(([n, l], i) => `<div><div class="hab-camas" aria-hidden="true">${HAB_I[i].map(c => `<svg class="lu-i"><use href="#i-${c}"/></svg>`).join('')}</div><h3 class="lu-h3">${n}</h3><p class="hab-p">Sleeps ${HAB_P[i]}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const IG = Array.from({length: 22}, (_, i) => 'ig/p' + String(i).padStart(2, '0') + '.jpg');
 const car = $('#carrusel'), paso = () => car.clientWidth * 0.9;

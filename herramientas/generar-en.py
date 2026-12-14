@@ -168,6 +168,7 @@ P = [
 ("{t: 'La casa', d: 'Arquitectura caribeña, jardín y casa en el árbol.'", "{t: 'The house', d: 'Caribbean architecture, garden and tree house.'"),
 ("aria-label=\"${e.t}, ${e.f.length} fotos\"", "aria-label=\"${e.t}, ${e.f.length} photos\""),
 ("`${i + 1} de ${cur.length}`", "`${i + 1} of ${cur.length}`"),
+('Para ${HAB_P[i]} personas', 'Sleeps ${HAB_P[i]}'),
 ("['Principal', ['Cama king','Baño privado abierto']]", "['Main', ['King bed','Private open bathroom']]"),
 ("['Segunda', ['Dos camas semidobles','Baño privado']]", "['Second', ['Two full beds','Private bathroom']]"),
 ("['Tercera', ['Una cama doble y una semidoble','Baño']]", "['Third', ['One queen and one full bed','Bathroom']]"),
