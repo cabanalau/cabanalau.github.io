@@ -28,17 +28,16 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .datos span{display:inline-flex;gap:10px;align-items:center}
 .cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:48px}
 @media(max-width:760px){.cab{grid-template-columns:1fr}}
-.espacios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
-@media(max-width:900px){.espacios{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.espacios{grid-template-columns:1fr}}
-.esp{all:unset;cursor:pointer;display:block}
-.esp:focus-visible{outline:2px solid var(--lu-cielo-borde);outline-offset:4px}
+.espacios{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.espacios::-webkit-scrollbar{display:none}
+.esp{all:unset;cursor:pointer;display:block;flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+@media(max-width:900px){.esp{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:560px){.esp{flex-basis:82%}}
+.esp:focus-visible{outline:2px solid var(--lu-cielo-borde);outline-offset:-2px}
 .esp .f{aspect-ratio:4/5;overflow:hidden;background:var(--lu-arena)}
 .esp img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .esp:hover img{transform:scale(1.025)}
-.esp h3{margin:16px 0 4px}
-.esp p{margin:0;font-size:15px;color:var(--lu-suave)}
-.esp .n{font-size:13px;color:var(--lu-suave);margin-top:6px}
+.esp-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .video{display:flex;gap:16px;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--lu-linea)}
 .casa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 @media(max-width:860px){.casa{grid-template-columns:1fr}}
@@ -147,8 +146,9 @@ footer p{margin:0 0 8px;font-size:15px}
 </div></div>
 
 <section class="lu-banda" id="espacios"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Espacios</h2><p class="lu-lead">Una sola casa, completa para tu grupo. Elige un espacio para ver sus fotos.</p></div>
+ <div class="cab"><h2 class="lu-h1">Espacios</h2><p class="lu-lead">Una sola casa, completa para tu grupo. Desliza y toca un espacio para ver sus fotos.</p></div>
  <div class="espacios" id="espacios-lista"></div>
+ <div class="esp-nav"><button class="lu-icon-btn" id="esp-ant" type="button" aria-label="Espacios anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="esp-sig" type="button" aria-label="Más espacios"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
  <div class="video"><button class="lu-icon-btn" id="b-video" type="button" aria-label="Ver el recorrido en video"><svg class="lu-i"><use href="#i-play"/></svg></button><div><b style="font-weight:500;color:var(--lu-tinta)">Recorrido por la casa</b><div class="lu-nota">Video · se reproduce solo cuando lo eliges</div></div></div>
 </div></section>
 
@@ -340,7 +340,8 @@ const ESP = [
   {t: 'La casa', d: 'Arquitectura caribeña, jardín y casa en el árbol.', f: ['p-casa','p-corredor','f03','f13','f08','f01','f24']},
   {t: 'Atardeceres', d: 'El sol se pone sobre el mar.', f: ['p-atardecer','f20']}
 ];
-$('#espacios-lista').innerHTML = ESP.map((e, i) => `<button class="esp" type="button" data-i="${i}"><div class="f"><img src="img/${e.f[0]}.jpg" alt="${e.t}" loading="lazy"></div><h3 class="lu-h3">${e.t}</h3><p>${e.d}</p><div class="n">${e.f.length} ${e.f.length > 1 ? 'fotos' : 'foto'}</div></button>`).join('');
+$('#espacios-lista').innerHTML = ESP.map((e, i) => `<button class="esp" type="button" data-i="${i}" aria-label="${e.t}, ${e.f.length} fotos"><div class="f"><img src="img/${e.f[0]}.jpg" alt="${e.t}" loading="lazy"></div></button>`).join('');
+{ const l = $('#espacios-lista'), p = () => l.firstElementChild ? l.firstElementChild.offsetWidth + 16 : 300; $('#esp-ant').onclick = () => l.scrollBy({left: -p(), behavior: 'smooth'}); $('#esp-sig').onclick = () => l.scrollBy({left: p(), behavior: 'smooth'}); }
 const visor = $('#visor'), pista = $('#v-pista'); let cur = [];
 const cont = () => { const i = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth)); $('#v-cont').textContent = `${i + 1} de ${cur.length}`; };
 $('#espacios-lista').addEventListener('click', ev => { const b = ev.target.closest('.esp'); if (!b) return; const e = ESP[b.dataset.i]; cur = e.f; $('#v-titulo').textContent = e.t; pista.innerHTML = e.f.map(f => `<figure><img src="img/${f}.jpg" alt="${e.t}" loading="lazy"></figure>`).join(''); visor.showModal(); pista.scrollLeft = 0; cont(); });
