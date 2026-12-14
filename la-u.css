@@ -12,17 +12,21 @@
   --lu-blanco:#FFFFFF;
   --lu-cielo:#D6EAF6;        /* acciones, selección, navegación activa */
   --lu-arena:#F5EFE6;        /* fondo secundario, información discreta */
-  --lu-pizarra:#4B5A62;      /* texto principal */
+  --lu-pizarra:#4A403A;      /* texto principal (tinta cálida; antes gris pizarra) */
+  /* Tonos tierra (acentos, nunca de fondo grande) */
+  --lu-terracota:#A8532F;    /* etiquetas, subrayado de navegación activa */
+  --lu-teca:#7A4A2E;         /* arco, sellos, detalles */
+  --lu-arena-media:#D8C6AA;  /* líneas de acento, ilustraciones */
   /* Derivados (ajustes de contraste) */
   --lu-cielo-hover:#C4DFF0;
   --lu-cielo-borde:#9DC3DB;  /* foco, bordes activos */
   --lu-cielo-texto:#2F5670;  /* texto sobre fondos claros cuando hace falta azul */
-  --lu-arena-borde:#E8DFD1;
-  --lu-tinta:#2E3A40;        /* títulos y cifras clave (pizarra profundo) */
-  --lu-suave:#56656C;        /* texto secundario, 6:1 sobre blanco */
-  --lu-tenue:#8C989E;        /* solo para texto deshabilitado o tachado */
-  --lu-linea:#E3E7EA;        /* divisores finos */
-  --lu-linea-fuerte:#CBD3D7; /* bordes de campos */
+  --lu-arena-borde:#E5D9C8;
+  --lu-tinta:#2B2724;        /* títulos y cifras clave */
+  --lu-suave:#6B5F57;        /* texto secundario, 6:1 sobre blanco */
+  --lu-tenue:#A39A92;        /* solo para texto deshabilitado o tachado */
+  --lu-linea:#EDE6DC;        /* divisores finos */
+  --lu-linea-fuerte:#D9CFC2; /* bordes de campos */
   /* Estados (suaves, nunca dominantes) */
   --lu-ok-fondo:#E6F0EA;   --lu-ok-texto:#2F5E45;
   --lu-aviso-fondo:#F7EBDD;--lu-aviso-texto:#875424;
@@ -71,7 +75,7 @@
 .lu-lead{font-size:var(--lu-t-lead);line-height:1.6;color:var(--lu-pizarra);max-width:56ch}
 .lu-p{max-width:65ch;margin:0 0 1em}
 .lu-nota{font-size:var(--lu-t-small);color:var(--lu-suave);line-height:1.5}
-.lu-etiqueta{font:500 var(--lu-t-micro)/1.3 var(--lu-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--lu-suave)}
+.lu-etiqueta{font:500 var(--lu-t-micro)/1.3 var(--lu-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--lu-terracota)}
 .lu-legal{font-size:14px;line-height:1.55;color:var(--lu-suave)}
 .lu-cifra{font:500 var(--lu-t-body)/1.3 var(--lu-sans);font-variant-numeric:tabular-nums;color:var(--lu-tinta)}
 .lu-total{font:600 clamp(32px,4vw,44px)/1.05 var(--lu-titulo);font-variant-numeric:lining-nums;color:var(--lu-tinta)}
@@ -95,7 +99,7 @@
 .lu-nav-links{display:flex;gap:var(--lu-6);margin-inline:auto}
 .lu-nav-links a{font-size:15px;color:var(--lu-pizarra);text-decoration:none;padding:22px 0;border-bottom:1.5px solid transparent}
 .lu-nav-links a:hover{color:var(--lu-tinta)}
-.lu-nav-links a[aria-current]{color:var(--lu-tinta);border-bottom-color:var(--lu-tinta)}
+.lu-nav-links a[aria-current]{color:var(--lu-tinta);border-bottom-color:var(--lu-terracota)}
 .lu-nav .lu-nav-menu{display:none}
 @media(max-width:900px){.lu-nav-links{display:none}.lu-nav .lu-wrap{gap:12px}.lu-nav .lu-logo{margin-right:auto}.lu-nav .lu-nav-menu{display:inline-grid}
  .lu-nav.abierto .lu-nav-links{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--lu-linea);padding:8px var(--lu-margen) 16px}
@@ -129,7 +133,7 @@
 .lu-input,.lu-select,.lu-textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--lu-linea-fuerte);border-radius:var(--lu-radio);background:#fff;color:var(--lu-tinta);font:400 16px/1.4 var(--lu-sans);transition:border-color var(--lu-tiempo),box-shadow var(--lu-tiempo)}
 .lu-input:hover,.lu-select:hover{border-color:var(--lu-suave)}
 .lu-input:focus,.lu-select:focus,.lu-textarea:focus{outline:none;border-color:var(--lu-cielo-borde);box-shadow:0 0 0 3px var(--lu-cielo)}
-.lu-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234B5A62' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
+.lu-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234A403A' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
 .lu-input[type=number]{font-variant-numeric:tabular-nums;max-width:140px}
 .lu-campo.lu-error .lu-input{border-color:var(--lu-error-texto)}
 .lu-msg-error{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--lu-error-texto)}
