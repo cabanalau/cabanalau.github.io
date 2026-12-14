@@ -5,9 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La U · Casa de playa en Playa El Francés, Tolú</title>
 <meta name="claude:search" content="Sitio de una casa de playa frente al mar que se alquila completa: portada con fotografía a pantalla completa, espacios con visor de fotos y video, calendario de disponibilidad con cotización, solicitud de arrendamiento y consulta de reserva. Estilo editorial luminoso en blanco, azul cielo, arena y gris pizarra con Bodoni Moda e Inter.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Casa frente al mar en Playa El Francés, Tolú. Se alquila completa para grupos de hasta 20 personas: 5 habitaciones, piscina privada y acceso directo a la playa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La U">
+<meta property="og:title" content="La U · Casa frente al mar en Playa El Francés, Tolú">
+<meta property="og:description" content="Se alquila completa para grupos de hasta 20 personas. Consulta fechas y cotiza en línea.">
+<meta property="og:url" content="https://cabanalau.github.io/">
+<meta property="og:image" content="https://cabanalau.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://cabanalau.github.io/en.html">
+<link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="iconos/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<link rel="manifest" href="iconos/site.webmanifest">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="la-u.css">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:76px}
@@ -41,20 +56,39 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .video{display:flex;gap:16px;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--lu-linea)}
 .casa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 @media(max-width:860px){.casa{grid-template-columns:1fr}}
-.inst{columns:2;column-gap:40px;padding:0;margin:0;list-style:none;font-size:15px}
-.inst li{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--lu-linea)}
-@media(max-width:560px){.inst{columns:1}}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:0;margin:0;list-style:none;font-size:15px}
+.inst li{padding:10px 0;border-bottom:1px solid var(--lu-linea);line-height:1.35}
+
 .incl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:48px}
 .incl ul{margin:12px 0 0;padding-left:18px;font-size:15px}
 @media(max-width:600px){.incl{grid-template-columns:1fr}}
-.hab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--lu-linea)}
-.hab>div{padding:24px 20px 24px 0;border-bottom:1px solid var(--lu-linea)}
-.hab>div+div{padding-left:20px;border-left:1px solid var(--lu-linea)}
-.hab b{display:block;font:600 30px/1 var(--lu-sans);color:var(--lu-cielo-texto);margin-bottom:12px}
-.hab ul{margin:10px 0 0;padding-left:16px;font-size:14px}
-@media(max-width:1000px){.hab{grid-template-columns:repeat(2,minmax(0,1fr))}.hab>div+div{border-left:0;padding-left:0}.hab>div:nth-child(even){padding-left:20px;border-left:1px solid var(--lu-linea)}}
-@media(max-width:520px){.hab{grid-template-columns:1fr}.hab>div:nth-child(even){padding-left:0;border-left:0}}
+.hab{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.hab::-webkit-scrollbar{display:none}
+.hab>div{flex:0 0 calc((100% - 64px)/5);min-width:200px;scroll-snap-align:start;padding:20px;background:var(--lu-arena);border-radius:var(--lu-radio)}
+@media(max-width:760px){.hab>div{flex-basis:72%}}
+.hab b{display:block;font:600 28px/1 var(--lu-titulo,var(--lu-sans));color:var(--lu-cielo-texto);margin-bottom:10px}
+.hab ul{margin:10px 0 0;padding-left:16px;font-size:15px}
 .ig-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.cerca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;border-top:1px solid var(--lu-linea);padding-top:24px}
+@media(max-width:900px){.cerca{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cerca{grid-template-columns:1fr;gap:20px}}
+.cerca p{margin:8px 0 0;font-size:15px}
+.opi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.opi blockquote{margin:0;padding:20px;background:#fff;border-radius:var(--lu-radio)}.opi cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--lu-suave)}
+.flex{margin-top:20px;padding-top:20px;border-top:1px solid var(--lu-linea)}
+.flex-op{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.flex-op button{all:unset;cursor:pointer;padding:10px 14px;border:1px solid var(--lu-linea-fuerte);border-radius:var(--lu-radio);font-size:15px;background:#fff}
+.flex-op button:hover,.flex-op button:focus-visible{border-color:var(--lu-cielo-borde);background:var(--lu-cielo)}
+.flex-noches{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:15px}
+.flex-noches select{min-height:44px;padding:0 10px;border:1px solid var(--lu-linea-fuerte);border-radius:var(--lu-radio);font:inherit;background:#fff}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lu-linea);box-shadow:0 -6px 20px rgba(30,40,46,.06)}
+.barra .info{flex:1;min-width:0;font-size:14px;line-height:1.3}.barra .info b{display:block;font-size:17px;color:var(--lu-tinta)}
+.barra .lu-btn{min-height:46px;padding:0 18px}
+@media(max-width:980px){.barra{display:flex}body{padding-bottom:76px}}
+.barra[hidden]{display:none}
+.espera{margin-top:16px;padding:16px;border:1px dashed var(--lu-linea-fuerte);border-radius:var(--lu-radio)}
+.espera .lu-dos{margin-top:12px}
+.campo-extra[hidden]{display:none}
+@media(max-width:760px){.nav-wa span{display:none}}
 .carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .carrusel a{flex:0 0 clamp(200px,24vw,280px);scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;background:var(--lu-arena)}
 .carrusel img{width:100%;height:100%;object-fit:cover}
@@ -121,14 +155,14 @@ footer p{margin:0 0 8px;font-size:15px}
 
 <header class="lu-nav"><div class="lu-wrap">
  <a class="lu-logo" href="#inicio" aria-label="La U, inicio">La U</a>
- <nav class="lu-nav-links" aria-label="Principal"><a href="#espacios">Espacios</a><a href="#casa">La casa</a><a href="#disponibilidad">Disponibilidad</a><a href="#condiciones">Condiciones</a><a href="#preguntas">Preguntas</a></nav>
- <a class="lu-btn lu-btn-sec" href="#mi-reserva" style="min-height:42px;padding:0 16px" aria-label="Consultar mi reserva"><svg class="lu-i"><use href="#i-usuario"/></svg><span>Consultar mi reserva</span></a>
+ <nav class="lu-nav-links" aria-label="Principal"><a href="#espacios">Espacios</a><a href="#casa">La casa</a><a href="#disponibilidad">Disponibilidad</a><a href="#condiciones">Condiciones</a><a href="#preguntas">Preguntas</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
+ <a class="lu-btn lu-btn-sec nav-wa" href="https://wa.me/573117814920" style="min-height:42px;padding:0 16px" aria-label="Escríbenos por WhatsApp"><svg class="lu-i"><use href="#i-mensaje"/></svg><span>WhatsApp</span></a>
  <button class="lu-icon-btn lu-nav-menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="lu-i"><use href="#i-menu"/></svg></button>
 </div></header>
 
 <main>
 <section class="hero" id="inicio">
- <picture><source media="(min-width:761px)" srcset="img/hero-ancho.jpg"><img src="img/hero.jpg" alt="Hamacas entre palmeras frente al mar en La U"></picture>
+ <picture><source media="(min-width:761px)" srcset="img/hero-ancho.webp" type="image/webp"><source media="(min-width:761px)" srcset="img/hero-ancho.jpg"><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" fetchpriority="high" alt="Hamacas entre palmeras frente al mar en La U"></picture>
  <div class="lu-wrap">
   <span class="lu-etiqueta">Playa El Francés · Tolú</span>
   <h1 class="lu-hero-t">La U</h1>
@@ -172,11 +206,6 @@ footer p{margin:0 0 8px;font-size:15px}
  <div class="hab" id="hab"></div>
 </div></section>
 
-<section class="lu-banda lu-banda-arena" id="instagram"><div class="lu-wrap">
- <div class="ig-top"><div><span class="lu-etiqueta">Instagram</span><h2 class="lu-h2" style="margin-top:10px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/" style="text-decoration:none">@u.playaelfrances</a></h2></div>
-  <div class="fila" style="display:flex;gap:8px"><button class="lu-icon-btn" id="ig-ant" type="button" aria-label="Publicaciones anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="ig-sig" type="button" aria-label="Publicaciones siguientes"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div></div>
- <div class="carrusel" id="carrusel" tabindex="0" aria-label="Publicaciones de Instagram"></div>
-</div></section>
 
 <section class="lu-banda" id="disponibilidad"><div class="lu-wrap">
  <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 1 de 2</b><span>Fechas y huéspedes</span><span class="lu-barra"><i style="width:50%"></i></span></div><h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. La casa se alquila completa; el valor aparece al cotizar.</p></div>
@@ -186,6 +215,18 @@ footer p{margin:0 0 8px;font-size:15px}
    <div class="lu-cal-meses" id="meses"></div>
    <div class="lu-leyenda"><span><i style="background:#fff"></i>Disponible</span><span><i style="background:repeating-linear-gradient(135deg,#fff 0 3px,#e3e7ea 3px 4px)"></i>Reservado</span><span><i style="background:var(--lu-cielo);border-color:var(--lu-cielo-borde)"></i>Tu selección</span><button class="lu-btn-texto lu-btn" id="limpiar" type="button" style="margin-left:auto;min-height:0">Limpiar fechas</button></div>
    <div class="lu-aviso error" id="msg" role="status" style="margin-top:16px" hidden></div>
+   <div class="espera" id="espera" hidden>
+    <b style="color:var(--lu-tinta);font-weight:600">¿Te avisamos si esa fecha se libera?</b>
+    <p class="lu-nota" style="margin:4px 0 0" id="esp-txt"></p>
+    <div class="lu-dos"><div class="lu-campo" style="margin:0"><label for="e-nombre">Nombre</label><input class="lu-input" id="e-nombre" autocomplete="name"></div><div class="lu-campo" style="margin:0"><label for="e-wa">WhatsApp</label><input class="lu-input" id="e-wa" type="tel" autocomplete="tel"></div></div>
+    <label class="lu-check" style="margin:12px 0"><input type="checkbox" id="e-datos"><span>Autorizo el uso de mis datos para este aviso, según la <a class="lu-a" href="politica-de-datos.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
+    <button class="lu-btn lu-btn-sec" type="button" id="e-enviar">Avísenme</button>
+    <div class="lu-aviso" id="e-msg" role="status" style="margin-top:12px" hidden></div>
+   </div>
+   <div class="flex">
+    <div class="flex-noches"><b style="color:var(--lu-tinta);font-weight:600">¿Fechas flexibles?</b><span>Busca</span><select id="flex-n" aria-label="Número de noches"><option value="2">2 noches</option><option value="3" selected>3 noches</option><option value="4">4 noches</option><option value="5">5 noches</option><option value="7">7 noches</option></select><span>libres desde un</span><select id="flex-d" aria-label="Día de llegada"><option value="5">viernes</option><option value="4">jueves</option><option value="-1">cualquier día</option></select></div>
+    <div class="flex-op" id="flex-op"></div>
+   </div>
   </div>
   <aside class="cot" aria-label="Tu cotización">
    <div class="fechas"><div><span class="lu-etiqueta">Llegada</span><b id="f-in" class="vacio">Elegir</b></div><div><span class="lu-etiqueta">Salida</span><b id="f-out" class="vacio">Elegir</b></div></div>
@@ -202,19 +243,19 @@ footer p{margin:0 0 8px;font-size:15px}
   <form id="forma" novalidate>
    <div class="trampa" aria-hidden="true"><label for="f-web">No llenar</label><input id="f-web" tabindex="-1" autocomplete="off"></div>
    <div class="lu-campo"><label for="f-nombre">Nombres y apellidos completos</label><input class="lu-input" id="f-nombre" autocomplete="name" required></div>
-   <div class="lu-dos">
+   <div class="lu-dos campo-extra">
     <div class="lu-campo"><label for="f-tipo">Tipo de documento</label><select class="lu-select" id="f-tipo"><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>PPT</option></select></div>
     <div class="lu-campo"><label for="f-doc">Número de documento</label><input class="lu-input" id="f-doc" inputmode="numeric" required></div>
    </div>
    <div class="lu-dos">
     <div class="lu-campo"><label for="f-correo">Correo electrónico</label><input class="lu-input" id="f-correo" type="email" inputmode="email" autocomplete="email" required></div>
-    <div class="lu-campo"><label for="f-tel">Teléfono</label><input class="lu-input" id="f-tel" type="tel" autocomplete="tel" required></div>
+    <div class="lu-campo"><label for="f-tel">WhatsApp</label><input class="lu-input" id="f-tel" type="tel" autocomplete="tel" required></div>
    </div>
-   <div class="lu-dos">
-    <div class="lu-campo"><label for="f-wa">WhatsApp, si es otro número</label><input class="lu-input" id="f-wa" type="tel"></div>
+   <input type="hidden" id="f-wa" value="">
+   <div class="lu-dos campo-extra">
     <div class="lu-campo"><label for="f-ciudad">Ciudad de residencia</label><input class="lu-input" id="f-ciudad" autocomplete="address-level2" required></div>
    </div>
-   <div class="lu-campo"><label for="f-dir">Dirección de residencia</label><input class="lu-input" id="f-dir" autocomplete="street-address" required></div>
+   <div class="lu-campo campo-extra"><label for="f-dir">Dirección de residencia</label><input class="lu-input" id="f-dir" autocomplete="street-address" required></div>
    <div class="lu-dos">
     <div class="lu-campo"><label for="f-adultos">Adultos</label><input class="lu-input" id="f-adultos" type="number" inputmode="numeric" min="1" max="20" required></div>
     <div class="lu-campo"><label for="f-menores">Menores</label><input class="lu-input" id="f-menores" type="number" inputmode="numeric" min="0" max="19" value="0"></div>
@@ -222,7 +263,7 @@ footer p{margin:0 0 8px;font-size:15px}
    <div class="lu-campo"><label for="f-mascotas">¿Viajan con mascotas? Cuéntanos cuáles para pedir autorización</label><input class="lu-input" id="f-mascotas"></div>
    <div class="lu-campo"><label for="f-obs">Observaciones</label><textarea class="lu-textarea lu-input" id="f-obs" rows="3"></textarea></div>
    <label class="lu-check" style="margin-bottom:14px"><input type="checkbox" id="f-mayor">Soy mayor de edad y tengo capacidad legal para contratar.</label>
-   <label class="lu-check" style="margin-bottom:28px"><input type="checkbox" id="f-datos">Autorizo el tratamiento de mis datos personales según la <a class="lu-a" href="politica-de-datos.html" target="_blank" rel="noopener">política de tratamiento de datos de La U</a>.</label>
+   <label class="lu-check" style="margin-bottom:28px"><input type="checkbox" id="f-datos"><span>Autorizo el tratamiento de mis datos personales según la <a class="lu-a" href="politica-de-datos.html" target="_blank" rel="noopener">política de tratamiento de datos de La U</a>.</span></label>
    <button class="lu-btn lu-btn-pri" type="submit" id="f-enviar">Enviar solicitud</button>
    <div class="lu-aviso" id="f-msg" role="status" style="margin-top:20px" hidden></div>
   </form>
@@ -246,7 +287,29 @@ footer p{margin:0 0 8px;font-size:15px}
  <div class="lu-acordeon" id="faq" style="max-width:860px"></div>
 </div></section>
 
-<section class="lu-banda" id="mi-reserva"><div class="lu-wrap portal">
+<section class="lu-banda" id="cerca"><div class="lu-wrap">
+ <div class="cab"><h2 class="lu-h1">Cerca de La U</h2><p class="lu-lead">Planes para un día distinto. Los tiempos son aproximados; confirma horarios y precios con el operador.</p></div>
+ <div class="cerca">
+  <div><h3 class="lu-h3">Islas de San Bernardo</h3><p>Paseos en lancha desde el muelle de Tolú a Múcura, Tintipán y Santa Cruz del Islote. Cerca de una hora de trayecto. Se reserva con un día de anticipación y depende del estado del mar.</p></div>
+  <div><h3 class="lu-h3">Tolú</h3><p>Malecón, restaurantes de pescado, tiendas y mercado para abastecerse antes de llegar a la casa.</p></div>
+  <div><h3 class="lu-h3">Coveñas</h3><p>Playas, restaurantes y supermercados a pocos minutos en carro siguiendo la vía de la costa.</p></div>
+  <div><h3 class="lu-h3">Manglares de La Caimanera</h3><p>Recorridos en canoa por la ciénaga entre Tolú y Coveñas, ideales para ir con niños en la mañana.</p></div>
+ </div>
+ <p class="lu-nota" style="margin-top:24px">¿Necesitas transporte o un paseo? Escríbenos y te pasamos contactos que conocemos.</p>
+</div></section>
+
+<section class="lu-banda lu-banda-arena" id="opiniones" hidden><div class="lu-wrap">
+ <div class="cab"><h2 class="lu-h1">Lo que dicen los huéspedes</h2><p class="lu-lead">Comentarios reales, publicados con permiso.</p></div>
+ <div class="opi" id="opi-lista"></div>
+</div></section>
+
+<section class="lu-banda" id="instagram"><div class="lu-wrap">
+ <div class="ig-top"><div><span class="lu-etiqueta">Instagram</span><h2 class="lu-h2" style="margin-top:10px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/" style="text-decoration:none">@u.playaelfrances</a></h2></div>
+  <div class="fila" style="display:flex;gap:8px"><button class="lu-icon-btn" id="ig-ant" type="button" aria-label="Publicaciones anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="ig-sig" type="button" aria-label="Publicaciones siguientes"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div></div>
+ <div class="carrusel" id="carrusel" tabindex="0" aria-label="Publicaciones de Instagram"></div>
+</div></section>
+
+<section class="lu-banda" id="mi-reserva" hidden><div class="lu-wrap portal">
  <div>
   <span class="lu-etiqueta">Mi reserva</span>
   <h2 class="lu-h1" style="margin-top:12px">Consulta tu reserva</h2>
@@ -270,7 +333,7 @@ footer p{margin:0 0 8px;font-size:15px}
  <div><div class="lu-logo" style="font-size:44px;color:var(--lu-tinta)">La U</div><div class="lu-nota" style="margin-top:10px">Playa El Francés · Tolú · Colombia</div></div>
  <div><span class="lu-etiqueta">WhatsApp</span><p style="margin-top:8px"><a class="lu-a" href="https://wa.me/573117814920">+57 311 781 4920</a></p></div>
  <div><span class="lu-etiqueta">Instagram y correo</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p>elfrancesu@gmail.com</p></div>
- <div><span class="lu-etiqueta">Ubicación</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">Ver en Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Política de datos</a></p></div>
+ <div><span class="lu-etiqueta">Ubicación</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">Ver en Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Política de datos</a></p><p><a class="lu-a" href="en.html" lang="en">English</a></p></div>
 </div></footer>
 
 <dialog class="lu-visor" id="visor" aria-label="Fotos">
@@ -282,6 +345,7 @@ footer p{margin:0 0 8px;font-size:15px}
  <div class="lu-visor-top"><span class="lu-h3">Recorrido por la casa</span><button class="lu-icon-btn" id="vv-cerrar" type="button" aria-label="Cerrar"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
  <div style="min-height:0;padding:0 var(--lu-margen) 24px"><video class="v-video" id="tour" src="tour.mp4" poster="img/tour-poster.jpg" controls playsinline preload="none"></video></div>
 </dialog>
+<div class="barra" id="barra" aria-label="Accesos rápidos"><div class="info" id="barra-info"><b>La U</b>Casa completa · hasta 20 personas</div><a class="lu-icon-btn" href="https://wa.me/573117814920" aria-label="Escríbenos por WhatsApp" id="barra-wa"><svg class="lu-i"><use href="#i-mensaje"/></svg></a><a class="lu-btn lu-btn-pri" href="#disponibilidad" id="barra-btn">Ver fechas</a></div>
 <div class="lu-toast" id="toast" role="status"><svg class="lu-i"><use href="#i-check"/></svg><span></span></div>
 <script>
 {
@@ -340,11 +404,11 @@ const ESP = [
   {t: 'La casa', d: 'Arquitectura caribeña, jardín y casa en el árbol.', f: ['p-casa','p-corredor','f03','f13','f08','f01','f24']},
   {t: 'Atardeceres', d: 'El sol se pone sobre el mar.', f: ['p-atardecer','f20']}
 ];
-$('#espacios-lista').innerHTML = ESP.map((e, i) => `<button class="esp" type="button" data-i="${i}" aria-label="${e.t}, ${e.f.length} fotos"><div class="f"><img src="img/${e.f[0]}.jpg" alt="${e.t}" loading="lazy"></div></button>`).join('');
+$('#espacios-lista').innerHTML = ESP.map((e, i) => `<button class="esp" type="button" data-i="${i}" aria-label="${e.t}, ${e.f.length} fotos"><div class="f"><img src="img/t/${e.f[0]}.webp" alt="${e.t}" loading="lazy"></div></button>`).join('');
 { const l = $('#espacios-lista'), p = () => l.firstElementChild ? l.firstElementChild.offsetWidth + 16 : 300; $('#esp-ant').onclick = () => l.scrollBy({left: -p(), behavior: 'smooth'}); $('#esp-sig').onclick = () => l.scrollBy({left: p(), behavior: 'smooth'}); }
 const visor = $('#visor'), pista = $('#v-pista'); let cur = [];
 const cont = () => { const i = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth)); $('#v-cont').textContent = `${i + 1} de ${cur.length}`; };
-$('#espacios-lista').addEventListener('click', ev => { const b = ev.target.closest('.esp'); if (!b) return; const e = ESP[b.dataset.i]; cur = e.f; $('#v-titulo').textContent = e.t; pista.innerHTML = e.f.map(f => `<figure><img src="img/${f}.jpg" alt="${e.t}" loading="lazy"></figure>`).join(''); visor.showModal(); pista.scrollLeft = 0; cont(); });
+$('#espacios-lista').addEventListener('click', ev => { const b = ev.target.closest('.esp'); if (!b) return; const e = ESP[b.dataset.i]; cur = e.f; $('#v-titulo').textContent = e.t; pista.innerHTML = e.f.map(f => `<figure><img src="img/${f}.webp" alt="${e.t}" loading="lazy"></figure>`).join(''); visor.showModal(); pista.scrollLeft = 0; cont(); });
 pista.addEventListener('scroll', () => requestAnimationFrame(cont));
 const mover = d => pista.scrollBy({left: d * pista.clientWidth, behavior: 'smooth'});
 $('#v-ant').onclick = () => mover(-1); $('#v-sig').onclick = () => mover(1);
@@ -419,7 +483,8 @@ $('#meses').addEventListener('click', e => {
   const b = e.target.closest('.lu-dia'); if (!b || b.dataset.estado === 'pasado') return;
   const f = b.dataset.f; aviso($('#msg'), 'error', '');
   if (!llegada || salida || f <= llegada) {
-    if (ocupada(f)) { aviso($('#msg'), 'error', 'Esa noche ya está reservada. Elige otra fecha de llegada.'); return; }
+    if (ocupada(f)) { aviso($('#msg'), 'error', 'Esa noche ya está reservada. Elige otra fecha de llegada o usa las fechas flexibles.'); mostrarEspera(f); return; }
+    $('#espera').hidden = true;
     llegada = f; salida = null;
   } else {
     for (let x = llegada; x < f; x = sumarDias(x, 1)) if (ocupada(x)) { aviso($('#msg'), 'error', 'Tu rango incluye noches reservadas. Elige otra fecha de salida o una nueva llegada.'); return; }
@@ -439,7 +504,7 @@ let ultima = null, turno = 0;
 async function cotizar() {
   const el = $('#cot');
   if (!llegada || !salida) {
-    turno++; ultima = null; $('#solicitud').hidden = true;
+    turno++; ultima = null; $('#solicitud').hidden = true; barra();
     el.innerHTML = `<div class="lu-nota" style="padding:20px 0;border-top:1px solid var(--lu-linea)">${llegada ? 'Llegada el ' + fLarga(llegada) + '. Ahora elige la fecha de salida.' : 'Elige las fechas en el calendario para ver el valor de la estadía.'}</div>`;
     return;
   }
@@ -457,7 +522,7 @@ async function cotizar() {
   } else {
     r = {ok: false, errores: ['Estamos conectando con el sistema de reservas. Intenta de nuevo en unos segundos.']};
   }
-  if (!r.ok) { ultima = null; el.innerHTML = `<div class="lu-aviso error" style="margin-top:8px">${r.errores.map(esc).join('<br>')}</div>`; return; }
+  if (!r.ok) { ultima = null; barra(); el.innerHTML = `<div class="lu-aviso error" style="margin-top:8px">${r.errores.map(esc).join('<br>')}</div>`; return; }
   ultima = r;
   const temps = Object.entries(r.nochesPorTemporada).filter(([, n]) => n).map(([t, n]) => `${n} de temporada ${t}`).join(', ');
   const vence = new Date(r.vence).toLocaleString('es-CO', {dateStyle: 'medium', timeStyle: 'short'});
@@ -472,16 +537,24 @@ async function cotizar() {
    </div>
    <details class="noches"><summary>Ver el valor de cada noche (${esc(temps)})</summary><table>${r.noches.map(n => `<tr><td>${fCorta(n.fecha)}</td><td>${n.temporada}</td><td>${pesos(n.tarifa)}</td></tr>`).join('')}</table></details>
    ${consecutiva ? '<div class="lu-aviso" style="margin-bottom:16px">Tu llegada o salida coincide con otra reserva. Se puede, pero necesita autorización.</div>' : ''}
-   <button class="lu-btn lu-btn-pri lu-btn-ancho" type="button" id="b-sol">Continuar con la solicitud</button>
-   <div class="cot-acc"><a class="lu-btn lu-btn-texto" href="https://wa.me/${WA}?text=${encodeURIComponent(textoCot(r))}">Enviar por WhatsApp</a><button class="lu-btn lu-btn-texto" type="button" id="b-copiar">Copiar cotización</button></div>
+   <a class="lu-btn lu-btn-pri lu-btn-ancho" id="b-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(textoCot(r))}"><svg class="lu-i"><use href="#i-mensaje"/></svg>Reservar por WhatsApp</a>
+   <button class="lu-btn lu-btn-sec lu-btn-ancho" type="button" id="b-sol" style="margin-top:10px">Prefiero llenar la solicitud aquí</button>
+   <div class="cot-acc"><button class="lu-btn lu-btn-texto" type="button" id="b-enlace">Compartir estas fechas</button><button class="lu-btn lu-btn-texto" type="button" id="b-copiar">Copiar cotización</button></div>
    <p class="lu-legal" style="margin-top:12px">Incluye dos colaboradoras de 7:00 a. m. a 4:00 p. m. y mayordomo. No incluye alimentos, bebidas ni transporte. Las fechas no quedan reservadas con esta cotización.</p>`;
   $('#b-sol').onclick = () => {
     $('#solicitud').hidden = false;
     $('#sol-resumen').textContent = `${r.numeroNoches} ${r.numeroNoches === 1 ? 'noche' : 'noches'}, del ${fLarga(r.llegada)} al ${fLarga(r.salida)}, para ${r.huespedes} huéspedes. Hospedaje ${pesos(r.total)}.`;
     $('#solicitud').scrollIntoView();
   };
+  $('#b-enlace').onclick = async () => {
+    const u = enlaceFechas();
+    try { if (navigator.share) { await navigator.share({title: 'La U · ' + fCorta(r.llegada) + ' a ' + fCorta(r.salida), url: u}); return; } } catch (x) { if (x.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); toast('Enlace copiado'); } catch { prompt('Copia este enlace', u); }
+  };
+  barra();
   $('#b-copiar').onclick = async () => { try { await navigator.clipboard.writeText(textoCot(r)); toast('Cotización copiada'); } catch { toast('No se pudo copiar'); } };
 }
+function enlaceFechas() { return location.origin + location.pathname + '?llegada=' + llegada + '&salida=' + salida + '&huespedes=' + huesp + '#disponibilidad'; }
 function textoCot(r) {
   return `Hola, quiero reservar La U.\nCotización ${r.id}\nLlegada: ${fLarga(r.llegada)}\nSalida: ${fLarga(r.salida)}\n${r.numeroNoches} noches · ${r.huespedes} huéspedes\nHospedaje: ${pesos(r.total)}\nAnticipo: ${pesos(r.anticipo)}\nGarantía reembolsable (depósito al llegar, no incluido en el hospedaje): ${pesos(r.garantia)}`;
 }
@@ -491,7 +564,7 @@ $('#forma').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#f-msg');
   const a = parseInt($('#f-adultos').value, 10) || 0, m = parseInt($('#f-menores').value, 10) || 0;
-  const faltan = ['#f-nombre','#f-doc','#f-correo','#f-tel','#f-ciudad','#f-dir','#f-adultos'].filter(s => !$(s).value.trim());
+  const faltan = ['#f-nombre','#f-doc','#f-correo','#f-tel','#f-ciudad','#f-dir','#f-adultos'].filter(s => !$(s).closest('.campo-extra[hidden]') && !$(s).value.trim());
   let err = '';
   if (faltan.length) err = 'Completa los campos obligatorios.';
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#f-correo').value)) err = 'Revisa el correo electrónico.';
@@ -531,14 +604,91 @@ const links = [...document.querySelectorAll('.lu-nav-links a')];
 const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
 ['espacios','casa','disponibilidad','condiciones','preguntas'].forEach(id => obs.observe(document.getElementById(id)));
 
-pintarCal(); cotizar();
+
+// ---------- Barra fija (celular) ----------
+function barra() {
+  const info = $('#barra-info'), b = $('#barra-btn');
+  if (ultima) { info.innerHTML = `<b>${pesos(ultima.total)}</b>${fCorta(ultima.llegada)} a ${fCorta(ultima.salida)} · ${ultima.huespedes} pers.`; b.textContent = 'Reservar'; b.href = $('#b-wa') ? $('#b-wa').href : '#disponibilidad'; }
+  else if (llegada && salida) { info.innerHTML = `<b>${fCorta(llegada)} a ${fCorta(salida)}</b>Calculando el valor…`; b.textContent = 'Ver valor'; b.href = '#cot'; }
+  else if (llegada) { info.innerHTML = `<b>Llegada ${fCorta(llegada)}</b>Ahora elige la salida`; b.textContent = 'Ver calendario'; b.href = '#disponibilidad'; }
+  else { info.innerHTML = '<b>La U</b>Casa completa · hasta 20 personas'; b.textContent = 'Ver fechas'; b.href = '#disponibilidad'; }
+}
+{ const zonas = ['solicitud'].map(id => document.getElementById(id)); let enForm = false;
+  new IntersectionObserver(es => es.forEach(e => { enForm = e.isIntersecting; $('#barra').hidden = enForm; })).observe(zonas[0]); }
+
+// ---------- Fechas flexibles ----------
+function libresDesde(n, dia) {
+  const out = []; let f = HOY;
+  for (let i = 0; i < 270 && out.length < 6; i++, f = sumarDias(f, 1)) {
+    const w = new Date(f + 'T00:00:00Z').getUTCDay();
+    if (dia >= 0 && w !== dia) continue;
+    let ok = true; for (let k = 0; k < n; k++) if (ocupada(sumarDias(f, k))) { ok = false; break; }
+    if (ok) out.push(f);
+  }
+  return out;
+}
+function pintarFlex() {
+  const n = Number($('#flex-n').value), d = Number($('#flex-d').value);
+  const op = libresDesde(n, d);
+  $('#flex-op').innerHTML = op.length ? op.map(f => `<button type="button" data-f="${f}">${fCorta(f)} – ${fCorta(sumarDias(f, n))}</button>`).join('') : '<span class="lu-nota">No encontramos fechas así en los próximos meses. Escríbenos.</span>';
+}
+$('#flex-n').onchange = pintarFlex; $('#flex-d').onchange = pintarFlex;
+$('#flex-op').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  llegada = b.dataset.f; salida = sumarDias(llegada, Number($('#flex-n').value));
+  const [y, m] = llegada.split('-').map(Number); vista = [y, m - 1];
+  $('#espera').hidden = true; pintarCal(); cotizar();
+  $('#cot').scrollIntoView({behavior: 'smooth', block: 'start'});
+});
+
+// ---------- Lista de espera ----------
+let esperaFecha = null;
+function mostrarEspera(f) {
+  esperaFecha = f; $('#espera').hidden = false;
+  $('#esp-txt').textContent = 'La noche del ' + fLarga(f) + ' está reservada. Si se libera, te escribimos por WhatsApp.';
+  aviso($('#e-msg'), '', '');
+}
+$('#e-enviar').onclick = async () => {
+  const nombre = $('#e-nombre').value.trim(), wa = $('#e-wa').value.trim();
+  if (!nombre || !/^\+?[\d\s()\-]{7,25}$/.test(wa)) { aviso($('#e-msg'), 'error', 'Escribe tu nombre y un WhatsApp válido.'); return; }
+  if (!$('#e-datos').checked) { aviso($('#e-msg'), 'error', 'Marca la casilla de autorización.'); return; }
+  const texto = `Hola, me interesa La U para el ${fLarga(esperaFecha)}. Si esa fecha se libera, avísenme por favor. ${nombre}, ${wa}.`;
+  if (API_VERSION >= 0.2) {
+    try { const r = await api(null, {accion: 'espera', fecha: esperaFecha, nombre, whatsapp: wa, huespedes: huesp, autorizaDatos: true, web: ''});
+      if (r.ok) { aviso($('#e-msg'), 'ok', 'Listo. Si esa fecha se libera, te escribimos.'); return; } } catch (x) {}
+  }
+  location.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(texto);
+};
+
+// ---------- Opiniones (solo comentarios reales, con permiso) ----------
+const OPINIONES = [
+  // ['Texto del comentario', 'Nombre', 'mes y año de la estadía'],
+];
+if (OPINIONES.length) { $('#opiniones').hidden = false; $('#opi-lista').innerHTML = OPINIONES.map(([t, n, f]) => `<blockquote><p class="lu-p" style="margin:0">${esc(t)}</p><cite>${esc(n)} · ${esc(f)}</cite></blockquote>`).join(''); }
+
+// ---------- Fechas desde el enlace ----------
+function fechasDelEnlace() {
+  const q = new URLSearchParams(location.search), a = q.get('llegada'), b = q.get('salida'), h = validarHuesp(q.get('huespedes') || '20');
+  const iso = /^\d{4}-\d{2}-\d{2}$/;
+  if (!iso.test(a || '') || !iso.test(b || '') || a >= b || a < HOY) return false;
+  for (let x = a; x < b; x = sumarDias(x, 1)) if (ocupada(x)) { aviso($('#msg'), 'error', 'Las fechas del enlace ya no están disponibles. Elige otras.'); return false; }
+  llegada = a; salida = b; if (h.ok) { huesp = h.valor; $('#huespedes').value = huesp; }
+  const [y, m] = a.split('-').map(Number); vista = [y, m - 1];
+  return true;
+}
+let API_VERSION = 0;
+const desdeEnlace = fechasDelEnlace();
+pintarCal(); cotizar(); pintarFlex(); barra();
+if (desdeEnlace) setTimeout(() => $('#disponibilidad').scrollIntoView(), 300);
 // Conexión con el sistema: si la API responde, se usan las fechas y los valores reales.
 api({accion: 'disponibilidad'}).then(j => {
   if (!j.ok) return;
   OCUPADAS = j.ocupadas; modoApi = true;
   $('#aviso-previa').remove();
-  pintarCal(); cotizar();
+  if (desdeEnlace || location.search) fechasDelEnlace();
+  pintarCal(); cotizar(); pintarFlex();
 }).catch(() => {});
+api({accion: 'salud'}).then(j => { API_VERSION = parseFloat(j.version) || 0; if (API_VERSION >= 0.2) document.querySelectorAll('.campo-extra').forEach(e => e.hidden = true); }).catch(() => {});
 }
 </script>
 </body>

@@ -1,8 +1,8 @@
 /* =========================================================
    La U · Sistema de diseño · v2 (diciembre 2026)
    Paleta: blanco, azul cielo, arena clara, gris pizarra.
-   Tipos: Bodoni Moda solo en el logo y el nombre de la portada; Inter en todo lo demás (pedido de Andrés, 14-dic: más legible).
-   Fuentes: <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+   Tipos: Bodoni Moda (títulos, logo) + Inter (todo lo funcional).
+   Fuentes: <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
    Todas las clases llevan el prefijo lu- para no chocar con estilos existentes.
    ========================================================= */
 
@@ -19,7 +19,7 @@
   --lu-cielo-texto:#2F5670;  /* texto sobre fondos claros cuando hace falta azul */
   --lu-arena-borde:#E8DFD1;
   --lu-tinta:#2E3A40;        /* títulos y cifras clave (pizarra profundo) */
-  --lu-suave:#66757C;        /* texto secundario, 4.9:1 sobre blanco */
+  --lu-suave:#56656C;        /* texto secundario, 6:1 sobre blanco */
   --lu-tenue:#8C989E;        /* solo para texto deshabilitado o tachado */
   --lu-linea:#E3E7EA;        /* divisores finos */
   --lu-linea-fuerte:#CBD3D7; /* bordes de campos */
@@ -29,17 +29,18 @@
   --lu-error-fondo:#F8E6E3;--lu-error-texto:#9B3B31;
   --lu-info-fondo:var(--lu-cielo);--lu-info-texto:var(--lu-cielo-texto);
   /* Tipografía */
-  --lu-serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
+  --lu-serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;   /* SOLO el logo "La U" */
+  --lu-titulo:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; /* títulos: legibles, sin adornos */
   --lu-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   /* Escala tipográfica (móvil → computador) */
   --lu-t-hero:clamp(80px,10vw,120px);   /* logo o título de portada */
-  --lu-t-h1:clamp(36px,5.2vw,60px);     /* título principal de página */
-  --lu-t-h2:clamp(28px,3.6vw,40px);     /* título de sección */
-  --lu-t-h3:22px;                       /* subtítulo (serif) */
-  --lu-t-lead:18px;                     /* texto introductorio */
-  --lu-t-body:16px;                     /* texto */
-  --lu-t-small:14px;                    /* notas, etiquetas de campo */
-  --lu-t-micro:12px;                    /* etiquetas en mayúscula espaciada */
+  --lu-t-h1:clamp(32px,4.6vw,52px);     /* título principal de página */
+  --lu-t-h2:clamp(26px,3.2vw,36px);     /* título de sección */
+  --lu-t-h3:21px;                       /* subtítulo */
+  --lu-t-lead:19px;                     /* texto introductorio */
+  --lu-t-body:17px;                     /* texto */
+  --lu-t-small:15px;                    /* notas, etiquetas de campo */
+  --lu-t-micro:13px;                    /* etiquetas en mayúscula espaciada */
   /* Espaciado (base 4) */
   --lu-1:4px;--lu-2:8px;--lu-3:12px;--lu-4:16px;--lu-5:24px;--lu-6:32px;--lu-7:48px;--lu-8:64px;--lu-9:96px;--lu-10:128px;
   /* Anchos y márgenes */
@@ -64,16 +65,16 @@
 /* ---------- Tipografía ---------- */
 .lu-logo{font-family:var(--lu-serif);font-optical-sizing:auto;font-weight:400;letter-spacing:-.01em;line-height:1;color:inherit;text-decoration:none;white-space:nowrap}
 .lu-hero-t{font:400 var(--lu-t-hero)/.95 var(--lu-serif);letter-spacing:-.02em;margin:0}
-.lu-h1{font:600 var(--lu-t-h1)/1.05 var(--lu-sans);letter-spacing:-.02em;color:var(--lu-tinta);margin:0}
-.lu-h2{font:600 var(--lu-t-h2)/1.1 var(--lu-sans);color:var(--lu-tinta);margin:0}
-.lu-h3{font:600 var(--lu-t-h3)/1.25 var(--lu-sans);color:var(--lu-tinta);margin:0}
+.lu-h1{font:600 var(--lu-t-h1)/1.05 var(--lu-titulo);letter-spacing:-.025em;color:var(--lu-tinta);margin:0}
+.lu-h2{font:600 var(--lu-t-h2)/1.1 var(--lu-titulo);letter-spacing:-.02em;color:var(--lu-tinta);margin:0}
+.lu-h3{font:600 var(--lu-t-h3)/1.25 var(--lu-titulo);color:var(--lu-tinta);margin:0}
 .lu-lead{font-size:var(--lu-t-lead);line-height:1.6;color:var(--lu-pizarra);max-width:56ch}
 .lu-p{max-width:65ch;margin:0 0 1em}
 .lu-nota{font-size:var(--lu-t-small);color:var(--lu-suave);line-height:1.5}
-.lu-etiqueta{font:500 var(--lu-t-micro)/1.3 var(--lu-sans);letter-spacing:.16em;text-transform:uppercase;color:var(--lu-suave)}
-.lu-legal{font-size:13px;line-height:1.55;color:var(--lu-suave)}
+.lu-etiqueta{font:500 var(--lu-t-micro)/1.3 var(--lu-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--lu-suave)}
+.lu-legal{font-size:14px;line-height:1.55;color:var(--lu-suave)}
 .lu-cifra{font:500 var(--lu-t-body)/1.3 var(--lu-sans);font-variant-numeric:tabular-nums;color:var(--lu-tinta)}
-.lu-total{font:600 clamp(32px,4vw,44px)/1.05 var(--lu-sans);font-variant-numeric:lining-nums;color:var(--lu-tinta)}
+.lu-total{font:600 clamp(32px,4vw,44px)/1.05 var(--lu-titulo);font-variant-numeric:lining-nums;color:var(--lu-tinta)}
 .lu-a{color:var(--lu-tinta);text-decoration:underline;text-decoration-color:var(--lu-cielo-borde);text-underline-offset:4px;text-decoration-thickness:1px}
 .lu-a:hover{text-decoration-color:var(--lu-tinta)}
 
@@ -124,18 +125,18 @@
 /* ---------- Formularios ---------- */
 .lu-campo{display:grid;gap:6px;margin-bottom:var(--lu-5)}
 .lu-campo label,.lu-label{font-size:var(--lu-t-small);font-weight:500;color:var(--lu-tinta)}
-.lu-campo .lu-ayuda{font-size:13px;color:var(--lu-suave)}
+.lu-campo .lu-ayuda{font-size:14px;color:var(--lu-suave)}
 .lu-input,.lu-select,.lu-textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid var(--lu-linea-fuerte);border-radius:var(--lu-radio);background:#fff;color:var(--lu-tinta);font:400 16px/1.4 var(--lu-sans);transition:border-color var(--lu-tiempo),box-shadow var(--lu-tiempo)}
 .lu-input:hover,.lu-select:hover{border-color:var(--lu-suave)}
 .lu-input:focus,.lu-select:focus,.lu-textarea:focus{outline:none;border-color:var(--lu-cielo-borde);box-shadow:0 0 0 3px var(--lu-cielo)}
 .lu-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%234B5A62' stroke-width='1.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:40px}
 .lu-input[type=number]{font-variant-numeric:tabular-nums;max-width:140px}
 .lu-campo.lu-error .lu-input{border-color:var(--lu-error-texto)}
-.lu-msg-error{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--lu-error-texto)}
+.lu-msg-error{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--lu-error-texto)}
 .lu-check{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
 .lu-check input{width:20px;height:20px;accent-color:var(--lu-pizarra);margin-top:2px;flex:none}
 .lu-grupo{border:0;padding:0;margin:0 0 var(--lu-7)}
-.lu-grupo legend{font:600 var(--lu-t-h3)/1.25 var(--lu-sans);color:var(--lu-tinta);padding:0;margin-bottom:var(--lu-5)}
+.lu-grupo legend{font:600 var(--lu-t-h3)/1.25 var(--lu-titulo);color:var(--lu-tinta);padding:0;margin-bottom:var(--lu-5)}
 .lu-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--lu-5)}
 @media(max-width:600px){.lu-dos{grid-template-columns:1fr}}
 
@@ -178,7 +179,7 @@
 .lu-cal-top{display:flex;align-items:center;justify-content:space-between;gap:var(--lu-3);margin-bottom:var(--lu-4)}
 .lu-cal-meses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lu-7)}
 @media(max-width:760px){.lu-cal-meses{grid-template-columns:1fr}.lu-cal-meses .lu-mes+.lu-mes{display:none}}
-.lu-mes h4{font:600 20px/1 var(--lu-sans);color:var(--lu-tinta);text-align:center;margin:0 0 var(--lu-4)}
+.lu-mes h4{font:600 20px/1 var(--lu-titulo);color:var(--lu-tinta);text-align:center;margin:0 0 var(--lu-4)}
 .lu-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
 .lu-dias .dsem{font:500 12px/1 var(--lu-sans);color:var(--lu-suave);text-align:center;padding:8px 0}
 .lu-dia{position:relative;aspect-ratio:1/1;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:var(--lu-radio-sm);background:transparent;color:var(--lu-tinta);font:400 15px/1 var(--lu-sans);font-variant-numeric:tabular-nums;cursor:pointer;transition:background var(--lu-tiempo)}
@@ -197,7 +198,7 @@
 .lu-dia.inicio.fin{border-radius:var(--lu-radio-sm)}
 .lu-dia.inicio small,.lu-dia.fin small{color:var(--lu-cielo-texto);font-weight:500}
 .lu-dia.hoy::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--lu-pizarra)}
-.lu-leyenda{display:flex;flex-wrap:wrap;gap:var(--lu-5);margin-top:var(--lu-4);font-size:13px;color:var(--lu-suave)}
+.lu-leyenda{display:flex;flex-wrap:wrap;gap:var(--lu-5);margin-top:var(--lu-4);font-size:14px;color:var(--lu-suave)}
 .lu-leyenda span{display:inline-flex;align-items:center;gap:8px}
 .lu-leyenda i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid var(--lu-linea-fuerte)}
 
@@ -233,6 +234,6 @@
 /* ---------- Documento (contratos, cotizaciones; también para imprimir) ---------- */
 .lu-doc{background:#fff;color:var(--lu-pizarra);max-width:794px;margin:0 auto;padding:56px 64px;font-size:14px;line-height:1.6}
 .lu-doc-enc{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:16px;border-bottom:1px solid var(--lu-linea);margin-bottom:40px}
-.lu-doc h1{font:600 30px/1.15 var(--lu-sans);color:var(--lu-tinta);margin:0 0 6px}
+.lu-doc h1{font:600 30px/1.15 var(--lu-titulo);color:var(--lu-tinta);margin:0 0 6px}
 .lu-doc h2{font:500 12px/1.3 var(--lu-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--lu-tinta);margin:28px 0 8px}
 @media print{.lu-doc{padding:0;max-width:none}.lu-nav,.lu-no-imprimir{display:none!important}}
