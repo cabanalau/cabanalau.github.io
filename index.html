@@ -66,7 +66,6 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .hab::-webkit-scrollbar{display:none}
 .hab>div{flex:0 0 calc((100% - 64px)/5);min-width:200px;scroll-snap-align:start;padding:20px;background:var(--lu-arena);border-radius:var(--lu-radio)}
 @media(max-width:760px){.hab>div{flex-basis:72%}}
-.hab b{display:block;font:600 28px/1 var(--lu-titulo,var(--lu-sans));color:var(--lu-cielo-texto);margin-bottom:10px}
 .hab ul{margin:10px 0 0;padding-left:16px;font-size:15px}
 .ig-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .cerca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;border-top:1px solid var(--lu-linea);padding-top:24px}
@@ -180,10 +179,10 @@ footer p{margin:0 0 8px;font-size:15px}
 </div></div>
 
 <section class="lu-banda" id="espacios"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Espacios</h2><p class="lu-lead">Una sola casa, completa para tu grupo. Desliza y toca un espacio para ver sus fotos.</p></div>
+ <div class="cab"><h2 class="lu-h1">Espacios</h2><p class="lu-lead">Toca una foto para ver el resto de ese espacio.</p></div>
  <div class="espacios" id="espacios-lista"></div>
  <div class="esp-nav"><button class="lu-icon-btn" id="esp-ant" type="button" aria-label="Espacios anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="esp-sig" type="button" aria-label="Más espacios"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
- <div class="video"><button class="lu-icon-btn" id="b-video" type="button" aria-label="Ver el recorrido en video"><svg class="lu-i"><use href="#i-play"/></svg></button><div><b style="font-weight:500;color:var(--lu-tinta)">Recorrido por la casa</b><div class="lu-nota">Video · se reproduce solo cuando lo eliges</div></div></div>
+ <div class="video"><button class="lu-icon-btn" id="b-video" type="button" aria-label="Ver el recorrido en video"><svg class="lu-i"><use href="#i-play"/></svg></button><div><b style="font-weight:500;color:var(--lu-tinta)">Recorrido por la casa</b><div class="lu-nota">Video de casi 3 minutos</div></div></div>
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="casa"><div class="lu-wrap casa">
@@ -202,13 +201,13 @@ footer p{margin:0 0 8px;font-size:15px}
 </div></section>
 
 <section class="lu-banda" id="habitaciones"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Habitaciones</h2><p class="lu-lead">Cinco habitaciones con aire acondicionado para hasta 20 personas.</p></div>
+ <div class="cab"><h2 class="lu-h1">Habitaciones</h2><p class="lu-lead">Todas tienen aire acondicionado.</p></div>
  <div class="hab" id="hab"></div>
 </div></section>
 
 
 <section class="lu-banda" id="disponibilidad"><div class="lu-wrap">
- <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 1 de 2</b><span>Fechas y huéspedes</span><span class="lu-barra"><i style="width:50%"></i></span></div><h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. La casa se alquila completa; el valor aparece al cotizar.</p></div>
+ <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 1 de 2</b><span>Fechas y huéspedes</span><span class="lu-barra"><i style="width:50%"></i></span></div><h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. Los días tachados ya están reservados.</p></div>
  <div class="reserva">
   <div class="cal-caja" style="border:1px solid var(--lu-linea)">
    <div class="lu-cal-top"><button class="lu-icon-btn" id="ant" type="button" aria-label="Mes anterior"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><span class="lu-nota" id="cal-ayuda" aria-live="polite">Elige la fecha de llegada</span><button class="lu-icon-btn" id="sig" type="button" aria-label="Mes siguiente"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
@@ -271,7 +270,7 @@ footer p{margin:0 0 8px;font-size:15px}
 </div></section>
 
 <section class="lu-banda" id="condiciones"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Condiciones</h2><p class="lu-lead">Lo principal antes de reservar. El contrato tiene el detalle completo.</p></div>
+ <div class="cab"><h2 class="lu-h1">Condiciones</h2><p class="lu-lead">Esto es lo principal. El contrato tiene el detalle completo.</p></div>
  <div class="cond">
   <div><h3 class="lu-h3">Horarios</h3><p>Llegada a las 12:00 m. Salida a las 2:00 p. m. Las reservas con salida y entrada el mismo día necesitan autorización.</p></div>
   <div><h3 class="lu-h3">Pagos</h3><p>Anticipo del 50 % del hospedaje y el saldo completo siete días antes de la llegada. Si reservas con siete días o menos de anticipación, se paga el 100 %. Puedes hacer varios abonos.</p></div>
@@ -288,14 +287,14 @@ footer p{margin:0 0 8px;font-size:15px}
 </div></section>
 
 <section class="lu-banda" id="cerca"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Cerca de La U</h2><p class="lu-lead">Planes para un día distinto. Los tiempos son aproximados; confirma horarios y precios con el operador.</p></div>
+ <div class="cab"><h2 class="lu-h1">Cerca de La U</h2><p class="lu-lead">Los tiempos son aproximados. Confirma horarios y precios con quien preste el servicio.</p></div>
  <div class="cerca">
   <div><h3 class="lu-h3">Islas de San Bernardo</h3><p>Paseos en lancha desde el muelle de Tolú a Múcura, Tintipán y Santa Cruz del Islote. Cerca de una hora de trayecto. Se reserva con un día de anticipación y depende del estado del mar.</p></div>
-  <div><h3 class="lu-h3">Tolú</h3><p>Malecón, restaurantes de pescado, tiendas y mercado para abastecerse antes de llegar a la casa.</p></div>
-  <div><h3 class="lu-h3">Coveñas</h3><p>Playas, restaurantes y supermercados a pocos minutos en carro siguiendo la vía de la costa.</p></div>
-  <div><h3 class="lu-h3">Manglares de La Caimanera</h3><p>Recorridos en canoa por la ciénaga entre Tolú y Coveñas, ideales para ir con niños en la mañana.</p></div>
+  <div><h3 class="lu-h3">Tolú</h3><p>Malecón, restaurantes de pescado y tiendas. Buen sitio para hacer el mercado antes de llegar.</p></div>
+  <div><h3 class="lu-h3">Coveñas</h3><p>Playas, restaurantes y supermercados, por la vía de la costa.</p></div>
+  <div><h3 class="lu-h3">Manglares de La Caimanera</h3><p>Recorridos en canoa por la ciénaga, entre Tolú y Coveñas.</p></div>
  </div>
- <p class="lu-nota" style="margin-top:24px">¿Necesitas transporte o un paseo? Escríbenos y te pasamos contactos que conocemos.</p>
+ <p class="lu-nota" style="margin-top:24px">Si necesitas transporte o un paseo, escríbenos y te pasamos contactos que conocemos.</p>
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="opiniones" hidden><div class="lu-wrap">
@@ -380,9 +379,9 @@ async function api(params, cuerpo) {
 const INST = ['Cinco habitaciones','Cuatro baños','Aire acondicionado en las habitaciones','Piscina privada','Acceso directo a la playa','Zona exterior de descanso','Hamacas','Cancha de voleibol','Quiosco','Zona de BBQ','Cocina equipada','Sala y comedor','Wi-Fi','Televisión satelital','Parqueadero privado','Casa en el árbol'];
 
 const FAQ = [
-  ['¿Cuántas personas caben?', 'Hasta 20 personas en total, contando adultos y menores. No se aceptan más de 20.'],
+  ['¿Cuántas personas caben?', 'Hasta 20 personas en total, contando adultos y menores.'],
   ['¿Puedo alquilar solo una habitación o ir por el día?', 'No. La U se alquila solo completa y no ofrecemos pasadías.'],
-  ['¿El precio es por persona?', 'No, es por la casa completa y por noche. El valor depende de la temporada de cada noche y, en temporada baja, del tamaño del grupo. Usa el cotizador para ver el valor exacto de tus fechas.'],
+  ['¿El precio es por persona?', 'No, es por la casa completa y por noche. El valor depende de la temporada de cada noche y, en temporada baja, del tamaño del grupo. En el calendario ves el valor exacto de tus fechas.'],
   ['¿Hay estadía mínima?', 'No hay un mínimo automático. Puedes pedir una sola noche y revisamos cada solicitud.'],
   ['¿Qué incluye?', 'Dos colaboradoras para cocina y limpieza de 7:00 a. m. a 4:00 p. m. y un mayordomo para las labores exteriores y la playa. No incluye alimentos, bebidas ni transporte.'],
   ['¿Cuándo quedan reservadas mis fechas?', 'Cuando verificamos tu anticipo y confirmamos la reserva. Una cotización, una solicitud o un contrato firmado no apartan las fechas por sí solos.'],
@@ -419,13 +418,13 @@ $('#vv-cerrar').onclick = () => vv.close();
 vv.addEventListener('close', () => $('#tour').pause());
 
 const HAB = [
-  ['Principal', ['Cama king','Aire acondicionado','Baño privado abierto']],
-  ['Segunda', ['Dos camas semidobles','Aire acondicionado','Baño privado']],
-  ['Tercera', ['Una cama doble y una semidoble','Aire acondicionado','Baño']],
-  ['Cuarta', ['Dos camarotes y una cama sencilla','Aire acondicionado','Baño compartido']],
-  ['Quinta', ['Dos camarotes y una cama sencilla','Aire acondicionado','Baño compartido']]
+  ['Principal', ['Cama king','Baño privado abierto']],
+  ['Segunda', ['Dos camas semidobles','Baño privado']],
+  ['Tercera', ['Una cama doble y una semidoble','Baño']],
+  ['Cuarta', ['Dos camarotes y una cama sencilla','Baño compartido']],
+  ['Quinta', ['Dos camarotes y una cama sencilla','Baño compartido']]
 ];
-$('#hab').innerHTML = HAB.map(([n, l], i) => `<div><b>${i + 1}</b><h3 class="lu-h3">${n}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#hab').innerHTML = HAB.map(([n, l], i) => `<div><h3 class="lu-h3">${n}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const IG = Array.from({length: 22}, (_, i) => 'ig/p' + String(i).padStart(2, '0') + '.jpg');
 const car = $('#carrusel'), paso = () => car.clientWidth * 0.9;
