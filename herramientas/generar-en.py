@@ -4,7 +4,7 @@ Uso: python3 herramientas/generar-en.py   (desde la raíz del repo)
 Cada vez que cambie index.html, vuelve a correrlo. Si un texto ya no existe, avisa."""
 import sys, pathlib
 raiz = pathlib.Path(__file__).resolve().parent.parent
-s = (raiz / 'index.html').read_text(encoding='utf-8')
+s = (raiz / 'index.html').read_text(encoding='utf-8').replace('\u00a0', ' ')
 
 P = [
 # ---- head ----
@@ -248,6 +248,8 @@ for a, b in P:
     s = s.replace(a, b)
 # Notas internas: el idioma de la solicitud llega a la hoja
 s = s.replace("$('#f-obs').value.trim()].filter(Boolean", "$('#f-obs').value.trim(), 'Idioma: inglés'].filter(Boolean", 1)
+import sys; sys.path.insert(0, str(raiz / 'herramientas')); from espacios import aplicar
+s = aplicar(s)
 (raiz / 'en.html').write_text(s, encoding='utf-8')
 if faltan:
     print('NO ENCONTRADOS (revisar):'); [print(' -', x) for x in faltan]; sys.exit(1)
