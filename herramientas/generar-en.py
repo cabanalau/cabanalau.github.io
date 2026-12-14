@@ -37,8 +37,8 @@ P = [
 ('<h2 class="lu-h1">Espacios</h2><p class="lu-lead">Toca una foto para ver el resto de ese espacio.</p>', '<h2 class="lu-h1">Spaces</h2><p class="lu-lead">Tap a photo to see more of that space.</p>'),
 ('aria-label="Espacios anteriores"', 'aria-label="Previous spaces"'),
 ('aria-label="Más espacios"', 'aria-label="More spaces"'),
-('aria-label="Ver el recorrido en video"', 'aria-label="Watch the video tour"'),
-('>Recorrido por la casa</b><div class="lu-nota">Video de casi 3 minutos</div>', '>Tour of the house</b><div class="lu-nota">Video, almost 3 minutes</div>'),
+('<b>Recorrido por la casa</b><span>Video de casi 3 minutos</span>', '<b>Tour of the house</b><span>Video, almost 3 minutes</span>'),
+('aria-label="Ver el recorrido por la casa en video"', 'aria-label="Watch the video tour of the house"'),
 # ---- instagram ----
 ('aria-label="Publicaciones anteriores"', 'aria-label="Previous posts"'),
 ('aria-label="Publicaciones siguientes"', 'aria-label="Next posts"'),

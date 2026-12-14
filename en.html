@@ -54,7 +54,17 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .esp img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .esp:hover img{transform:scale(1.025)}
 .esp-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-.video{display:flex;gap:16px;align-items:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--lu-linea)}
+.video{position:relative;display:block;width:100%;margin-top:48px;padding:0;border:0;border-radius:var(--lu-radio);overflow:hidden;cursor:pointer;aspect-ratio:16/7;background:var(--lu-arena);text-align:left;font:inherit}
+.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transition:transform .8s ease}
+.video:hover img{transform:scale(1.03)}
+.video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,39,36,.05) 30%,rgba(43,39,36,.55) 100%)}
+.video-play{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--lu-tinta);box-shadow:0 0 0 10px rgba(255,255,255,.25);transition:transform .3s ease}
+.video:hover .video-play{transform:translate(-50%,-50%) scale(1.06)}
+.video-play .lu-i{width:28px;height:28px;margin-left:4px;fill:currentColor}
+.video-txt{position:absolute;z-index:1;left:24px;bottom:20px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.video-txt b{font-weight:600;font-size:22px}
+.video-txt span{font-size:15px;opacity:.9}
+@media(max-width:760px){.video{aspect-ratio:4/5;margin-top:32px}.video-txt{left:20px;bottom:18px}}
 .casa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 @media(max-width:860px){.casa{grid-template-columns:1fr}}
 .inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;padding:0;margin:0;list-style:none;font-size:15px}
@@ -180,7 +190,11 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="cab"><h2 class="lu-h1">Spaces</h2><p class="lu-lead">Tap a photo to see more of that space.</p></div>
  <div class="espacios" id="espacios-lista"></div>
  <div class="esp-nav"><button class="lu-icon-btn" id="esp-ant" type="button" aria-label="Previous spaces"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="esp-sig" type="button" aria-label="More spaces"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
- <div class="video"><button class="lu-icon-btn" id="b-video" type="button" aria-label="Watch the video tour"><svg class="lu-i"><use href="#i-play"/></svg></button><div><b style="font-weight:500;color:var(--lu-tinta)">Tour of the house</b><div class="lu-nota">Video, almost 3 minutes</div></div></div>
+ <button class="video" id="b-video" type="button" aria-label="Watch the video tour of the house">
+  <picture><source srcset="img/p-piscina.webp" type="image/webp"><img src="img/p-piscina.jpg" alt="" loading="lazy"></picture>
+  <span class="video-play"><svg class="lu-i" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+  <span class="video-txt"><b>Tour of the house</b><span>Video, almost 3 minutes</span></span>
+ </button>
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="instagram"><div class="lu-wrap">
