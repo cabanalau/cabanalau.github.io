@@ -520,7 +520,8 @@ async function cotizar() {
     r = T.cotizar({llegada, salida, huespedes: huesp, id: 'COT-' + HOY.replaceAll('-', '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase()});
     if (r.ok) consecutiva = T.analizarCruce(llegada, salida, OCUPADAS).consecutiva;
   } else {
-    r = {ok: false, errores: ['Estamos conectando con el sistema de reservas. Intenta de nuevo en unos segundos.']};
+    el.innerHTML = '<div style="display:flex;gap:12px;align-items:center;padding:20px 0;border-top:1px solid var(--lu-linea)"><span class="lu-carga"></span><span class="lu-nota">Conectando con el sistema de reservas…</span></div>';
+    return;
   }
   if (!r.ok) { ultima = null; barra(); el.innerHTML = `<div class="lu-aviso error" style="margin-top:8px">${r.errores.map(esc).join('<br>')}</div>`; return; }
   ultima = r;
