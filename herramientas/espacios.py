@@ -10,6 +10,7 @@ REGLAS = [
     (r'(\d) %', lambda m: f'{m[1]}{NB}%'),                                    # 50 %
     (r'(\d) (noches?|huéspedes|personas|minutos|días|meses|horas|nights?|guests|people|minutes|days|months|hours)\b',
      lambda m: f'{m[1]}{NB}{m[2]}'),
+    (r'(\d) (km|h|min)\b', lambda m: f'{m[1]}{NB}{m[2]}'),                    # 115 km, 2 h 30 min
     (r'\b(de|al|a|to|from|until) (\d{1,2}:\d{2})', lambda m: f'{m[1]}{NB}{m[2]}'),
 ]
 def aplicar(s):
