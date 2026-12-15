@@ -132,6 +132,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(max-width:860px){.cond{grid-template-columns:1fr}}
 .portal{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
 @media(max-width:900px){.portal{grid-template-columns:1fr}}
+.c-ficha{margin-top:24px;padding-top:20px;border-top:1px solid var(--lu-linea)}.c-ficha dl{margin:12px 0 0}.c-ficha dl>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--lu-linea);font-size:15px}.c-ficha dt{color:var(--lu-suave);flex:none}.c-ficha dd{margin:0;text-align:right}
 .pasos{list-style:none;padding:0;margin:20px 0;counter-reset:p}
 .pasos li{counter-increment:p;padding:14px 0 14px 44px;position:relative;border-bottom:1px solid var(--lu-linea);font-size:15px}
 .pasos li::before{content:counter(p);position:absolute;left:0;top:10px;font:600 22px/1 var(--lu-sans);color:var(--lu-cielo-texto)}
@@ -355,22 +356,20 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 
 
 
-<section class="lu-banda" id="mi-reserva" hidden><div class="lu-wrap portal">
+<section class="lu-banda" id="mi-reserva"><div class="lu-wrap portal">
  <div>
   <span class="lu-etiqueta">Mi reserva</span>
   <h2 class="lu-h1" style="margin-top:12px">Consulta tu reserva</h2>
-  <ol class="pasos">
-   <li>Escribe tu tipo y número de documento.</li>
-   <li>Te enviamos un código temporal al correo con el que hiciste la reserva.</li>
-   <li>Con el código ves el estado de tu reserva, el contrato, los pagos, el saldo y la lista de huéspedes.</li>
-  </ol>
-  <p class="lu-nota">Por seguridad, nunca mostramos si un documento tiene reservas antes de verificar el código.</p>
+  <p class="lu-lead" style="margin-top:16px">Escribe dos de estos tres datos: número de reserva, correo o número de documento.</p>
+  <p class="lu-nota">Pedimos dos datos para proteger tu información. Verás el estado, las fechas, lo pagado, el saldo y el contrato.</p>
  </div>
  <form id="consulta" novalidate style="align-self:end">
-  <div class="lu-campo"><label for="c-tipo">Tipo de documento</label><select class="lu-select" id="c-tipo"><option>Cédula de ciudadanía</option><option>Cédula de extranjería</option><option>Pasaporte</option><option>PPT</option></select></div>
-  <div class="lu-campo"><label for="c-doc">Número de documento</label><input class="lu-input" id="c-doc" inputmode="numeric"></div>
-  <button class="lu-btn lu-btn-pri" type="submit"><svg class="lu-i"><use href="#i-candado"/></svg>Enviarme el código</button>
+  <div class="lu-campo"><label for="c-res">Número de reserva</label><input class="lu-input" id="c-res" autocomplete="off" autocapitalize="characters" placeholder="LAU-WEB-4A5F3908"></div>
+  <div class="lu-campo"><label for="c-correo">Correo</label><input class="lu-input" id="c-correo" type="email" autocomplete="email" inputmode="email"></div>
+  <div class="lu-campo"><label for="c-doc">Número de documento</label><input class="lu-input" id="c-doc" autocomplete="off"></div>
+  <button class="lu-btn lu-btn-pri" type="submit"><svg class="lu-i"><use href="#i-candado"/></svg>Consultar</button>
   <div class="lu-aviso" id="c-msg" role="status" style="margin-top:20px" hidden></div>
+  <div id="c-res-lista"></div>
  </form>
 </div></section>
 </main>
@@ -381,7 +380,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div><span class="lu-etiqueta">Instagram y correo</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p><a class="lu-a" href="mailto:elfrancesu@gmail.com">elfrancesu@gmail.com</a></p></div>
  <div><span class="lu-etiqueta">Ubicación</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">Ver en Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Política de datos</a></p><p><a class="lu-a" href="en.html" lang="en">English</a></p></div>
 </div>
- <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a> · <a class="lu-a" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20consultar%20mi%20reserva" target="_blank" rel="noopener">Consultar mi reserva</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p></div></footer>
+ <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a> · <a class="lu-a" href="#mi-reserva">Consultar mi reserva</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p></div></footer>
 
 <dialog class="lu-visor" id="visor" aria-label="Fotos">
  <div class="lu-visor-top"><span class="lu-h3" id="v-titulo"></span><button class="lu-icon-btn" id="v-cerrar" type="button" aria-label="Cerrar"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
@@ -641,9 +640,33 @@ $('#forma').addEventListener('submit', async e => {
     aviso(msg, 'error', 'No pudimos enviar la solicitud. Revisa tu conexión o escríbenos por WhatsApp al +57 311 781 4920.');
   } finally { boton.disabled = false; }
 });
-$('#consulta').addEventListener('submit', e => {
+$('#consulta').addEventListener('submit', async e => {
   e.preventDefault();
-  aviso($('#c-msg'), $('#c-doc').value.trim() ? 'info' : 'error', $('#c-doc').value.trim() ? 'La consulta en línea estará disponible pronto. Mientras tanto, escríbenos por WhatsApp y te enviamos el estado de tu reserva.' : 'Escribe tu número de documento.');
+  const d = {accion: 'consultar', reserva: $('#c-res').value.trim(), correo: $('#c-correo').value.trim(), documento: $('#c-doc').value.trim()};
+  const msg = $('#c-msg'), lista = $('#c-res-lista'), boton = e.target.querySelector('button');
+  lista.innerHTML = '';
+  if ([d.reserva, d.correo, d.documento].filter(Boolean).length < 2) { aviso(msg, 'error', 'Escribe al menos dos de los tres datos.'); return; }
+  boton.disabled = true; aviso(msg, 'info', 'Buscando tu reserva…');
+  try {
+    const r = await api(null, d);
+    if (!r.ok) {
+      const t = (r.errores || []).join(' ');
+      aviso(msg, 'error', /no reconocida/i.test(t) ? 'La consulta en línea aún no está activa. Escríbenos por WhatsApp al +57 311 781 4920 y te contamos el estado de tu reserva.' : t);
+      return;
+    }
+    msg.hidden = true;
+    lista.innerHTML = r.reservas.map(x => `<div class="c-ficha"><h3 class="lu-h3">${x.reserva}</h3><dl>
+      <div><dt>Estado</dt><dd>${x.estado}</dd></div>
+      <div><dt>Fechas</dt><dd>${fLarga(x.llegada)} al ${fLarga(x.salida)} · ${x.noches} ${x.noches === 1 ? 'noche' : 'noches'}</dd></div>
+      <div><dt>Huéspedes</dt><dd>${x.huespedes}</dd></div>
+      <div><dt>Valor del hospedaje</dt><dd>${pesos(x.total)}</dd></div>
+      <div><dt>Pagado</dt><dd>${pesos(x.pagado)}</dd></div>
+      <div><dt>Saldo</dt><dd>${pesos(x.saldo)}${x.saldo > 0 && !x.pasada ? ` · hasta el ${fLarga(x.fechaLimiteSaldo)}` : ''}</dd></div>
+      <div><dt>Garantía</dt><dd>${pesos(x.garantia)}, aparte, al llegar</dd></div>
+      <div><dt>Contrato</dt><dd>${x.contrato}</dd></div></dl></div>`).join('');
+  } catch (x) {
+    aviso(msg, 'error', 'No pudimos consultar. Revisa tu conexión o escríbenos por WhatsApp al +57 311 781 4920.');
+  } finally { boton.disabled = false; }
 });
 
 // ---------- Navegación ----------

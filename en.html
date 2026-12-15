@@ -132,6 +132,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(max-width:860px){.cond{grid-template-columns:1fr}}
 .portal{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
 @media(max-width:900px){.portal{grid-template-columns:1fr}}
+.c-ficha{margin-top:24px;padding-top:20px;border-top:1px solid var(--lu-linea)}.c-ficha dl{margin:12px 0 0}.c-ficha dl>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--lu-linea);font-size:15px}.c-ficha dt{color:var(--lu-suave);flex:none}.c-ficha dd{margin:0;text-align:right}
 .pasos{list-style:none;padding:0;margin:20px 0;counter-reset:p}
 .pasos li{counter-increment:p;padding:14px 0 14px 44px;position:relative;border-bottom:1px solid var(--lu-linea);font-size:15px}
 .pasos li::before{content:counter(p);position:absolute;left:0;top:10px;font:600 22px/1 var(--lu-sans);color:var(--lu-cielo-texto)}
@@ -355,22 +356,20 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 
 
 
-<section class="lu-banda" id="mi-reserva" hidden><div class="lu-wrap portal">
+<section class="lu-banda" id="mi-reserva"><div class="lu-wrap portal">
  <div>
   <span class="lu-etiqueta">My booking</span>
   <h2 class="lu-h1" style="margin-top:12px">Check your booking</h2>
-  <ol class="pasos">
-   <li>Enter your ID type and number.</li>
-   <li>We send a temporary code to the email you used to book.</li>
-   <li>With the code you see your booking status, contract, payments, balance and guest list.</li>
-  </ol>
-  <p class="lu-nota">For security, we never show whether an ID has bookings before the code is verified.</p>
+  <p class="lu-lead" style="margin-top:16px">Enter two of these three: booking number, email or ID number.</p>
+  <p class="lu-nota">We ask for two details to protect your information. You will see the status, dates, amount paid, balance and contract.</p>
  </div>
  <form id="consulta" novalidate style="align-self:end">
-  <div class="lu-campo"><label for="c-tipo">ID type</label><select class="lu-select" id="c-tipo"><option value="Pasaporte">Passport</option><option value="Cédula de ciudadanía">Colombian ID (cédula)</option><option value="Cédula de extranjería">Colombian foreigner ID</option><option value="PPT">PPT</option></select></div>
-  <div class="lu-campo"><label for="c-doc">ID number</label><input class="lu-input" id="c-doc" inputmode="numeric"></div>
-  <button class="lu-btn lu-btn-pri" type="submit"><svg class="lu-i"><use href="#i-candado"/></svg>Send me the code</button>
+  <div class="lu-campo"><label for="c-res">Booking number</label><input class="lu-input" id="c-res" autocomplete="off" autocapitalize="characters" placeholder="LAU-WEB-4A5F3908"></div>
+  <div class="lu-campo"><label for="c-correo">Email</label><input class="lu-input" id="c-correo" type="email" autocomplete="email" inputmode="email"></div>
+  <div class="lu-campo"><label for="c-doc">ID number</label><input class="lu-input" id="c-doc" autocomplete="off"></div>
+  <button class="lu-btn lu-btn-pri" type="submit"><svg class="lu-i"><use href="#i-candado"/></svg>Check</button>
   <div class="lu-aviso" id="c-msg" role="status" style="margin-top:20px" hidden></div>
+  <div id="c-res-lista"></div>
  </form>
 </div></section>
 </main>
@@ -381,7 +380,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div><span class="lu-etiqueta">Instagram and email</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p><a class="lu-a" href="mailto:elfrancesu@gmail.com">elfrancesu@gmail.com</a></p></div>
  <div><span class="lu-etiqueta">Location</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">View on Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Privacy policy (Spanish)</a></p><p><a class="lu-a" href="./" lang="es">Español</a></p></div>
 </div>
- <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Privacy policy (Spanish)</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendence of Industry and Commerce</a> · <a class="lu-a" href="https://wa.me/573117814920?text=Hi%2C%20I%20would%20like%20to%20check%20my%20booking" target="_blank" rel="noopener">Check my booking</a></p><p>La U rejects the sexual exploitation of children and adolescents. It is a crime in Colombia.</p></div></footer>
+ <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Privacy policy (Spanish)</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendence of Industry and Commerce</a> · <a class="lu-a" href="#mi-reserva">Check my booking</a></p><p>La U rejects the sexual exploitation of children and adolescents. It is a crime in Colombia.</p></div></footer>
 
 <dialog class="lu-visor" id="visor" aria-label="Photos">
  <div class="lu-visor-top"><span class="lu-h3" id="v-titulo"></span><button class="lu-icon-btn" id="v-cerrar" type="button" aria-label="Close"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
@@ -641,9 +640,33 @@ $('#forma').addEventListener('submit', async e => {
     aviso(msg, 'error', 'We could not send the request. Check your connection or message us on WhatsApp at +57 311 781 4920.');
   } finally { boton.disabled = false; }
 });
-$('#consulta').addEventListener('submit', e => {
+$('#consulta').addEventListener('submit', async e => {
   e.preventDefault();
-  aviso($('#c-msg'), $('#c-doc').value.trim() ? 'info' : 'error', $('#c-doc').value.trim() ? 'Online lookup is coming soon. Meanwhile, message us on WhatsApp and we will send you your booking status.' : 'Enter your ID number.');
+  const d = {accion: 'consultar', reserva: $('#c-res').value.trim(), correo: $('#c-correo').value.trim(), documento: $('#c-doc').value.trim()};
+  const msg = $('#c-msg'), lista = $('#c-res-lista'), boton = e.target.querySelector('button');
+  lista.innerHTML = '';
+  if ([d.reserva, d.correo, d.documento].filter(Boolean).length < 2) { aviso(msg, 'error', 'Enter at least two of the three details.'); return; }
+  boton.disabled = true; aviso(msg, 'info', 'Looking up your booking…');
+  try {
+    const r = await api(null, d);
+    if (!r.ok) {
+      const t = (r.errores || []).join(' ');
+      aviso(msg, 'error', /no reconocida/i.test(t) ? 'Online lookup is not active yet. Message us on WhatsApp at +57 311 781 4920 and we will tell you your booking status.' : t);
+      return;
+    }
+    msg.hidden = true;
+    lista.innerHTML = r.reservas.map(x => `<div class="c-ficha"><h3 class="lu-h3">${x.reserva}</h3><dl>
+      <div><dt>Status</dt><dd>${x.estado}</dd></div>
+      <div><dt>Dates</dt><dd>${fLarga(x.llegada)} to ${fLarga(x.salida)} · ${x.noches} ${x.noches === 1 ? 'night' : 'nights'}</dd></div>
+      <div><dt>Guests</dt><dd>${x.huespedes}</dd></div>
+      <div><dt>Stay total</dt><dd>${pesos(x.total)}</dd></div>
+      <div><dt>Paid</dt><dd>${pesos(x.pagado)}</dd></div>
+      <div><dt>Balance</dt><dd>${pesos(x.saldo)}${x.saldo > 0 && !x.pasada ? ` · due by ${fLarga(x.fechaLimiteSaldo)}` : ''}</dd></div>
+      <div><dt>Deposit</dt><dd>${pesos(x.garantia)}, separate, on arrival</dd></div>
+      <div><dt>Contract</dt><dd>${x.contrato}</dd></div></dl></div>`).join('');
+  } catch (x) {
+    aviso(msg, 'error', 'We could not look it up. Check your connection or message us on WhatsApp at +57 311 781 4920.');
+  } finally { boton.disabled = false; }
 });
 
 // ---------- Navegación ----------
