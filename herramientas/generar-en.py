@@ -4,7 +4,7 @@ Uso: python3 herramientas/generar-en.py   (desde la raíz del repo)
 Cada vez que cambie index.html, vuelve a correrlo. Si un texto ya no existe, avisa."""
 import sys, pathlib
 raiz = pathlib.Path(__file__).resolve().parent.parent
-s = (raiz / 'index.html').read_text(encoding='utf-8')
+s = (raiz / 'index.html').read_text(encoding='utf-8').replace('\u00a0', ' ')
 
 P = [
 # ---- head ----
@@ -25,20 +25,20 @@ P = [
 ('aria-label="Abrir menú"', 'aria-label="Open menu"'),
 # ---- hero ----
 ('alt="Hamacas entre palmeras frente al mar en La U"', 'alt="Hammocks between palm trees facing the sea at La U"'),
-('<p>Una casa frente al mar, solo para tu grupo.</p>', '<p>A house on the beach, just for your group.</p>'),
+('<p>Un refugio privado frente al mar.</p>', '<p>A private beachfront retreat.</p>'),
 ('Consultar disponibilidad</a>', 'Check availability</a>'),
 ('>Conocer los espacios</a>', '>See the spaces</a>'),
 ('Hasta 20 huéspedes</span>', 'Up to 20 guests</span>'),
 ('5 habitaciones con aire</span>', '5 air-conditioned bedrooms</span>'),
 ('4 baños</span>', '4 bathrooms</span>'),
 ('Piscina privada</span>', 'Private pool</span>'),
-('Acceso directo a la playa</span>', 'Direct beach access</span>'),
+('Frente al mar, con salida directa a la playa</span>', 'Beachfront, with direct access to the sand</span>'),
 # ---- espacios ----
 ('<h2 class="lu-h1">Espacios</h2><p class="lu-lead">Toca una foto para ver el resto de ese espacio.</p>', '<h2 class="lu-h1">Spaces</h2><p class="lu-lead">Tap a photo to see more of that space.</p>'),
 ('aria-label="Espacios anteriores"', 'aria-label="Previous spaces"'),
 ('aria-label="Más espacios"', 'aria-label="More spaces"'),
-('aria-label="Ver el recorrido en video"', 'aria-label="Watch the video tour"'),
-('>Recorrido por la casa</b><div class="lu-nota">Video de casi 3 minutos</div>', '>Tour of the house</b><div class="lu-nota">Video, almost 3 minutes</div>'),
+('<b>Recorrido por la casa</b><span>Video de casi 3 minutos</span>', '<b>Tour of the house</b><span>Video, almost 3 minutes</span>'),
+('aria-label="Ver el recorrido por la casa en video"', 'aria-label="Watch the video tour of the house"'),
 # ---- instagram ----
 ('aria-label="Publicaciones anteriores"', 'aria-label="Previous posts"'),
 ('aria-label="Publicaciones siguientes"', 'aria-label="Next posts"'),
@@ -54,7 +54,6 @@ P = [
  '<h3 class="lu-h3">Included</h3><ul><li>Two staff members for cooking and cleaning, 7:00 a.m. to 4:00 p.m.</li><li>A caretaker for outdoor work and setting up the beach.</li></ul>'),
 ('<h3 class="lu-h3">No incluido</h3><ul><li>Alimentos y bebidas.</li><li>Transporte.</li><li>Otros servicios externos que no se hayan acordado por escrito.</li></ul>',
  '<h3 class="lu-h3">Not included</h3><ul><li>Food and drinks.</li><li>Transportation.</li><li>Other outside services not agreed in writing.</li></ul>'),
-('<h2 class="lu-h1">Habitaciones</h2><p class="lu-lead">Todas tienen aire acondicionado.</p>', '<h2 class="lu-h1">Bedrooms</h2><p class="lu-lead">All of them have air conditioning.</p>'),
 # ---- disponibilidad ----
 ('<b>Paso 1 de 2</b><span>Fechas y huéspedes</span>', '<b>Step 1 of 2</b><span>Dates and guests</span>'),
 ('<h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. Los días tachados ya están reservados.</p>', '<h2 class="lu-h1">Availability</h2></div><p class="lu-lead">Pick your check-in and check-out dates. Crossed-out days are already booked.</p>'),
@@ -145,8 +144,21 @@ P = [
 ("return d + ' ' + MESES[m-1].slice(0,3) + ' ' + y; };", "return MESES[m-1].slice(0,3) + ' ' + d + ', ' + y; };"),
 ("${['Lu','Ma','Mi','Ju','Vi','Sá','Do'].map", "${['Mo','Tu','We','Th','Fr','Sa','Su'].map"),
 # ---- JS: contenido ----
-("const INST = ['Cinco habitaciones','Cuatro baños','Aire acondicionado en las habitaciones','Piscina privada','Acceso directo a la playa','Zona exterior de descanso','Hamacas','Cancha de voleibol','Quiosco','Zona de BBQ','Cocina equipada','Sala y comedor','Wi-Fi','Televisión satelital','Parqueadero privado','Casa en el árbol'];",
+("const INST = ['Cinco habitaciones','Cuatro baños','Aire acondicionado en las habitaciones','Piscina privada','Frente al mar, con salida directa a la playa','Zona exterior de descanso','Hamacas','Cancha de voleibol','Quiosco','Zona de BBQ','Cocina equipada','Sala y comedor','Wi-Fi','Televisión satelital','Parqueadero privado','Casa en el árbol'];",
  "const INST = ['Five bedrooms','Four bathrooms','Air conditioning in the bedrooms','Private pool','Direct beach access','Outdoor lounge area','Hammocks','Volleyball court','Kiosk','BBQ area','Equipped kitchen','Living and dining room','Wi-Fi','Satellite TV','Private parking','Tree house'];"),
+('<h2 class="lu-h1">Habitaciones y distribución</h2><p class="lu-lead">Cinco habitaciones con aire acondicionado y cuatro baños. Caben hasta 20 personas en total.</p>', '<h2 class="lu-h1">Bedrooms and layout</h2><p class="lu-lead">Five air-conditioned bedrooms and four bathrooms. Up to 20 people in total.</p>'),
+("{t: 'Baños', d: 'Cuatro baños: uno compartido y tres privados.'", "{t: 'Bathrooms', d: 'Four bathrooms: one shared and three private.'"),
+("{n: 'Habitación 1', r: 'Hab. 1',", "{n: 'Bedroom 1', r: 'Room 1',"),
+("{n: 'Habitación 2', r: 'Hab. 2',", "{n: 'Bedroom 2', r: 'Room 2',"),
+("{n: 'Habitación 3', r: 'Hab. 3',", "{n: 'Bedroom 3', r: 'Room 3',"),
+("{n: 'Habitación 4', r: 'Hab. 4',", "{n: 'Bedroom 4', r: 'Room 4',"),
+("{n: 'Habitación principal', r: 'Principal',", "{n: 'Main bedroom', r: 'Main',"),
+("d: ['Dos camarotes: abajo cama doble y arriba cama sencilla', 'Una cama sencilla independiente'], b: 'Baño compartido con la habitación 2'", "d: ['Two bunk beds: double bed below, single bed above', 'One separate single bed'], b: 'Bathroom shared with bedroom 2'"),
+("d: ['Dos camarotes: abajo cama doble y arriba cama sencilla', 'Una cama sencilla independiente'], b: 'Baño compartido con la habitación 1'", "d: ['Two bunk beds: double bed below, single bed above', 'One separate single bed'], b: 'Bathroom shared with bedroom 1'"),
+("d: ['Una cama matrimonial'], b: 'Baño privado'", "d: ['One double bed'], b: 'Private bathroom'"),
+("d: ['Dos camas sencillas'], b: 'Baño privado'", "d: ['Two single beds'], b: 'Private bathroom'"),
+("d: ['Una cama matrimonial', 'Una cama sencilla adicional'], b: 'Baño privado'", "d: ['One double bed', 'One extra single bed'], b: 'Private bathroom'"),
+("const HAB_TXT = {personas: 'personas', aire: 'Aire acondicionado', fotos: 'Fotos pronto', total: 'personas en total', nota: 'Capacidad máxima de la casa: 20 huéspedes, incluidos los menores. La cama sencilla adicional de la habitación principal no suma cupos.'};", "const HAB_TXT = {personas: 'guests', aire: 'Air conditioning', fotos: 'Photos coming soon', total: 'guests in total', nota: 'Maximum capacity of the house: 20 guests, children included. The extra single bed in the main bedroom does not add to the capacity.'};"),
 ("['¿Cuántas personas caben?', 'Hasta 20 personas en total, contando adultos y menores.']", "['How many people fit?', 'Up to 20 people in total, adults and children included.']"),
 ("['¿Puedo alquilar solo una habitación o ir por el día?', 'No. La U se alquila solo completa y no ofrecemos pasadías.']", "['Can I rent a single room or come for the day?', 'No. La U is rented only as a whole and we do not offer day passes.']"),
 ("['¿El precio es por persona?', 'No, es por la casa completa y por noche. El valor depende de la temporada de cada noche y, en temporada baja, del tamaño del grupo. Al elegir tus fechas ves el valor exacto.']",
@@ -157,22 +169,25 @@ P = [
 ("['¿Cuándo quedan reservadas mis fechas?', 'Cuando verificamos tu anticipo y confirmamos la reserva. Una cotización, una solicitud o un contrato firmado no apartan las fechas por sí solos.']",
  "['When are my dates booked?', 'When we verify your deposit and confirm the booking. A quote, a request or a signed contract do not hold the dates on their own.']"),
 ("['¿Puedo llevar mascota?', 'Solo con autorización previa. Cuéntanos en la solicitud.']", "['Can I bring a pet?', 'Only with prior approval. Tell us in your request.']"),
-("['¿Cómo llego?', 'La ubicación oficial está en Google Maps. Al confirmar la reserva te enviamos las indicaciones de llegada.']", "['How do I get there?', 'The official location is on Google Maps. When your booking is confirmed we send you directions.']"),
-("{t: 'Playa', d: 'Arena y palmeras a unos pasos de la casa.'", "{t: 'Beach', d: 'Sand and palm trees a few steps from the house.'"),
+('<h2 class="lu-h1">Ubicación y cómo llegar</h2><p class="lu-lead">La U está frente al mar en Playa El Francés, Santiago de Tolú (Sucre). Sales de la casa y estás en la arena.</p>', '<h2 class="lu-h1">Location and getting here</h2><p class="lu-lead">La U is right on the beach at Playa El Francés, Santiago de Tolú (Sucre). Step out of the house and you are on the sand.</p>'),
+('<h3 class="lu-h3">Aeropuerto de Tolú</h3>', '<h3 class="lu-h3">Tolú airport</h3>'),
+('<h3 class="lu-h3">Aeropuerto de Montería</h3>', '<h3 class="lu-h3">Montería airport</h3>'),
+('<h3 class="lu-h3">Aeropuerto de Cartagena</h3>', '<h3 class="lu-h3">Cartagena airport</h3>'),
+('<span>unos 30 min en carro</span>', '<span>about 30 min by car</span>'),
+('<span>unas 2 h 30 min en carro</span>', '<span>about 2 h 30 min by car</span>'),
+('<span>unas 3 h 20 min en carro</span>', '<span>about 3 h 20 min by car</span>'),
+('Distancias y tiempos aproximados en carro, según Google Maps. Pueden variar con el tráfico.', 'Approximate driving distances and times, according to Google Maps. They may vary with traffic.'),
+('Ver la ubicación en Google Maps</a>', 'See the location on Google Maps</a>'),
+("['¿Cómo llego?', 'El aeropuerto más cercano es el de Tolú, a unos 30 minutos en carro. Montería queda a unas 2 h 30 min y Cartagena a unas 3 h 20 min. Al confirmar la reserva te enviamos las indicaciones de llegada.']", "['How do I get there?', 'The nearest airport is Tolú, about 30 minutes away by car. Montería is about 2 h 30 min away and Cartagena about 3 h 20 min. Once your booking is confirmed we send you arrival directions.']"),
+("{t: 'Playa', d: 'La casa está frente al mar, con salida directa a la arena.'", "{t: 'Beach', d: 'The house is right on the beach, with direct access to the sand.'"),
 ("{t: 'Piscina', d: 'Piscina privada con vista al mar.'", "{t: 'Pool', d: 'Private pool with sea view.'"),
 ("{t: 'Sala y comedor', d: 'Techos altos de madera y la mesa larga.'", "{t: 'Living and dining', d: 'High wooden ceilings and the long table.'"),
 ("{t: 'Habitaciones', d: 'Cinco habitaciones con aire acondicionado.'", "{t: 'Bedrooms', d: 'Five air-conditioned bedrooms.'"),
-("{t: 'Baños', d: 'Cuatro baños, uno con ducha al aire libre.'", "{t: 'Bathrooms', d: 'Four bathrooms, one with an outdoor shower.'"),
 ("{t: 'Cocina', d: 'Cocina equipada y abierta.'", "{t: 'Kitchen', d: 'Open, equipped kitchen.'"),
 ("{t: 'Quiosco y BBQ', d: 'Sombra, mesa y BBQ frente a la playa.'", "{t: 'Kiosk and BBQ', d: 'Shade, table and BBQ by the beach.'"),
 ("{t: 'La casa', d: 'Arquitectura caribeña, jardín y casa en el árbol.'", "{t: 'The house', d: 'Caribbean architecture, garden and tree house.'"),
 ("aria-label=\"${e.t}, ${e.f.length} fotos\"", "aria-label=\"${e.t}, ${e.f.length} photos\""),
 ("`${i + 1} de ${cur.length}`", "`${i + 1} of ${cur.length}`"),
-("['Principal', ['Cama king','Baño privado abierto']]", "['Main', ['King bed','Private open bathroom']]"),
-("['Segunda', ['Dos camas semidobles','Baño privado']]", "['Second', ['Two full beds','Private bathroom']]"),
-("['Tercera', ['Una cama doble y una semidoble','Baño']]", "['Third', ['One queen and one full bed','Bathroom']]"),
-("['Cuarta', ['Dos camarotes y una cama sencilla','Baño compartido']]", "['Fourth', ['Two bunk beds and one twin bed','Shared bathroom']]"),
-("['Quinta', ['Dos camarotes y una cama sencilla','Baño compartido']]", "['Fifth', ['Two bunk beds and one twin bed','Shared bathroom']]"),
 ("'<small>Llegada</small>' : f === salida ? '<small>Salida</small>'", "'<small>In</small>' : f === salida ? '<small>Out</small>'"),
 ("est === 'ocupado' ? ', reservado' : est === 'pasado' ? ', fecha pasada' : ''", "est === 'ocupado' ? ', booked' : est === 'pasado' ? ', past date' : ''"),
 ("!llegada ? 'Elige la fecha de llegada' : !salida ? 'Ahora la fecha de salida' : 'Fechas elegidas'", "!llegada ? 'Pick your check-in date' : !salida ? 'Now your check-out date' : 'Dates selected'"),
@@ -248,6 +263,8 @@ for a, b in P:
     s = s.replace(a, b)
 # Notas internas: el idioma de la solicitud llega a la hoja
 s = s.replace("$('#f-obs').value.trim()].filter(Boolean", "$('#f-obs').value.trim(), 'Idioma: inglés'].filter(Boolean", 1)
+import sys; sys.path.insert(0, str(raiz / 'herramientas')); from espacios import aplicar
+s = aplicar(s)
 (raiz / 'en.html').write_text(s, encoding='utf-8')
 if faltan:
     print('NO ENCONTRADOS (revisar):'); [print(' -', x) for x in faltan]; sys.exit(1)
