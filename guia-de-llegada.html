@@ -32,6 +32,7 @@ body{margin:0}
 .hero-en p{font-size:19px;margin:0 0 24px;max-width:34ch}
 .fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:24px 0}
 .fotos img{flex:0 0 78%;max-width:420px;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border-radius:var(--lu-radio)}
+.viaje{margin:24px 0;padding:20px 0;border-top:1px solid var(--lu-linea);border-bottom:1px solid var(--lu-linea)}.viaje p{margin:4px 0}.viaje-f{font:600 22px/1.3 var(--lu-titulo,Inter,sans-serif);color:var(--lu-tinta)}
 .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 </style>
 </head>
@@ -41,6 +42,13 @@ body{margin:0}
 <p class="nota">Para huéspedes con reserva confirmada</p>
 <h1>Guía de llegada</h1>
 <p>Guárdala en tu celular para tenerla a mano durante el viaje.</p>
+<div class="viaje" id="viaje" hidden>
+ <p class="nota">Tu viaje</p>
+ <p class="viaje-f" id="v-fechas"></p>
+ <p id="v-cuenta"></p>
+ <p class="nota" id="v-sol"></p>
+</div>
+<p><button class="lu-btn lu-btn-sec" id="compartir" type="button">Compartir con mi grupo</button></p>
 
 <h2>Cómo llegar</h2>
 <p>La U está en Guacamaya, Playa El Francés, Santiago de Tolú (Sucre).</p>
@@ -63,12 +71,15 @@ body{margin:0}
 <li>Si quieres llevar mascota o hacer fogata, pide autorización antes.</li>
 </ul>
 
-<h2>Qué llevar</h2>
+<h2>Incluido en la casa</h2>
 <ul>
-<li>Alimentos y bebidas: no están incluidos. Las colaboradoras cocinan lo que lleves.</li>
-<li>Bloqueador solar, repelente y ropa de playa.</li>
-<li>Si necesitas algo más de la casa, pregúntanos antes de viajar.</li>
+<li>Aseo de la casa a cargo del personal.</li>
+<li>Toallas de baño y toallas de playa.</li>
+<li>Alimentos y bebidas no están incluidos. Las colaboradoras cocinan lo que lleven.</li>
 </ul>
+<h2>Mercado</h2>
+<p>En Tolú hay Éxito, Olímpica y Tiendas D1, entre otros. Para domicilios a la casa, pídenos los contactos que conocemos.</p>
+<p><a href="https://www.accuweather.com/es/co/tolu/111427/daily-weather-forecast/111427" target="_blank" rel="noopener">Ver el pronóstico del tiempo en Tolú</a></p>
 
 <h2>Reglas de la casa</h2>
 <ul>
@@ -88,6 +99,39 @@ body{margin:0}
 <p>Cualquier novedad, escríbenos o llámanos al <a href="https://wa.me/573117814920">+57 311 781 4920</a>.</p>
 <p class="nota">El contrato firmado es el que manda. Esta guía resume lo principal.</p>
 </main>
+<script>
+// Atardecer (hora de Colombia, UTC-5) por la ecuación de la NOAA. lat/lon de La U.
+function atardecerLaU(fecha) {
+  const lat = 9.5917654, lon = -75.5706911, rad = Math.PI / 180;
+  const y = fecha.getFullYear(), m = fecha.getMonth(), d = fecha.getDate();
+  const n = Math.round((Date.UTC(y, m, d) - Date.UTC(2000, 0, 1, 12)) / 864e5);
+  const J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+  const C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+  const L = (M + C + 180 + 102.9372) % 360;
+  const Jt = 2451545 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+  const dec = Math.asin(Math.sin(L * rad) * Math.sin(23.44 * rad));
+  const w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad;
+  const ms = (Jt + w / 360 - 2440587.5) * 864e5 - 5 * 36e5;
+  const t = new Date(ms); return [t.getUTCHours(), t.getUTCMinutes()];
+}
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],DSEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const iso=/^\d{4}-\d{2}-\d{2}$/,q=new URLSearchParams(location.search),ll=q.get('llegada'),sa=q.get('salida');
+const fecha=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const larga=d=>DSEM[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()];
+const hora=([h,m])=>`${h%12||12}:${String(m).padStart(2,'0')}\u00a0${h<12?'a.\u00a0m.':'p.\u00a0m.'}`;
+if(ll&&sa&&iso.test(ll)&&iso.test(sa)&&sa>ll){
+ const a=fecha(ll),b=fecha(sa),n=Math.round((b-a)/864e5),hoy=new Date();hoy.setHours(12,0,0,0);const f=Math.round((a-hoy)/864e5);
+ document.getElementById('v-fechas').textContent=`Del ${larga(a)} al ${larga(b)} de ${b.getFullYear()} · ${n} ${n===1?'noche':'noches'}`;
+ document.getElementById('v-cuenta').textContent=f>1?`Faltan ${f} días.`:f===1?'Llegan mañana.':f===0?'Llegan hoy, desde las 12:00 m.':'';
+ document.getElementById('v-sol').textContent=`Atardecer el día de llegada: hacia las ${hora(atardecerLaU(a))}`;
+ document.getElementById('viaje').hidden=false;
+}
+document.getElementById('compartir').onclick=async()=>{
+ const url=location.href,t='Guía de llegada a La U';
+ if(navigator.share){try{await navigator.share({title:t,url});return}catch(e){if(e.name==='AbortError')return}}
+ location.href='https://wa.me/?text='+encodeURIComponent(t+': '+url);
+};
+</script>
 <footer class="pie-arco" style="border-top:1px solid var(--lu-linea);margin-top:56px;padding:28px var(--lu-margen) 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--lu-suave)">
  <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--lu-tinta)"><img src="logo/la-u_arco_teca.svg" alt="" width="32" height="32" style="height:32px;width:auto"><span class="lu-logo" style="font-size:28px">La U</span></a>
  <span>Playa El Francés · Tolú · Colombia</span>
