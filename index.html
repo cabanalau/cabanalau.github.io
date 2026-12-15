@@ -107,7 +107,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .campo-extra[hidden]{display:none}
 @media(max-width:760px){.nav-wa span{display:none}}
 .carrusel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
-.carrusel a{flex:0 0 clamp(200px,24vw,280px);scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;background:var(--lu-arena)}
+.carrusel a{flex:0 0 clamp(240px,72vw,320px);scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;background:var(--lu-arena)}
 .carrusel img{width:100%;height:100%;object-fit:cover}
 .reserva{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:start}
 @media(max-width:980px){.reserva{grid-template-columns:1fr}}
@@ -133,6 +133,11 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .portal{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
 @media(max-width:900px){.portal{grid-template-columns:1fr}}
 .c-ficha{margin-top:24px;padding-top:20px;border-top:1px solid var(--lu-linea)}.c-ficha dl{margin:12px 0 0}.c-ficha dl>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--lu-linea);font-size:15px}.c-ficha dt{color:var(--lu-suave);flex:none}.c-ficha dd{margin:0;text-align:right}
+.mosaico{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;background:#fff}.mosaico img{width:100%;height:clamp(220px,36vw,520px);object-fit:cover;display:block}
+@media(max-width:700px){.mosaico{grid-template-columns:1fr 1fr}.mosaico picture:first-child{grid-column:1/-1}.mosaico img{height:220px}.mosaico picture:first-child img{height:300px}}
+.franja-foto{position:relative;min-height:clamp(360px,60vh,620px);display:flex;align-items:end;overflow:hidden}.franja-foto picture,.franja-foto>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.franja-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,39,36,.7),rgba(43,39,36,.15) 70%)}
+.franja-foto-txt{position:relative;z-index:1;width:min(1180px,100% - 48px);margin:0 auto;padding:0 0 clamp(32px,6vw,64px)}.franja-foto-txt h2{color:#fff;margin-bottom:20px}
 .pasos{list-style:none;padding:0;margin:20px 0;counter-reset:p}
 .pasos li{counter-increment:p;padding:14px 0 14px 44px;position:relative;border-bottom:1px solid var(--lu-linea);font-size:15px}
 .pasos li::before{content:counter(p);position:absolute;left:0;top:10px;font:600 22px/1 var(--lu-sans);color:var(--lu-cielo-texto)}
@@ -215,6 +220,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="ig-top"><div><span class="lu-etiqueta">Instagram</span><h2 class="lu-h2" style="margin-top:10px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/" style="text-decoration:none">@u.playaelfrances</a></h2></div>
   <div class="fila" style="display:flex;gap:8px"><button class="lu-icon-btn" id="ig-ant" type="button" aria-label="Publicaciones anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="ig-sig" type="button" aria-label="Publicaciones siguientes"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div></div>
  <div class="carrusel" id="carrusel" tabindex="0" aria-label="Publicaciones de Instagram"></div>
+ <p style="margin-top:20px"><a class="lu-btn lu-btn-sec" href="https://www.instagram.com/u.playaelfrances/" target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-camara"/></svg>Seguir en Instagram</a></p>
 </div></section>
 
 <section class="lu-banda" id="casa"><div class="lu-wrap casa">
@@ -232,12 +238,16 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  </div>
 </div></section>
 
+<div class="mosaico" aria-hidden="true"><picture><source srcset="img/p-atardecer.webp" type="image/webp"><img src="img/p-atardecer.jpg" alt="" loading="lazy"></picture><picture><source srcset="img/p-kiosco.webp" type="image/webp"><img src="img/p-kiosco.jpg" alt="" loading="lazy"></picture><picture><source srcset="img/p-corredor.webp" type="image/webp"><img src="img/p-corredor.jpg" alt="" loading="lazy"></picture></div>
+
 <section class="lu-banda lu-banda-arena" id="habitaciones"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Habitaciones y distribución</h2><p class="lu-lead">Cinco habitaciones con aire acondicionado y cuatro baños. Caben hasta 20 personas en total.</p></div>
  <div class="hab" id="hab"></div>
  <p class="lu-nota hab-nota" id="hab-nota"></p>
 </div></section>
 
+
+<div class="franja-foto"><picture><source srcset="img/p-playa2.webp" type="image/webp"><img src="img/p-playa2.jpg" alt="" loading="lazy"></picture><div class="franja-foto-txt"><h2 class="lu-h1">Tu grupo, frente al mar</h2><a class="lu-btn lu-btn-pri" href="#disponibilidad"><svg class="lu-i"><use href="#i-calendario"/></svg>Elegir fechas</a></div></div>
 
 <section class="lu-banda" id="disponibilidad"><div class="lu-wrap">
  <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 1 de 2</b><span>Fechas y huéspedes</span><span class="lu-barra"><i style="width:50%"></i></span></div><h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. Los días tachados ya están reservados.</p></div>
