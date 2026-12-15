@@ -82,7 +82,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .llegar-d b{font-size:26px;font-weight:600;color:var(--lu-tinta);line-height:1.1}
 .llegar-d span{font-size:15px;color:var(--lu-suave)}
 @media(max-width:760px){.llegar{grid-template-columns:1fr;gap:12px}.llegar>div{padding:20px}}
-.hab{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.hab{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}.hab>.hab-c{flex:0 1 calc((100% - 32px)/3);min-width:260px}@media(max-width:860px){.hab>.hab-c{flex-basis:calc((100% - 16px)/2)}}@media(max-width:600px){.hab>.hab-c{flex-basis:100%}}
 .hab-c{background:#fff;border-radius:var(--lu-radio);overflow:hidden;display:flex;flex-direction:column}
 .hab-cuerpo{padding:20px}
 .hab-camas{display:flex;gap:6px;color:var(--lu-teca);margin:14px 0 4px}.hab-camas .lu-i{width:32px;height:32px;stroke-width:1.3}
@@ -139,6 +139,8 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 footer{border-top:1px solid var(--lu-linea);padding-block:56px}
 footer .cols{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:32px;align-items:start}
 footer p{margin:0 0 8px;font-size:15px}
+.exp>div{display:flex;flex-direction:column}.exp-btn{margin-top:auto;align-self:flex-start;min-height:42px;padding:0 16px}.exp p{margin-bottom:16px}
+.pie-legal{margin-top:40px;padding-top:24px;border-top:1px solid var(--lu-linea)}.pie-legal p{font-size:13px;color:var(--lu-suave)}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .cols{grid-template-columns:1fr}}
 input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:light}
@@ -173,7 +175,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 
 <header class="lu-nav"><div class="lu-wrap">
  <a class="lu-logo" href="#inicio" aria-label="La U, inicio">La U</a>
- <nav class="lu-nav-links" aria-label="Principal"><a href="#espacios">Espacios</a><a href="#casa">La casa</a><a href="#disponibilidad">Disponibilidad</a><a href="#condiciones">Condiciones</a><a href="#preguntas">Preguntas</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
+ <nav class="lu-nav-links" aria-label="Principal"><a href="#espacios">Espacios</a><a href="#casa">La casa</a><a href="#habitaciones">Habitaciones</a><a href="#disponibilidad">Reserva</a><a href="#condiciones">Condiciones</a><a href="#preguntas">Preguntas</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
  <a class="lu-btn lu-btn-sec nav-wa" href="https://wa.me/573117814920" style="min-height:42px;padding:0 16px" aria-label="Escríbenos por WhatsApp"><svg class="lu-i"><use href="#i-mensaje"/></svg><span>WhatsApp</span></a>
  <button class="lu-icon-btn lu-nav-menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="lu-i"><use href="#i-menu"/></svg></button>
 </div></header>
@@ -194,11 +196,11 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <span><svg class="lu-i"><use href="#i-cama"/></svg>5 habitaciones con aire</span>
  <span><svg class="lu-i"><use href="#i-bano"/></svg>4 baños</span>
  <span><svg class="lu-i"><use href="#i-piscina"/></svg>Piscina privada</span>
- <span><svg class="lu-i"><use href="#i-playa"/></svg>Frente al mar, con salida directa a la playa</span>
+ <span><svg class="lu-i"><use href="#i-playa"/></svg>Casa a pie de playa</span>
 </div></div>
 
 <section class="lu-banda" id="espacios"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Espacios</h2><p class="lu-lead">Toca una foto para ver el resto de ese espacio.</p></div>
+ <div class="cab"><h2 class="lu-h1">Espacios</h2><p class="lu-lead">De la casa a la arena en pocos pasos. Toca una foto para ver el resto de ese espacio.</p></div>
  <div class="espacios" id="espacios-lista"></div>
  <div class="esp-nav"><button class="lu-icon-btn" id="esp-ant" type="button" aria-label="Espacios anteriores"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="esp-sig" type="button" aria-label="Más espacios"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
  <button class="video" id="b-video" type="button" aria-label="Ver el recorrido por la casa en video">
@@ -217,7 +219,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 <section class="lu-banda" id="casa"><div class="lu-wrap casa">
  <div>
   <h2 class="lu-h1">La casa</h2>
-  <p class="lu-lead" style="margin-top:20px">La U está en Guacamaya, Playa El Francés, en Santiago de Tolú (Sucre). Se alquila solo completa, para un grupo de hasta 20 personas entre adultos y menores. No alquilamos habitaciones sueltas ni ofrecemos pasadías.</p>
+  <p class="lu-lead" style="margin-top:20px">La U está en Guacamaya, Playa El Francés, en Santiago de Tolú (Sucre). Se reserva en exclusiva para un solo grupo de hasta 20 personas, entre adultos y menores. No alquilamos habitaciones sueltas ni ofrecemos pasadías.</p>
   <p class="lu-nota">Mascotas únicamente con autorización previa.</p>
  </div>
  <div>
@@ -302,7 +304,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
   <div><h3 class="lu-h3">Pagos</h3><p>Anticipo del 50 % del hospedaje y el saldo completo siete días antes de la llegada. Si reservas con siete días o menos de anticipación, se paga el 100 %. Puedes hacer varios abonos.</p></div>
   <div><h3 class="lu-h3">Garantía</h3><p>Depósito reembolsable de $500.000 que se hace al llegar, en efectivo o por transferencia; lo eliges al firmar el contrato. No está incluido en el valor del hospedaje y se devuelve al salir, según el contrato.</p></div>
   <div><h3 class="lu-h3">Cancelaciones</h3><p>No son reembolsables, salvo los derechos que da la ley.</p></div>
-  <div><h3 class="lu-h3">Fuerza mayor</h3><p>Se puede reprogramar dentro de los doce meses siguientes, sin cobrar diferencias por cambio de temporada, según el contrato.</p></div>
+  <div><h3 class="lu-h3">Fuerza mayor</h3><p>Si una causa de fuerza mayor impide usar la casa, acordamos otra fecha dentro de los doce meses siguientes, según disponibilidad, y abonamos lo pagado a la nueva reserva. Si la nueva fecha es de una temporada más costosa, se paga la diferencia. No aplica a cancelaciones voluntarias.</p></div>
   <div><h3 class="lu-h3">Cotizaciones</h3><p>Valen 24 horas y dependen de la disponibilidad. Las fechas no se apartan con una cotización ni con una solicitud.</p></div>
  </div>
 </div></section>
@@ -332,6 +334,18 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
   <div><h3 class="lu-h3">Manglares de La Caimanera</h3><p>Recorridos en canoa por la ciénaga, entre Tolú y Coveñas.</p></div>
  </div>
  <p class="lu-nota" style="margin-top:24px">Si necesitas transporte o un paseo, escríbenos y te pasamos contactos que conocemos.</p>
+</div></section>
+
+<section class="lu-banda lu-banda-arena" id="experiencias"><div class="lu-wrap">
+ <div class="cab"><h2 class="lu-h1">Experiencias</h2><p class="lu-lead">La U no presta estos servicios. Te compartimos contactos de proveedores que conocemos, y tú acuerdas con ellos el precio y los detalles.</p></div>
+ <div class="cerca exp">
+  <div><h3 class="lu-h3">Día en las islas de San Bernardo</h3><p>Paseo en lancha a Múcura, Tintipán y Santa Cruz del Islote, con salida desde Tolú.</p><a class="lu-btn lu-btn-sec exp-btn" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20el%20contacto%20para%20un%20d%C3%ADa%20en%20las%20islas%20de%20San%20Bernardo." target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-mensaje"/></svg>Pedir contacto</a></div>
+  <div><h3 class="lu-h3">Recorrido por los manglares</h3><p>Paseo en canoa por la ciénaga de La Caimanera.</p><a class="lu-btn lu-btn-sec exp-btn" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20el%20contacto%20para%20un%20recorrido%20por%20los%20manglares." target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-mensaje"/></svg>Pedir contacto</a></div>
+  <div><h3 class="lu-h3">Parrillada o cena frente al mar</h3><p>Para el grupo, en la playa de la casa.</p><a class="lu-btn lu-btn-sec exp-btn" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20el%20contacto%20para%20una%20parrillada%20o%20cena%20frente%20al%20mar." target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-mensaje"/></svg>Pedir contacto</a></div>
+  <div><h3 class="lu-h3">Chef o cocinera para el grupo</h3><p>Menú de mariscos o de comida típica, preparado en la casa.</p><a class="lu-btn lu-btn-sec exp-btn" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20el%20contacto%20para%20un%20chef%20o%20cocinera%20para%20el%20grupo." target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-mensaje"/></svg>Pedir contacto</a></div>
+  <div><h3 class="lu-h3">Celebraciones pequeñas</h3><p>Cumpleaños, aniversarios, despedidas o bodas íntimas.</p><a class="lu-btn lu-btn-sec exp-btn" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20el%20contacto%20para%20una%20celebraci%C3%B3n%20peque%C3%B1a." target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-mensaje"/></svg>Pedir contacto</a></div>
+  <div><h3 class="lu-h3">Traslado desde el aeropuerto</h3><p>Desde el aeropuerto de Tolú o de Montería.</p><a class="lu-btn lu-btn-sec exp-btn" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20el%20contacto%20para%20un%20traslado%20desde%20el%20aeropuerto." target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-mensaje"/></svg>Pedir contacto</a></div>
+ </div>
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="opiniones" hidden><div class="lu-wrap">
@@ -364,9 +378,10 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 <footer><div class="lu-wrap cols">
  <div><div style="display:flex;align-items:center;gap:14px"><img src="logo/la-u_arco_teca.svg" alt="" width="40" height="40" style="height:40px;width:auto"><div class="lu-logo" style="font-size:44px;color:var(--lu-tinta)">La U</div></div><div class="lu-nota" style="margin-top:10px">Playa El Francés · Tolú · Colombia</div></div>
  <div><span class="lu-etiqueta">WhatsApp</span><p style="margin-top:8px"><a class="lu-a" href="https://wa.me/573117814920">+57 311 781 4920</a></p></div>
- <div><span class="lu-etiqueta">Instagram y correo</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p>elfrancesu@gmail.com</p></div>
+ <div><span class="lu-etiqueta">Instagram y correo</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p><a class="lu-a" href="mailto:elfrancesu@gmail.com">elfrancesu@gmail.com</a></p></div>
  <div><span class="lu-etiqueta">Ubicación</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">Ver en Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Política de datos</a></p><p><a class="lu-a" href="en.html" lang="en">English</a></p></div>
-</div></footer>
+</div>
+ <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a> · <a class="lu-a" href="https://wa.me/573117814920?text=Hola%2C%20quiero%20consultar%20mi%20reserva" target="_blank" rel="noopener">Consultar mi reserva</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p></div></footer>
 
 <dialog class="lu-visor" id="visor" aria-label="Fotos">
  <div class="lu-visor-top"><span class="lu-h3" id="v-titulo"></span><button class="lu-icon-btn" id="v-cerrar" type="button" aria-label="Cerrar"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
