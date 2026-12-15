@@ -57,6 +57,11 @@ input:focus,select:focus{outline:2px solid var(--lu-cielo-borde);outline-offset:
 .msg.ok{background:var(--lu-ok-fondo);color:var(--lu-ok-texto)}
 .listo{text-align:center;padding:48px 0}
 .listo img{height:56px;width:auto;margin-bottom:18px}
+.viajero{border:1px solid var(--lu-linea);border-radius:14px;padding:4px 16px 16px;margin-top:12px}
+.viajero .num{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lu-terracota);margin:12px 0 0}
+.viajero.titular{background:var(--lu-arena);border-color:var(--lu-arena-borde);padding:12px 16px}
+.viajero.titular p{margin:4px 0 0;font-weight:600;color:var(--lu-tinta)}
+.viajero.titular small{display:block;color:var(--lu-suave);font-size:14px;font-weight:400}
 .pie{font-size:13px;color:var(--lu-suave);margin-top:28px}
 .pie a,.acepto a{color:var(--lu-cielo-texto)}
 @media (max-width:520px){.doble{grid-template-columns:1fr}.resumen{grid-template-columns:1fr 1fr}}
@@ -133,6 +138,8 @@ async function iniciar(){
 
 function pintar(r){
   const s = r.resumen || {};
+  const n = Math.min(20, Math.max(1, Number(s.huespedes) || 1));
+  datos.n = n;
   const primer = String(r.nombre || '').split(/\s+/)[0];
   app.innerHTML = `
   ${r.prueba ? '<p class="prueba">Documento de prueba · sin validez contractual</p>' : ''}
@@ -171,6 +178,20 @@ function pintar(r){
       <label class="opcion"><input type="radio" name="garantia" value="EFECTIVO"> Efectivo</label>
     </div>
 
+    <h2>Quiénes viajan</h2>
+    <p class="ayuda" style="margin-top:-4px">Escribe el nombre y el documento de cada persona${n > 1 ? ` (${n} en total, contándote a ti)` : ''}. Solo pueden ingresar y dormir en la casa las personas de esta lista. Para menores, usa tarjeta de identidad o registro civil.</p>
+    <div class="viajero titular"><div class="num">Persona 1 · titular</div><p>${esc(r.nombre)}<small id="titular-doc">Tu documento, el de arriba</small></p></div>
+    ${Array.from({length: Math.max(0, n - 1)}, (_, i) => `
+    <div class="viajero">
+      <div class="num">Persona ${i + 2}</div>
+      <label for="vn${i}">Nombre y apellidos</label><input type="text" id="vn${i}" autocomplete="off" maxlength="80" required>
+      <div class="doble">
+        <div><label for="vt${i}">Documento</label>
+          <select id="vt${i}"><option value="CC">Cédula</option><option value="TI">Tarjeta de identidad</option><option value="RC">Registro civil</option><option value="CE">Cédula de extranjería</option><option value="PA">Pasaporte</option><option value="PPT">PPT</option></select></div>
+        <div><label for="vd${i}">Número</label><input type="text" id="vd${i}" autocomplete="off" maxlength="30" required></div>
+      </div>
+    </div>`).join('')}
+
     <h2>Tu firma</h2>
     <div class="lienzo" id="lienzo"><canvas id="c"></canvas><div class="linea"></div><div class="guia">Firma aquí con el dedo</div></div>
     <div class="lienzo-acc"><span class="ayuda" style="margin:0">Si no te gusta, bórrala y fírmala de nuevo.</span><button type="button" class="borrar" id="borrar">Borrar</button></div>
@@ -183,6 +204,8 @@ function pintar(r){
   </form>`;
 
   ['tipo','doc','ciudad','dir'].forEach(id => document.getElementById(id).addEventListener('input', refrescarCampos));
+  const td = () => { const d = val('doc'); document.getElementById('titular-doc').textContent = d ? document.getElementById('tipo').selectedOptions[0].textContent + ' ' + d : 'Tu documento, el de arriba'; };
+  document.getElementById('doc').addEventListener('input', td); document.getElementById('tipo').addEventListener('change', td);
   document.querySelectorAll('input[name=garantia]').forEach(i => i.addEventListener('change', refrescarCampos));
   refrescarCampos();
   firma.iniciar();
@@ -236,6 +259,16 @@ async function enviar(ev){
   if (val('ciudad').length < 2) faltan.push('tu ciudad');
   if (val('dir').length < 4) faltan.push('tu dirección');
   if (!garantia()) faltan.push('cómo entregarás la garantía');
+  const viajeros = [], vistos = {}, malos = [];
+  vistos[val('doc').replace(/[^A-Za-z0-9]/g, '').toUpperCase()] = 1;
+  for (let i = 0; i < datos.n - 1; i++) {
+    const v = {nombre: val('vn' + i).replace(/\s+/g, ' '), tipo: val('vt' + i), documento: val('vd' + i)};
+    const k = v.documento.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (!/^[A-Za-zÀ-ÿÑñ'.\- ]{5,80}$/.test(v.nombre) || v.nombre.split(' ').length < 2 || !/^[A-Za-z0-9.\- ]{3,30}$/.test(v.documento) || vistos[k]) malos.push(i + 2);
+    vistos[k] = 1;
+    viajeros.push(v);
+  }
+  if (malos.length) faltan.push('nombre y documento completos de la persona ' + malos.join(', ') + (malos.length > 1 ? '' : '') + ' (sin documentos repetidos)');
   if (firma.vacia()) faltan.push('tu firma');
   if (!document.getElementById('acepto').checked) faltan.push('marcar que aceptas el contrato');
   if (faltan.length) { err.innerHTML = '<div class="msg err">Falta ' + esc(faltan.join(', ')) + '.</div>'; return; }
@@ -244,7 +277,7 @@ async function enviar(ev){
     const r = await api(API, {
       accion: 'firmar', t: token, tipoDocumento: val('tipo'), documento: val('doc'), ciudad: val('ciudad'),
       direccion: val('dir'), garantia: garantia(), acepta: true, huellaTexto: datos.huellaTexto,
-      firma: firma.png(), navegador: navigator.userAgent, web: val('web')
+      viajeros: viajeros, firma: firma.png(), navegador: navigator.userAgent, web: val('web')
     });
     if (!r.ok) throw new Error((r.errores || []).join(' ') || 'No pudimos guardar tu firma.');
     window.scrollTo(0, 0);
