@@ -25,7 +25,7 @@ P = [
 ('aria-label="Abrir menú"', 'aria-label="Open menu"'),
 # ---- hero ----
 ('alt="Hamacas entre palmeras frente al mar en La U"', 'alt="Hammocks between palm trees facing the sea at La U"'),
-('<p>Una casa frente al mar, solo para tu grupo.</p>', '<p>A house on the beach, just for your group.</p>'),
+('<p>La casa entera, frente al mar.</p>', '<p>The whole house, right on the beach.</p>'),
 ('Consultar disponibilidad</a>', 'Check availability</a>'),
 ('>Conocer los espacios</a>', '>See the spaces</a>'),
 ('Hasta 20 huéspedes</span>', 'Up to 20 guests</span>'),
