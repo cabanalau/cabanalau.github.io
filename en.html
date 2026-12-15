@@ -82,26 +82,15 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .llegar-d b{font-size:26px;font-weight:600;color:var(--lu-tinta);line-height:1.1}
 .llegar-d span{font-size:15px;color:var(--lu-suave)}
 @media(max-width:760px){.llegar{grid-template-columns:1fr;gap:12px}.llegar>div{padding:20px}}
-.reparto{display:flex;align-items:stretch;gap:4px;margin:0 0 32px;flex-wrap:wrap}
-.reparto div{min-width:0;background:var(--lu-cielo);border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
-.reparto b{font-size:22px;font-weight:600;color:var(--lu-tinta);line-height:1}
-.reparto span{font-size:13px;color:var(--lu-suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.reparto p{flex-basis:100%;margin:8px 0 0;font-size:14px;color:var(--lu-suave)}
 .hab{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .hab-c{background:#fff;border-radius:var(--lu-radio);overflow:hidden;display:flex;flex-direction:column}
-.hab-c img,.hab-sin{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.hab-sin{background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--lu-suave);font-size:14px;border-bottom:1px solid var(--lu-linea)}
-.hab-sin .lu-i{width:40px;height:40px;color:var(--lu-teca);stroke-width:1.2}
 .hab-cuerpo{padding:20px}
-.hab-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
-.hab-p{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--lu-tinta);background:var(--lu-cielo);padding:4px 10px;border-radius:999px;white-space:nowrap}
-.hab-p .lu-i{width:16px;height:16px}
 .hab-camas{display:flex;gap:6px;color:var(--lu-teca);margin:14px 0 4px}.hab-camas .lu-i{width:32px;height:32px;stroke-width:1.3}
 .hab ul{margin:8px 0 12px;padding-left:16px;font-size:15px}
 .hab-l{display:flex;gap:8px;align-items:center;margin:6px 0 0;font-size:14px;color:var(--lu-suave)}
 .hab-l .lu-i{width:18px;height:18px;color:var(--lu-teca)}
 .hab-nota{margin-top:24px}
-@media(max-width:760px){.reparto div{flex:1 1 0!important;padding:8px}.reparto span{font-size:11px}.reparto b{font-size:18px}.hab-sin{aspect-ratio:16/9}}
+
 .ig-top{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
 .cerca{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;border-top:1px solid var(--lu-linea);padding-top:24px}
 @media(max-width:900px){.cerca{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cerca{grid-template-columns:1fr;gap:20px}}
@@ -242,7 +231,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 
 <section class="lu-banda lu-banda-arena" id="habitaciones"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Bedrooms and layout</h2><p class="lu-lead">Five air-conditioned bedrooms and four bathrooms. Up to 20 people in total.</p></div>
- <div class="reparto" id="reparto"></div>
  <div class="hab" id="hab"></div>
  <p class="lu-nota hab-nota" id="hab-nota"></p>
 </div></section>
@@ -471,8 +459,7 @@ const HAB = [
   {n: 'Main bedroom', r: 'Main', p: 2, c: ['doble','sencilla'], d: ['One double bed', 'One extra single bed'], b: 'Private bathroom', f: 'f02'}
 ];
 const HAB_TXT = {personas: 'guests', aire: 'Air conditioning', fotos: 'Photos coming soon', total: 'guests in total', nota: 'Maximum capacity of the house: 20 guests, children included. The extra single bed in the main bedroom does not add to the capacity.'};
-$('#reparto').innerHTML = HAB.map(h => `<div style="flex:${h.p}"><b>${h.p}</b><span>${h.r}</span></div>`).join('') + `<p>= 20 ${HAB_TXT.total}</p>`;
-$('#hab').innerHTML = HAB.map(h => `<article class="hab-c">${h.f ? `<picture><source srcset="img/${h.f}.webp" type="image/webp"><img src="img/${h.f}.jpg" alt="${h.n}" loading="lazy"></picture>` : `<div class="hab-sin"><svg class="lu-i"><use href="#i-camarote"/></svg><span>${HAB_TXT.fotos}</span></div>`}<div class="hab-cuerpo"><div class="hab-top"><h3 class="lu-h3">${h.n}</h3><span class="hab-p"><svg class="lu-i"><use href="#i-personas"/></svg>${h.p} ${HAB_TXT.personas}</span></div><div class="hab-camas" aria-hidden="true">${h.c.map(c => `<svg class="lu-i"><use href="#i-${c}"/></svg>`).join('')}</div><ul>${h.d.map(x => `<li>${x}</li>`).join('')}</ul><p class="hab-l"><svg class="lu-i"><use href="#i-bano"/></svg>${h.b}</p><p class="hab-l"><svg class="lu-i"><use href="#i-aire"/></svg>${HAB_TXT.aire}</p></div></article>`).join('');
+$('#hab').innerHTML = HAB.map(h => `<article class="hab-c"><div class="hab-cuerpo"><h3 class="lu-h3">${h.n}</h3><div class="hab-camas" aria-hidden="true">${h.c.map(c => `<svg class="lu-i"><use href="#i-${c}"/></svg>`).join('')}</div><ul>${h.d.map(x => `<li>${x}</li>`).join('')}</ul><p class="hab-l"><svg class="lu-i"><use href="#i-personas"/></svg>${h.p} ${HAB_TXT.personas}</p><p class="hab-l"><svg class="lu-i"><use href="#i-bano"/></svg>${h.b}</p><p class="hab-l"><svg class="lu-i"><use href="#i-aire"/></svg>${HAB_TXT.aire}</p></div></article>`).join('');
 $('#hab-nota').textContent = HAB_TXT.nota;
 
 const IG = Array.from({length: 22}, (_, i) => 'ig/p' + String(i).padStart(2, '0') + '.jpg');
