@@ -163,7 +163,7 @@ P = [
 ('>Guía de llegada para compartir con el grupo</a>', '>Arrival guide to share with your group (Spanish)</a>'),
 ("${h<12?'a.\\u00a0m.':'p.\\u00a0m.'}`;", "${h<12?'a.m.':'p.m.'}`;"),
 ('<h3 class="lu-h3">Bahía de Cispatá</h3><p>Manglares y paseos en lancha en San Antero (Córdoba), siguiendo la vía de la costa.</p>', '<h3 class="lu-h3">Cispatá Bay</h3><p>Mangroves and boat trips in San Antero (Córdoba), further along the coast road.</p>'),
-('Fotos de lugares: Williamzarza, SajoR, HectorPertuz y CONOCER, en', 'Place photos: Williamzarza, SajoR, HectorPertuz and CONOCER, on'),
+('Fotos de islas y manglares: CONOCER y Williamzarza, en', 'Island and mangrove photos: CONOCER and Williamzarza, on'),
 ('alt="Veleros en Tolú"', 'alt="Sailboats in Tolú"'),
 ('alt="Comedor de La U"', 'alt="Dining room at La U"'),
 ('alt="Muelle de Coveñas"', 'alt="Coveñas pier"'),
