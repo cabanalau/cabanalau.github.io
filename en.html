@@ -95,7 +95,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .cerca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--lu-linea);padding-top:32px;text-align:center}#cerca .cab,#experiencias .cab{text-align:center;display:block;max-width:720px;margin-left:auto;margin-right:auto}#cerca .cab .lu-lead,#experiencias .cab .lu-lead{margin-left:auto;margin-right:auto}#cerca>.lu-wrap>.lu-nota{text-align:center}
 @media(max-width:900px){.cerca{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cerca{grid-template-columns:1fr;gap:20px}}
 .cerca p{margin:8px 0 0;font-size:15px}
-.c-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin:0 0 14px;background:var(--lu-arena,#F5EFE6)}.c-cred{text-align:center;font-size:12px;margin-top:8px}.exp>div,.cerca>div{text-align:center}
+.c-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin:0 0 14px;background:var(--lu-arena,#F5EFE6)}.c-cred{text-align:center;font-size:12px;margin-top:8px}.exp>div,.cerca>div{text-align:center}#experiencias .exp{display:flex;flex-wrap:wrap;justify-content:center}#experiencias .exp>div{flex:0 1 calc((100% - 64px)/3)}@media(max-width:900px){#experiencias .exp>div{flex-basis:calc((100% - 32px)/2)}}@media(max-width:560px){#experiencias .exp>div{flex-basis:100%}}
 .opi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
 .opi blockquote{margin:0;padding:20px;background:#fff;border-radius:var(--lu-radio)}.opi cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--lu-suave)}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lu-linea);box-shadow:0 -6px 20px rgba(43,39,36,.06)}
@@ -357,10 +357,9 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="cerca exp">
   <div><img class="c-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Islas_San_Bernardo.JPG/960px-Islas_San_Bernardo.JPG" alt="San Bernardo Islands" loading="lazy" decoding="async"><h3 class="lu-h3">A day on the San Bernardo islands</h3><p>Boat trip to Múcura, Tintipán and Santa Cruz del Islote, leaving from Tolú.</p></div>
   <div><img class="c-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Manglares_Cove%C3%B1eros.jpg/960px-Manglares_Cove%C3%B1eros.jpg" alt="La Caimanera mangroves" loading="lazy" decoding="async"><h3 class="lu-h3">Mangrove tour</h3><p>Canoe trip through the La Caimanera wetland.</p></div>
-  <div><img class="c-img" src="img/p-atardecer.webp" alt="Sunset on the beach at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Beachfront barbecue or dinner</h3><p>For your group, on the beach in front of the house.</p></div>
-  <div><img class="c-img" src="img/p-kiosco.webp" alt="Kiosk at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Chef or cook for the group</h3><p>Seafood or local dishes, cooked at the house.</p></div>
-  <div><img class="c-img" src="img/p-playa.webp" alt="Beach at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Small celebrations</h3><p>Birthdays, anniversaries, parties or intimate weddings.</p></div>
-  <div><img class="c-img" src="img/p-casa.webp" alt="La U" loading="lazy" decoding="async"><h3 class="lu-h3">Airport transfer</h3><p>From Tolú or Montería airport.</p></div>
+  <div><img class="c-img" src="img/exp-parrillada.webp" alt="Seafood grill at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Beachfront barbecue or dinner</h3><p>For your group, on the beach in front of the house.</p></div>
+  <div><img class="c-img" src="img/exp-cocinera.webp" alt="Cook preparing a grill at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Chef or cook for the group</h3><p>Seafood or local dishes, cooked at the house.</p></div>
+  <div><img class="c-img" src="img/exp-boda.webp" alt="Beach wedding at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Small celebrations</h3><p>Birthdays, anniversaries, parties or intimate weddings.</p></div>
  </div>
 
  <p class="lu-nota c-cred">Island and mangrove photos: CONOCER and Williamzarza, on <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noopener">CC BY-SA</a>).</p>
