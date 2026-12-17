@@ -31,7 +31,10 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .rev{background:var(--lu-arena);font-size:13px;text-align:center;padding:8px 16px;color:var(--lu-pizarra)}
 .lu-nav .lu-logo{font-size:30px;white-space:nowrap}
 .lu-nav>.lu-wrap{gap:clamp(6px,1.4vw,20px)}
-.lu-nav .consulta-nav{min-height:42px;padding:0 15px;font-size:13px;white-space:nowrap;letter-spacing:normal;text-transform:none}
+.lu-nav .consulta-nav{min-height:42px;padding:0 16px;white-space:nowrap}
+.lu-nav a.consulta-nav:link,.lu-nav a.consulta-nav:visited{color:var(--lu-tinta,#2B2724);border-color:#D9CFC2}
+.lu-nav a.consulta-nav:hover{background:var(--lu-arena,#F5EFE6)}
+@media(max-width:1200px){.lu-nav .consulta-nav{font-size:13px;padding:0 12px}}
 #mi-reserva{scroll-margin-top:88px}
 @media(max-width:1200px){.lu-nav .lu-nav-links{column-gap:12px}.nav-wa span{display:none}.lu-nav .nav-wa{padding:0 8px!important}}
 @media(max-width:1000px){.lu-nav:not(.abierto) .lu-nav-links{display:none}.lu-nav .lu-nav-menu{display:inline-flex}.lu-nav.abierto .lu-nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;background:white;padding:18px;gap:14px}.lu-nav .consulta-nav{margin-left:auto}}
@@ -178,7 +181,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <symbol id="i-camara" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
  <symbol id="i-archivo" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 13h6M9 16.5h6"/></symbol>
  <symbol id="i-firma" viewBox="0 0 24 24"><path d="M3 19c3-1 4-6 6-6s-1 5 1 5 3-4 5-4 1 3 3 3 2-1 3-2M15 4l4 4-8 8H7v-4Z"/></symbol>
- <symbol id="i-mensaje" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4Z"/></symbol>
+ <symbol id="i-whatsapp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 20.2 2.5 21.5l1.3-4.7a9.5 9.5 0 1 1 3.5 3.4Z"/><path d="M8.3 7.2c-.7.6-1 1.3-.8 2.3a10 10 0 0 0 7 7c1 .2 1.9-.2 2.4-1l.3-.9-3-1.5-1.2 1.2a8.3 8.3 0 0 1-3.3-3.4l1.1-1.2-1.4-2.9Z" stroke-width="1.35"/></g></symbol>
  <symbol id="i-ubicacion" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></symbol>
  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
@@ -191,8 +194,8 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 <header class="lu-nav"><div class="lu-wrap">
  <a class="lu-logo" href="#inicio" aria-label="La U, inicio">La U</a>
  <nav class="lu-nav-links" aria-label="Principal"><a href="#disponibilidad">Reserva</a><a href="#casa">La casa</a><a href="#habitaciones">Habitaciones</a><a href="#espacios">Espacios</a><a href="#condiciones">Condiciones</a><a href="#preguntas">Preguntas</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
- <a class="lu-btn consulta-nav" href="#mi-reserva">Consultar mi reserva</a>
- <a class="lu-btn lu-btn-sec nav-wa" href="https://wa.me/573117814920" style="min-height:42px;padding:0 16px" aria-label="Escríbenos por WhatsApp"><svg class="lu-i"><use href="#i-mensaje"/></svg><span>WhatsApp</span></a>
+ <a class="lu-btn lu-btn-sec consulta-nav" href="#mi-reserva">Consultar mi reserva</a>
+ <a class="lu-btn lu-btn-sec nav-wa" href="https://wa.me/573117814920" style="min-height:42px;padding:0 16px" aria-label="Escríbenos por WhatsApp"><svg class="lu-i"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
  <button class="lu-icon-btn lu-nav-menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="lu-i"><use href="#i-menu"/></svg></button>
 </div></header>
 
@@ -288,7 +291,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 <section class="lu-banda lu-banda-arena" id="solicitud" hidden><div class="lu-wrap">
  <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 2 de 2</b><span>Datos del titular</span><span class="lu-barra"><i style="width:100%"></i></span></div><h2 class="lu-h1">Solicitud de arrendamiento</h2></div><p class="lu-lead" id="sol-resumen"></p></div>
  <div class="form">
-  <div class="lu-aviso info" style="margin-bottom:32px"><svg class="lu-i"><use href="#i-info"/></svg><div>Enviar la solicitud no reserva las fechas. La revisamos y te respondemos por WhatsApp. Las fechas quedan reservadas cuando verificamos tu pago y confirmamos la reserva.</div></div>
+  <div class="lu-aviso info" style="margin-bottom:32px"><svg class="lu-i"><use href="#i-info"/></svg><div>Enviar la solicitud no reserva las fechas. Al enviarla recibirás un número para consultar su estado aquí mismo. Las fechas quedan reservadas cuando verificamos tu pago y confirmamos la reserva.</div></div>
   <form id="forma" novalidate>
    <div class="trampa" aria-hidden="true"><label for="f-web">No llenar</label><input id="f-web" tabindex="-1" autocomplete="off"></div>
    <div class="lu-campo"><label for="f-nombre">Nombres y apellidos completos</label><input class="lu-input" id="f-nombre" autocomplete="name" required></div>
@@ -298,7 +301,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
    </div>
    <div class="lu-dos">
     <div class="lu-campo"><label for="f-correo">Correo electrónico</label><input class="lu-input" id="f-correo" type="email" inputmode="email" autocomplete="email" required></div>
-    <div class="lu-campo"><label for="f-tel">WhatsApp</label><input class="lu-input" id="f-tel" type="tel" autocomplete="tel" required></div>
+    <div class="lu-campo"><label for="f-tel">Teléfono de contacto</label><input class="lu-input" id="f-tel" type="tel" autocomplete="tel" required></div>
    </div>
    <input type="hidden" id="f-wa" value="">
    <div class="lu-dos campo-extra">
@@ -371,14 +374,16 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 <section class="lu-banda lu-banda-arena" id="experiencias"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Experiencias</h2><p class="lu-lead">Ideas para aprovechar tu estadía en la zona. Son servicios de terceros: La U no los presta.</p></div>
  <div class="cerca exp">
-  <div><img class="c-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Islas_San_Bernardo.JPG/960px-Islas_San_Bernardo.JPG" alt="Islas de San Bernardo" loading="lazy" decoding="async"><h3 class="lu-h3">Día en las islas de San Bernardo</h3><p>Paseo en lancha a Múcura, Tintipán y Santa Cruz del Islote, con salida desde Tolú.</p></div>
+
   <div><img class="c-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Manglares_Cove%C3%B1eros.jpg/960px-Manglares_Cove%C3%B1eros.jpg" alt="Manglares de La Caimanera" loading="lazy" decoding="async"><h3 class="lu-h3">Recorrido por los manglares</h3><p>Paseo en canoa por la ciénaga de La Caimanera.</p></div>
   <div><img class="c-img" src="img/exp-parrillada.webp" alt="Parrillada de mariscos en La U" loading="lazy" decoding="async"><h3 class="lu-h3">Parrillada o cena frente al mar</h3><p>Para el grupo, en la playa de la casa.</p></div>
   <div><img class="c-img" src="img/exp-cocinera.webp" alt="Cocinera preparando una parrillada en La U" loading="lazy" decoding="async"><h3 class="lu-h3">Chef o cocinera para el grupo</h3><p>Menú de mariscos o de comida típica, preparado en la casa.</p></div>
-  <div><img class="c-img" src="img/exp-boda.webp" alt="Boda en la playa de La U" loading="lazy" decoding="async"><h3 class="lu-h3">Celebraciones pequeñas</h3><p>Cumpleaños, aniversarios, despedidas o bodas íntimas.</p></div>
+  <div><h3 class="lu-h3">Día en las islas de San Bernardo</h3><p>Paseo en lancha a Múcura, Tintipán y Santa Cruz del Islote, con salida desde Tolú.</p></div>
+  <div><h3 class="lu-h3">Celebraciones pequeñas</h3><p>Cumpleaños, aniversarios, despedidas o bodas íntimas.</p></div>
+
  </div>
 
- <p class="lu-nota c-cred">Fotos de islas y manglares: CONOCER y Williamzarza, en <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noopener">CC BY-SA</a>).</p>
+ <p class="lu-nota c-cred">Foto de manglares: CONOCER y Williamzarza, en <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noopener">CC BY-SA</a>).</p>
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="opiniones" hidden><div class="lu-wrap">
@@ -412,7 +417,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div><span class="lu-etiqueta">Instagram y correo</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p><a class="lu-a" href="mailto:elfrancesu@gmail.com">elfrancesu@gmail.com</a></p></div>
  <div><span class="lu-etiqueta">Ubicación</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">Ver en Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Política de datos</a></p><p><a class="lu-a" href="en.html" lang="en">English</a></p></div>
 </div>
- <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p><p style="margin-top:1.5rem;font-size:0.75rem"><a class="lu-a" href="./admin/" rel="nofollow" style="display:inline-block;padding:6px 0;font-weight:400">Acceso administrativo</a></p></div></footer>
+ <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p><p style="margin-top:1.5rem;font-size:0.75rem"><a class="lu-a" href="https://script.google.com/macros/s/AKfycbzh5BNioAnuF13tg8ZsWam_cK6EUT0HLoRNJduPHIMPX1-7qsN3GBpWrEoef5QrVQ6Msw/exec" rel="nofollow noreferrer" style="display:inline-block;padding:6px 0;font-weight:400">Acceso administrativo</a></p></div></footer>
 
 <dialog class="lu-visor" id="visor" aria-label="Fotos">
  <div class="lu-visor-top"><span class="lu-h3" id="v-titulo"></span><button class="lu-icon-btn" id="v-cerrar" type="button" aria-label="Cerrar"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
@@ -423,7 +428,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="lu-visor-top"><span class="lu-h3">Recorrido por la casa</span><button class="lu-icon-btn" id="vv-cerrar" type="button" aria-label="Cerrar"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
  <div style="min-height:0;padding:0 var(--lu-margen) 24px"><video class="v-video" id="tour" src="tour.mp4" poster="img/tour-poster.jpg" controls playsinline preload="none"></video></div>
 </dialog>
-<div class="barra" id="barra" aria-label="Accesos rápidos"><div class="info" id="barra-info"><b>La U</b>Casa completa · hasta 20 personas</div><a class="lu-icon-btn" href="https://wa.me/573117814920" aria-label="Escríbenos por WhatsApp" id="barra-wa"><svg class="lu-i"><use href="#i-mensaje"/></svg></a><a class="lu-btn lu-btn-pri" href="#disponibilidad" id="barra-btn">Ver fechas</a></div>
+<div class="barra" id="barra" aria-label="Accesos rápidos"><div class="info" id="barra-info"><b>La U</b>Casa completa · hasta 20 personas</div><a class="lu-icon-btn" href="https://wa.me/573117814920" aria-label="Escríbenos por WhatsApp" id="barra-wa"><svg class="lu-i"><use href="#i-whatsapp"/></svg></a><a class="lu-btn lu-btn-pri" href="#disponibilidad" id="barra-btn">Ver fechas</a></div>
 <div class="lu-toast" id="toast" role="status"><svg class="lu-i"><use href="#i-check"/></svg><span></span></div>
 <script>
 {
@@ -609,7 +614,7 @@ async function cotizar() {
   if (modoApi) {
     el.innerHTML = '<div style="display:flex;gap:12px;align-items:center;padding:20px 0;border-top:1px solid var(--lu-linea)"><span class="lu-carga"></span><span class="lu-nota">Calculando el valor de tus fechas…</span></div>';
     try { r = await api({accion: 'cotizar', llegada, salida, huespedes: huesp}); }
-    catch (x) { r = {ok: false, errores: ['No pudimos calcular la cotización. Revisa tu conexión o escríbenos por WhatsApp.']}; }
+    catch (x) { r = {ok: false, errores: ['No pudimos calcular la cotización. Revisa tu conexión e inténtalo de nuevo.']}; }
     if (mio !== turno) return;
     consecutiva = !!r.consecutiva;
   } else if (T) {
@@ -634,8 +639,8 @@ async function cotizar() {
    </div>
    <details class="noches"><summary>Ver el valor de cada noche (${esc(temps)})</summary><table>${r.noches.map(n => `<tr><td>${fCorta(n.fecha)}</td><td>${n.temporada}</td><td>${pesos(n.tarifa)}</td></tr>`).join('')}</table></details>
    ${consecutiva ? '<div class="lu-aviso" style="margin-bottom:16px">Tu llegada o salida coincide con otra reserva. Se puede, pero necesita autorización.</div>' : ''}
-   <a class="lu-btn lu-btn-pri lu-btn-ancho" id="b-wa" href="https://wa.me/${WA}?text=${encodeURIComponent(textoCot(r))}"><svg class="lu-i"><use href="#i-mensaje"/></svg>Reservar por WhatsApp</a>
-   <button class="lu-btn lu-btn-sec lu-btn-ancho" type="button" id="b-sol" style="margin-top:10px">Prefiero llenar la solicitud aquí</button>
+   <button class="lu-btn lu-btn-pri lu-btn-ancho" type="button" id="b-sol">Continuar en la página</button>
+   <a class="lu-btn lu-btn-sec lu-btn-ancho" id="b-wa" style="margin-top:10px" href="https://wa.me/${WA}?text=${encodeURIComponent(textoCot(r))}"><svg class="lu-i"><use href="#i-whatsapp"/></svg>Reservar por WhatsApp</a>
    <div class="cot-acc"><button class="lu-btn lu-btn-texto" type="button" id="b-enlace">Compartir estas fechas</button><button class="lu-btn lu-btn-texto" type="button" id="b-copiar">Copiar cotización</button></div>
    <p class="lu-legal" style="margin-top:12px">Incluye dos colaboradoras de 7:00 a. m. a 4:00 p. m. y mayordomo. No incluye alimentos, bebidas ni transporte. Las fechas no quedan reservadas con esta cotización.</p>`;
   $('#b-sol').onclick = () => {
@@ -682,10 +687,20 @@ $('#forma').addEventListener('submit', async e => {
   aviso(msg, '', 'Enviando tu solicitud…');
   try {
     const r = await api(null, datos);
-    if (r.ok) { aviso(msg, 'ok', r.mensaje + ' Número de solicitud: ' + r.idReserva + '.'); $('#forma').reset(); }
+    if (r.ok) {
+      aviso(msg, 'ok', 'Solicitud recibida. Guarda este número para consultarla' + ' · ' + r.idReserva + '. Las fechas están pendientes de confirmación.');
+      const ver = document.createElement('button');
+      ver.type = 'button'; ver.className = 'lu-btn lu-btn-sec'; ver.style.margin = '12px 0 0';
+      ver.textContent = 'Ver mi solicitud';
+      ver.onclick = () => {
+        $('#c-res').value = r.idReserva; $('#c-correo').value = datos.correo.trim(); $('#c-doc').value = '';
+        $('#mi-reserva').scrollIntoView(); $('#consulta').requestSubmit();
+      };
+      msg.append(document.createElement('br'), ver); $('#forma').reset();
+    }
     else aviso(msg, 'error', r.errores.join(' '));
   } catch (x) {
-    aviso(msg, 'error', 'No pudimos enviar la solicitud. Revisa tu conexión o escríbenos por WhatsApp al +57 311 781 4920.');
+    aviso(msg, 'error', 'No pudimos enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.');
   } finally { boton.disabled = false; }
 });
 $('#consulta').addEventListener('submit', async e => {
@@ -699,7 +714,7 @@ $('#consulta').addEventListener('submit', async e => {
     const r = await api(null, d);
     if (!r.ok) {
       const t = (r.errores || []).join(' ');
-      aviso(msg, 'error', /no reconocida/i.test(t) ? 'La consulta en línea aún no está activa. Escríbenos por WhatsApp al +57 311 781 4920 y te contamos el estado de tu reserva.' : t);
+      aviso(msg, 'error', /no reconocida/i.test(t) ? 'La consulta no está disponible en este momento. Guarda tu número y vuelve a intentarlo.' : t);
       return;
     }
     msg.hidden = true;
@@ -713,7 +728,7 @@ $('#consulta').addEventListener('submit', async e => {
       <div><dt>Garantía</dt><dd>${pesos(x.garantia)}, aparte, al llegar</dd></div>
       <div><dt>Contrato</dt><dd>${x.contrato}</dd></div></dl>${x.pasada ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${x.llegada}&salida=${x.salida}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
   } catch (x) {
-    aviso(msg, 'error', 'No pudimos consultar. Revisa tu conexión o escríbenos por WhatsApp al +57 311 781 4920.');
+    aviso(msg, 'error', 'No pudimos consultar. Revisa tu conexión e inténtalo de nuevo.');
   } finally { boton.disabled = false; }
 });
 
@@ -729,8 +744,9 @@ const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 // ---------- Barra fija (celular) ----------
 function barra() {
   const info = $('#barra-info'), b = $('#barra-btn');
+  b.onclick = ev => { if (ultima && b.hash === '#solicitud' && $('#b-sol')) { ev.preventDefault(); $('#b-sol').click(); } };
   if (!validarHuesp($('#huespedes').value).ok) { info.textContent = $('#h-err').textContent; b.textContent = 'Corregir'; b.href = '#huespedes'; return; }
-  if (ultima) { info.innerHTML = `<b>${pesos(ultima.total)}</b>${fCorta(ultima.llegada)} a ${fCorta(ultima.salida)} · ${ultima.huespedes} pers.`; b.textContent = 'Reservar'; b.href = $('#b-wa') ? $('#b-wa').href : '#disponibilidad'; }
+  if (ultima) { info.innerHTML = `<b>${pesos(ultima.total)}</b>${fCorta(ultima.llegada)} a ${fCorta(ultima.salida)} · ${ultima.huespedes} pers.`; b.textContent = 'Reservar'; b.href = '#solicitud'; }
   else if (llegada && salida) { info.innerHTML = `<b>${fCorta(llegada)} a ${fCorta(salida)}</b>Calculando el valor…`; b.textContent = 'Ver valor'; b.href = '#cot'; }
   else if (llegada) { info.innerHTML = `<b>Llegada ${fCorta(llegada)}</b>Ahora elige la salida`; b.textContent = 'Ver calendario'; b.href = '#disponibilidad'; }
   else { info.innerHTML = '<b>La U</b>Casa completa · hasta 20 personas'; b.textContent = 'Ver fechas'; b.href = '#disponibilidad'; }
