@@ -253,7 +253,8 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 
 <section class="lu-banda" id="disponibilidad"><div class="lu-wrap">
  <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 1 de 2</b><span>Fechas y huéspedes</span><span class="lu-barra"><i style="width:50%"></i></span></div><h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. Los días tachados ya están reservados.</p></div>
- <div class="reserva">
+ <div id="estado-cal" class="lu-nota" role="status">Consultando disponibilidad…</div>
+ <div class="reserva" inert style="display:none">
   <div class="cal-caja" style="border:1px solid var(--lu-linea)">
    <div class="lu-cal-top"><button class="lu-icon-btn" id="ant" type="button" aria-label="Mes anterior"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><span class="lu-nota" id="cal-ayuda" aria-live="polite">Elige la fecha de llegada</span><button class="lu-icon-btn" id="sig" type="button" aria-label="Mes siguiente"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
    <div class="lu-cal-meses" id="meses"></div>
@@ -526,10 +527,7 @@ car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') car.scrollBy(
 $('#faq').innerHTML = FAQ.map(([q, a]) => `<details><summary><span>${q}</span></summary><div class="lu-acordeon-cuerpo"><p class="lu-p" style="margin:0">${a}</p></div></details>`).join('');
 
 // ---------- Disponibilidad (noches reservadas, sin nombres) ----------
-let OCUPADAS = [
-  ['2026-12-19','2026-12-20'],['2026-12-22','2026-12-27'],['2026-12-30','2027-01-04'],
-  ['2027-01-05','2027-01-07'],['2027-01-12','2027-01-17'],['2027-04-08','2027-04-15']
-].map(([llegada, salida]) => ({llegada, salida}));
+let OCUPADAS = [];
 const ocupada = f => OCUPADAS.some(o => f >= o.llegada && f < o.salida);
 const hoyD = new Date();
 const HOY = hoyD.getFullYear() + '-' + String(hoyD.getMonth() + 1).padStart(2, '0') + '-' + String(hoyD.getDate()).padStart(2, '0');
@@ -583,7 +581,7 @@ $('#meses').addEventListener('click', e => {
 $('#huespedes').addEventListener('input', e => {
   const v = validarHuesp(e.target.value), malo = !v.ok;
   $('#h-err').hidden = !malo; e.target.closest('.lu-campo').classList.toggle('lu-error', malo);
-  if (malo) return;
+  if (malo) { cotizar(); return; }
   huesp = v.valor; cotizar();
 });
 
@@ -591,6 +589,8 @@ $('#huespedes').addEventListener('input', e => {
 let ultima = null, turno = 0;
 async function cotizar() {
   const el = $('#cot');
+  ultima = null; turno++; $('#solicitud').hidden = true; el.replaceChildren(); barra();
+  if (!modoApi || !validarHuesp($('#huespedes').value).ok) return;
   if (!llegada || !salida) {
     turno++; ultima = null; $('#solicitud').hidden = true; barra();
     el.innerHTML = `<div class="lu-nota" style="padding:20px 0;border-top:1px solid var(--lu-linea)">${llegada ? 'Llegada el ' + fLarga(llegada) + '. Ahora elige la fecha de salida.' : 'Elige las fechas en el calendario para ver el valor de la estadía.'}</div>`;
@@ -721,6 +721,7 @@ const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersectin
 // ---------- Barra fija (celular) ----------
 function barra() {
   const info = $('#barra-info'), b = $('#barra-btn');
+  if (!validarHuesp($('#huespedes').value).ok) { info.textContent = $('#h-err').textContent; b.textContent = 'Corregir'; b.href = '#huespedes'; return; }
   if (ultima) { info.innerHTML = `<b>${pesos(ultima.total)}</b>${fCorta(ultima.llegada)} a ${fCorta(ultima.salida)} · ${ultima.huespedes} pers.`; b.textContent = 'Reservar'; b.href = $('#b-wa') ? $('#b-wa').href : '#disponibilidad'; }
   else if (llegada && salida) { info.innerHTML = `<b>${fCorta(llegada)} a ${fCorta(salida)}</b>Calculando el valor…`; b.textContent = 'Ver valor'; b.href = '#cot'; }
   else if (llegada) { info.innerHTML = `<b>Llegada ${fCorta(llegada)}</b>Ahora elige la salida`; b.textContent = 'Ver calendario'; b.href = '#disponibilidad'; }
@@ -758,24 +759,34 @@ if (OPINIONES.length) { $('#opiniones').hidden = false; $('#opi-lista').innerHTM
 function fechasDelEnlace() {
   const q = new URLSearchParams(location.search), a = q.get('llegada'), b = q.get('salida'), h = validarHuesp(q.get('huespedes') || '20');
   const iso = /^\d{4}-\d{2}-\d{2}$/;
-  if (!iso.test(a || '') || !iso.test(b || '') || a >= b || a < HOY) return false;
+  if (!h.ok || !iso.test(a || '') || !iso.test(b || '') || a >= b || a < HOY) return false;
   for (let x = a; x < b; x = sumarDias(x, 1)) if (ocupada(x)) { aviso($('#msg'), 'error', 'Las fechas del enlace ya no están disponibles. Elige otras.'); return false; }
   llegada = a; salida = b; if (h.ok) { huesp = h.valor; $('#huespedes').value = huesp; }
   const [y, m] = a.split('-').map(Number); vista = [y, m - 1];
   return true;
 }
 let API_VERSION = 0;
-const desdeEnlace = fechasDelEnlace();
-pintarCal(); cotizar(); barra();
-if (desdeEnlace) setTimeout(() => $('#disponibilidad').scrollIntoView(), 300);
-// Conexión con el sistema: si la API responde, se usan las fechas y los valores reales.
-api({accion: 'disponibilidad'}).then(j => {
-  if (!j.ok) return;
-  OCUPADAS = j.ocupadas; modoApi = true;
-  $('#aviso-previa').remove();
-  if (desdeEnlace || location.search) fechasDelEnlace();
-  pintarCal(); cotizar();
-}).catch(() => {});
+barra();
+async function conectarCalendario() {
+  const estado = $('#estado-cal'), panel = $('#disponibilidad .reserva');
+  estado.textContent = 'Consultando disponibilidad…';
+  let reloj;
+  try {
+    const j = await Promise.race([api({accion: 'disponibilidad'}),new Promise((_,fallo)=>{reloj=setTimeout(fallo,20000);})]);
+    const fecha = /^\d{4}-\d{2}-\d{2}$/;
+    if (!j.ok || !Array.isArray(j.ocupadas) || !j.ocupadas.every(o=>o && fecha.test(o.llegada) && fecha.test(o.salida) && o.llegada < o.salida)) throw Error();
+    OCUPADAS = j.ocupadas; modoApi = true;
+    const desdeEnlace = fechasDelEnlace();
+    panel.style.removeProperty('display'); panel.removeAttribute('inert');
+    pintarCal(); cotizar(); barra(); estado.hidden = true;
+    if (desdeEnlace) $('#disponibilidad').scrollIntoView();
+  } catch (_) {
+    modoApi = false; panel.setAttribute('inert',''); panel.style.display = 'none'; estado.hidden = false;
+    estado.textContent = 'No pudimos verificar la disponibilidad. ';
+    const b = document.createElement('button'); b.type='button'; b.className='lu-a'; b.textContent='Reintentar'; b.onclick=conectarCalendario; estado.append(b);
+  } finally {clearTimeout(reloj);}
+}
+conectarCalendario();
 api({accion: 'salud'}).then(j => { API_VERSION = parseFloat(j.version) || 0; if (API_VERSION >= 0.2) document.querySelectorAll('.campo-extra').forEach(e => e.hidden = true); }).catch(() => {});
 }
 </script>
