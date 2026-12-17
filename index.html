@@ -368,7 +368,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
   <div><h3 class="lu-h3">Rincón del Mar</h3><p>Pueblo de pescadores con playas tranquilas y aguas calmadas, al norte por la vía de la costa.</p></div>
   <div><h3 class="lu-h3">Volcán de lodo de San Antero</h3><p>Baño de lodo en el volcán, cerca de la bahía de Cispatá. Se combina bien con el paseo por los manglares.</p></div>
  </div>
- <p class="lu-nota" style="margin-top:24px;text-align:center">Si necesitas transporte o un paseo, escríbenos y te pasamos contactos que conocemos.</p>
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="experiencias"><div class="lu-wrap">
@@ -551,7 +550,27 @@ $('#hab-nota').textContent = HAB_TXT.nota;
 
 const IG = Array.from({length: 22}, (_, i) => 'ig/p' + String(i).padStart(2, '0') + '.jpg');
 const car = $('#carrusel'), paso = () => car.clientWidth * 0.9;
-car.innerHTML = IG.map(s => `<a href="https://www.instagram.com/u.playaelfrances/" aria-label="Publicación de Instagram"><img loading="lazy" src="${s}" alt="Publicación de La U en Instagram"></a>`).join('');
+const archivoIG = {DTluh7MAYYG:'p00', DMgzIhzuBsK:'p01', 'DF-yGJ0OQmO':'p03'};
+function mostrarInstagram(ids) {
+ const usados = new Set();
+ const entradas = ids.map(id => {
+   const src = 'ig/' + (archivoIG[id] || id) + '.jpg';
+   usados.add(src);
+   return [src, 'https://www.instagram.com/p/' + id + '/'];
+ });
+ for (const src of IG) if (!usados.has(src)) entradas.push([src,'https://www.instagram.com/u.playaelfrances/']);
+ car.replaceChildren(...entradas.map(([src,href],i) => {
+   const a = document.createElement('a'), img = new Image();
+   a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+   img.alt = 'Publicación de La U en Instagram · ' + (i+1);
+   img.loading = 'lazy'; img.onerror = () => a.remove(); img.src = src;
+   a.append(img); return a;
+ }));
+}
+mostrarInstagram([]);
+fetch('ig/feed.json',{cache:'no-cache'}).then(r=>r.json()).then(ids=>{
+ if (Array.isArray(ids) && ids.length && ids.every(id=>typeof id==='string' && /^[A-Za-z0-9_-]{8,15}$/.test(id))) mostrarInstagram([...new Set(ids)]);
+}).catch(()=>{ /* Keep the original gallery available offline. */ });
 $('#ig-ant').onclick = () => car.scrollBy({left: -paso(), behavior: 'smooth'});
 $('#ig-sig').onclick = () => car.scrollBy({left: paso(), behavior: 'smooth'});
 car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') car.scrollBy({left: paso()}); if (e.key === 'ArrowLeft') car.scrollBy({left: -paso()}); });
