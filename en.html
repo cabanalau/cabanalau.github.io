@@ -31,12 +31,17 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .rev{background:var(--lu-arena);font-size:13px;text-align:center;padding:8px 16px;color:var(--lu-pizarra)}
 .lu-nav .lu-logo{font-size:30px;white-space:nowrap}
 .lu-nav>.lu-wrap{gap:clamp(6px,1.4vw,20px)}
+.lu-nav-links a{white-space:nowrap;text-align:center}
+@media(min-width:1001px){
+ .lu-nav .lu-nav-links{flex:1;align-items:center;justify-content:space-evenly;column-gap:10px}
+ .lu-nav-links a{display:flex;align-items:center;justify-content:center;min-height:68px;padding:2px 0 0;line-height:1.3}
+}
 .lu-nav .consulta-nav{min-height:42px;padding:0 16px;white-space:nowrap}
 .lu-nav a.consulta-nav:link,.lu-nav a.consulta-nav:visited{color:var(--lu-tinta,#2B2724);border-color:#D9CFC2}
 .lu-nav a.consulta-nav:hover{background:var(--lu-arena,#F5EFE6)}
 @media(max-width:1200px){.lu-nav .consulta-nav{font-size:13px;padding:0 12px}}
 #mi-reserva{scroll-margin-top:88px}
-@media(max-width:1200px){.lu-nav .lu-nav-links{column-gap:12px}.nav-wa span{display:none}.lu-nav .nav-wa{padding:0 8px!important}}
+@media(max-width:1239px){.lu-nav .lu-nav-links{column-gap:8px}.nav-wa span{display:none}.lu-nav .nav-wa{padding:0 8px!important}}
 @media(max-width:1000px){.lu-nav:not(.abierto) .lu-nav-links{display:none}.lu-nav .lu-nav-menu{display:inline-flex}.lu-nav.abierto .lu-nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;background:white;padding:18px;gap:14px}.lu-nav .consulta-nav{margin-left:auto}}
 @media(max-width:480px){.lu-nav .consulta-nav{font-size:12px;padding:0 9px}.lu-nav .lu-logo{font-size:24px}.lu-nav>.lu-wrap{gap:5px}.lu-nav .nav-wa{min-width:32px;padding:0 4px!important}}
 @media(max-width:359px){.lu-nav .nav-wa{display:none}}
@@ -56,7 +61,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(max-width:760px){.cab{grid-template-columns:1fr}}
 .espacios{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 .espacios::-webkit-scrollbar{display:none}
-.esp{all:unset;cursor:pointer;display:block;flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
+.esp{all:unset;display:block;flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start}
 @media(max-width:900px){.esp{flex-basis:calc((100% - 16px)/2)}}
 @media(max-width:560px){.esp{flex-basis:82%}}
 .esp:focus-visible{outline:2px solid var(--lu-cielo-borde);outline-offset:-2px}
@@ -105,7 +110,7 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 .cerca{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--lu-linea);padding-top:32px;text-align:center}#cerca .cab,#experiencias .cab{text-align:center;display:block;max-width:720px;margin-left:auto;margin-right:auto}#cerca .cab .lu-lead,#experiencias .cab .lu-lead{margin-left:auto;margin-right:auto}#cerca>.lu-wrap>.lu-nota{text-align:center}
 @media(max-width:900px){.cerca{grid-template-columns:1fr 1fr}}@media(max-width:560px){.cerca{grid-template-columns:1fr;gap:20px}}
 .cerca p{margin:8px 0 0;font-size:15px}
-.c-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin:0 0 14px;background:var(--lu-arena,#F5EFE6)}.c-cred{text-align:center;font-size:12px;margin-top:8px}.exp>div,.cerca>div{text-align:center}#experiencias .exp{display:flex;flex-wrap:wrap;justify-content:center}#experiencias .exp>div{flex:0 1 calc((100% - 64px)/3)}@media(max-width:900px){#experiencias .exp>div{flex-basis:calc((100% - 32px)/2)}}@media(max-width:560px){#experiencias .exp>div{flex-basis:100%}}
+.c-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;margin:0 0 14px;background:var(--lu-arena,#F5EFE6)}.c-cred{text-align:center;font-size:12px;margin-top:8px}.exp>div,.cerca>div{text-align:center}#experiencias .exp{display:flex;flex-wrap:wrap;justify-content:center}#experiencias .exp>div{flex:0 1 calc((100% - 32px)/2)}@media(max-width:900px){#experiencias .exp>div{flex-basis:calc((100% - 32px)/2)}}@media(max-width:560px){#experiencias .exp>div{flex-basis:100%}}
 .opi{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
 .opi blockquote{margin:0;padding:20px;background:#fff;border-radius:var(--lu-radio)}.opi cite{display:block;margin-top:10px;font-style:normal;font-size:14px;color:var(--lu-suave)}
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;align-items:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--lu-linea);box-shadow:0 -6px 20px rgba(43,39,36,.06)}
@@ -219,8 +224,8 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 </div></div>
 
 <section class="lu-banda" id="espacios"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Spaces</h2><p class="lu-lead">From the house to the sand in a few steps. Tap a photo to see more of that space.</p></div>
- <div class="espacios" id="espacios-lista"></div>
+ <div class="cab"><h2 class="lu-h1">Spaces</h2></div>
+ <div class="espacios" id="espacios-lista" tabindex="0" role="region" aria-label="La U photos"></div>
  <div class="esp-nav"><button class="lu-icon-btn" id="esp-ant" type="button" aria-label="Previous spaces"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="esp-sig" type="button" aria-label="More spaces"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></div>
  <button class="video" id="b-video" type="button" aria-label="Watch the video tour of the house">
   <picture><source srcset="img/p-piscina.webp" type="image/webp"><img src="img/p-piscina.jpg" alt="" loading="lazy"></picture>
@@ -249,6 +254,19 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
    <div><h3 class="lu-h3">Not included</h3><ul><li>Food and drinks.</li><li>Transportation.</li><li>Other outside services not agreed in writing.</li></ul></div>
   </div>
  </div>
+</div></section>
+
+<section class="lu-banda lu-banda-arena" id="ubicacion"><div class="lu-wrap">
+ <div class="cab"><h2 class="lu-h1">Location and getting here</h2><p class="lu-lead">La U is right on the beach at Playa El Francés, Santiago de Tolú (Sucre). Step out of the house and you are on the sand.</p></div>
+ <div class="llegar">
+  <div><svg class="lu-i"><use href="#i-avion"/></svg><h3 class="lu-h3">Tolú airport</h3><p class="lu-nota">Golfo de Morrosquillo (TLU)</p><p class="llegar-d"><b>10 km</b><span>about 30 min by car</span></p></div>
+  <div><svg class="lu-i"><use href="#i-avion"/></svg><h3 class="lu-h3">Montería airport</h3><p class="lu-nota">Los Garzones (MTR)</p><p class="llegar-d"><b>115 km</b><span>about 2 h 30 min by car</span></p></div>
+  <div><svg class="lu-i"><use href="#i-avion"/></svg><h3 class="lu-h3">Cartagena airport</h3><p class="lu-nota">Rafael Núñez (CTG)</p><p class="llegar-d"><b>160 km</b><span>about 3 h 20 min by car</span></p></div>
+ </div>
+ <p class="lu-nota" style="margin-top:20px">Approximate driving distances and times, according to Google Maps. They may vary with traffic.</p>
+ <div class="clima"><p><svg class="lu-i"><use href="#i-sol"/></svg><span id="atardecer"></span></p><a class="lu-a" href="https://www.accuweather.com/es/co/tolu/111427/daily-weather-forecast/111427" target="_blank" rel="noopener">See the weather forecast for Tolú</a></div>
+ <div class="mapa"><iframe title="Satellite map of La U" src="https://maps.google.com/maps?q=9.5917654,-75.5706911&amp;t=k&amp;z=17&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+ <a class="lu-btn lu-btn-sec" style="margin-top:12px" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA" target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-ubicacion"/></svg>See the location on Google Maps</a>
 </div></section>
 
 <div class="mosaico" aria-hidden="true"><picture><source srcset="img/p-atardecer.webp" type="image/webp"><img src="img/p-atardecer.jpg" alt="" loading="lazy"></picture><picture><source srcset="img/p-kiosco.webp" type="image/webp"><img src="img/p-kiosco.jpg" alt="" loading="lazy"></picture><picture><source srcset="img/p-corredor.webp" type="image/webp"><img src="img/p-corredor.jpg" alt="" loading="lazy"></picture></div>
@@ -334,24 +352,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  </div>
 </div></section>
 
-<section class="lu-banda" id="preguntas"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">FAQ</h2><p class="lu-lead">Any other question, message us on WhatsApp.</p></div>
- <div class="lu-acordeon" id="faq" style="max-width:860px"></div>
-</div></section>
-
-<section class="lu-banda lu-banda-arena" id="ubicacion"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Location and getting here</h2><p class="lu-lead">La U is right on the beach at Playa El Francés, Santiago de Tolú (Sucre). Step out of the house and you are on the sand.</p></div>
- <div class="llegar">
-  <div><svg class="lu-i"><use href="#i-avion"/></svg><h3 class="lu-h3">Tolú airport</h3><p class="lu-nota">Golfo de Morrosquillo (TLU)</p><p class="llegar-d"><b>10 km</b><span>about 30 min by car</span></p></div>
-  <div><svg class="lu-i"><use href="#i-avion"/></svg><h3 class="lu-h3">Montería airport</h3><p class="lu-nota">Los Garzones (MTR)</p><p class="llegar-d"><b>115 km</b><span>about 2 h 30 min by car</span></p></div>
-  <div><svg class="lu-i"><use href="#i-avion"/></svg><h3 class="lu-h3">Cartagena airport</h3><p class="lu-nota">Rafael Núñez (CTG)</p><p class="llegar-d"><b>160 km</b><span>about 3 h 20 min by car</span></p></div>
- </div>
- <p class="lu-nota" style="margin-top:20px">Approximate driving distances and times, according to Google Maps. They may vary with traffic.</p>
- <div class="clima"><p><svg class="lu-i"><use href="#i-sol"/></svg><span id="atardecer"></span></p><a class="lu-a" href="https://www.accuweather.com/es/co/tolu/111427/daily-weather-forecast/111427" target="_blank" rel="noopener">See the weather forecast for Tolú</a></div>
- <div class="mapa"><iframe title="Satellite map of La U" src="https://maps.google.com/maps?q=9.5917654,-75.5706911&amp;t=k&amp;z=17&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
- <a class="lu-btn lu-btn-sec" style="margin-top:12px" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA" target="_blank" rel="noopener"><svg class="lu-i"><use href="#i-ubicacion"/></svg>See the location on Google Maps</a>
-</div></section>
-
 <section class="lu-banda" id="cerca"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Near La U</h2><p class="lu-lead">Times are approximate. Check schedules and prices with whoever provides the service.</p></div>
  <div class="cerca">
@@ -376,14 +376,13 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="cerca exp">
 
   <div><img class="c-img" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Manglares_Cove%C3%B1eros.jpg/960px-Manglares_Cove%C3%B1eros.jpg" alt="La Caimanera mangroves" loading="lazy" decoding="async"><h3 class="lu-h3">Mangrove tour</h3><p>Canoe trip through the La Caimanera wetland.</p></div>
-  <div><img class="c-img" src="img/exp-parrillada.webp" alt="Seafood grill at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Beachfront barbecue or dinner</h3><p>For your group, on the beach in front of the house.</p></div>
-  <div><img class="c-img" src="img/exp-cocinera.webp" alt="Cook preparing a grill at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Chef or cook for the group</h3><p>Seafood or local dishes, cooked at the house.</p></div>
+  <div><img class="c-img" src="img/exp-parrillada.webp" alt="Seafood grill at La U" loading="lazy" decoding="async"><h3 class="lu-h3">Beachfront barbecue or dinner</h3><p>Hire a chef or local cook to prepare a seafood barbecue or a dinner of Caribbean specialties at the house.</p></div>
   <div><h3 class="lu-h3">A day on the San Bernardo islands</h3><p>Boat trip to Múcura, Tintipán and Santa Cruz del Islote, leaving from Tolú.</p></div>
   <div><h3 class="lu-h3">Small celebrations</h3><p>Birthdays, anniversaries, parties or intimate weddings.</p></div>
 
  </div>
 
- <p class="lu-nota c-cred">Mangrove photo: CONOCER and Williamzarza, on <a href="https://commons.wikimedia.org/" rel="noopener">Wikimedia Commons</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" rel="noopener">CC BY-SA</a>).</p>
+
 </div></section>
 
 <section class="lu-banda lu-banda-arena" id="opiniones" hidden><div class="lu-wrap">
@@ -409,6 +408,11 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
   <div id="c-res-lista"></div>
  </form>
 </div></section>
+
+<section class="lu-banda" id="preguntas"><div class="lu-wrap">
+ <div class="cab"><h2 class="lu-h1">FAQ</h2><p class="lu-lead">Any other question, message us on WhatsApp.</p></div>
+ <div class="lu-acordeon" id="faq" style="max-width:860px"></div>
+</div></section>
 </main>
 
 <footer><div class="lu-wrap cols">
@@ -417,13 +421,8 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div><span class="lu-etiqueta">Instagram and email</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p><a class="lu-a" href="mailto:elfrancesu@gmail.com">elfrancesu@gmail.com</a></p></div>
  <div><span class="lu-etiqueta">Location</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">View on Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Privacy policy (Spanish)</a></p><p><a class="lu-a" href="./" lang="es">Español</a></p></div>
 </div>
- <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Privacy policy (Spanish)</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendence of Industry and Commerce</a></p><p>La U rejects the sexual exploitation of children and adolescents. It is a crime in Colombia.</p><p style="margin-top:1.5rem;font-size:0.75rem"><a class="lu-a" href="https://script.google.com/macros/s/AKfycbzh5BNioAnuF13tg8ZsWam_cK6EUT0HLoRNJduPHIMPX1-7qsN3GBpWrEoef5QrVQ6Msw/exec" rel="nofollow noreferrer" style="display:inline-block;padding:6px 0;font-weight:400">Staff sign-in</a></p></div></footer>
+ <div class="lu-wrap pie-legal"><details><summary>Photo credits</summary><p><a href="https://commons.wikimedia.org/wiki/File:Manglares_Cove%C3%B1eros.jpg">Manglares Coveñeros</a> · CONOCER / Williamzarza · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p></details><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Privacy policy (Spanish)</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendence of Industry and Commerce</a></p><p>La U rejects the sexual exploitation of children and adolescents. It is a crime in Colombia.</p><p style="margin-top:1.5rem;font-size:0.75rem"><a class="lu-a" href="admin/" rel="nofollow noreferrer" style="display:inline-block;padding:6px 0;font-weight:400">Staff sign-in</a></p></div></footer>
 
-<dialog class="lu-visor" id="visor" aria-label="Photos">
- <div class="lu-visor-top"><span class="lu-h3" id="v-titulo"></span><button class="lu-icon-btn" id="v-cerrar" type="button" aria-label="Close"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
- <div class="lu-visor-pista" id="v-pista"></div>
- <div class="lu-visor-pie"><button class="lu-btn lu-btn-texto" id="v-volver" type="button">Back to spaces</button><span class="lu-contador" id="v-cont"></span><span style="display:flex;gap:8px"><button class="lu-icon-btn" id="v-ant" type="button" aria-label="Previous photo"><svg class="lu-i"><use href="#i-flecha-i"/></svg></button><button class="lu-icon-btn" id="v-sig" type="button" aria-label="Next photo"><svg class="lu-i"><use href="#i-flecha-d"/></svg></button></span></div>
-</dialog>
 <dialog class="lu-visor" id="v-video" aria-label="Video tour">
  <div class="lu-visor-top"><span class="lu-h3">Tour of the house</span><button class="lu-icon-btn" id="vv-cerrar" type="button" aria-label="Close"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
  <div style="min-height:0;padding:0 var(--lu-margen) 24px"><video class="v-video" id="tour" src="tour.mp4" poster="img/tour-poster.jpg" controls playsinline preload="none"></video></div>
@@ -494,26 +493,46 @@ const FAQ = [
 const INST_I = ['cama','bano','aire','piscina','playa','sombrilla','hamaca','balon','quiosco','bbq','cocina','sofa','wifi','tv','auto','arbol'];
 $('#instalaciones').innerHTML = INST.map((x, i) => `<li><svg class="lu-i" aria-hidden="true"><use href="#i-${INST_I[i]}"/></svg>${x}</li>`).join('');
 
-const ESP = [
-  {t: 'Beach', d: 'The house is right on the beach, with direct access to the sand.', f: ['p-playa','p-hamacas','p-playa2','f11','f19','f22','f15','f26','f28','p-atardecer','f20']},
-  {t: 'Pool', d: 'Private pool with sea view.', f: ['p-piscina','p-piscina2','f18','f25']},
-  {t: 'Living and dining', d: 'High wooden ceilings and the long table.', f: ['p-sala','p-sala2','p-comedor','f10','f16','f17','f27']},
-  {t: 'Bedrooms', d: 'Five air-conditioned bedrooms.', f: ['p-habitacion','f02','f04','f06']},
-  {t: 'Bathrooms', d: 'Four bathrooms: one shared and three private.', f: ['f21','f07','f05','f00']},
-  {t: 'Kitchen', d: 'Open, equipped kitchen.', f: ['f14','f12']},
-  {t: 'Kiosk and BBQ', d: 'Shade, table and BBQ by the beach.', f: ['p-kiosco','f23']},
-  {t: 'The house', d: 'Caribbean architecture, garden and tree house.', f: ['p-casa','p-corredor','f03','f13','f08','f01','f24']}
+const fotos = [
+  ['p-playa', 'Beach in front of La U'],
+  ['p-piscina', 'Pool and house'],
+  ['p-sala', 'Sea view lounge'],
+  ['p-hamacas', 'Hammock between palms'],
+  ['p-corredor', 'House veranda'],
+  ['p-comedor', 'Dining room'],
+  ['f17', 'Lounge with rocking chairs'],
+  ['f12', 'Open kitchen'],
+  ['p-habitacion', 'Double bedroom'],
+  ['f02', 'Bedroom with timber ceiling'],
+  ['f04', 'Bedroom with multiple beds'],
+  ['f21', 'Garden bathroom'],
+  ['f06', 'Bedroom by the veranda'],
+  ['p-casa', 'Poolside facade'],
+  ['p-piscina2', 'Pool among palms'],
+  ['p-kiosco', 'Beachfront gazebo'],
+  ['f26', 'Beach hammocks'],
+  ['p-playa2', 'Beach loungers'],
+  ['f18', 'Sea view from the pool'],
+  ['p-atardecer', 'Sunset on the beach'],
 ];
-$('#espacios-lista').innerHTML = ESP.map((e, i) => `<button class="esp" type="button" data-i="${i}" aria-label="${e.t}, ${e.f.length} photos"><div class="f"><img src="img/t/${e.f[0]}.webp" alt="${e.t}" loading="lazy"></div></button>`).join('');
-{ const l = $('#espacios-lista'), p = () => l.firstElementChild ? l.firstElementChild.offsetWidth + 16 : 300; $('#esp-ant').onclick = () => l.scrollBy({left: -p(), behavior: 'smooth'}); $('#esp-sig').onclick = () => l.scrollBy({left: p(), behavior: 'smooth'}); }
-const visor = $('#visor'), pista = $('#v-pista'); let cur = [];
-const cont = () => { const i = Math.round(pista.scrollLeft / Math.max(1, pista.clientWidth)); $('#v-cont').textContent = `${i + 1} of ${cur.length}`; };
-$('#espacios-lista').addEventListener('click', ev => { const b = ev.target.closest('.esp'); if (!b) return; const e = ESP[b.dataset.i]; cur = e.f; $('#v-titulo').textContent = e.t; pista.innerHTML = e.f.map(f => `<figure><img src="img/${f}.webp" alt="${e.t}" loading="lazy"></figure>`).join(''); visor.showModal(); pista.scrollLeft = 0; cont(); });
-pista.addEventListener('scroll', () => requestAnimationFrame(cont));
-const mover = d => pista.scrollBy({left: d * pista.clientWidth, behavior: 'smooth'});
-$('#v-ant').onclick = () => mover(-1); $('#v-sig').onclick = () => mover(1);
-$('#v-cerrar').onclick = $('#v-volver').onclick = () => visor.close();
-visor.addEventListener('keydown', e => { if (e.key === 'ArrowRight') mover(1); if (e.key === 'ArrowLeft') mover(-1); });
+{
+ const lista = $('#espacios-lista');
+ lista.innerHTML = fotos.map(([id,alt]) => `<figure class="esp"><div class="f"><img src="img/${id}.webp" alt="${alt}" loading="lazy" decoding="async"></div></figure>`).join('');
+ function avanzar(dir) {
+   const paso = lista.children[1].offsetLeft - lista.children[0].offsetLeft;
+   const fin = lista.scrollWidth - lista.clientWidth;
+   const x = lista.scrollLeft;
+   const left = dir > 0 && x >= fin-2 ? 0 : dir < 0 && x <= 2 ? fin : x + paso*dir;
+   lista.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+ }
+ $('#esp-ant').onclick = () => avanzar(-1);
+ $('#esp-sig').onclick = () => avanzar(1);
+ lista.onkeydown = e => {
+   if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+   e.preventDefault();
+   avanzar(e.key === 'ArrowRight' ? 1 : -1);
+ };
+}
 const vv = $('#v-video');
 $('#b-video').onclick = () => vv.showModal();
 $('#vv-cerrar').onclick = () => vv.close();
