@@ -454,7 +454,7 @@ let tt; const toast = m => { const t = $('#toast'); t.querySelector('span').text
 const aviso = (el, tipo, texto) => { el.className = 'lu-aviso' + (tipo ? ' ' + tipo : ''); el.textContent = texto; el.hidden = !texto; };
 async function api(params, cuerpo) {
   const url = API + (params ? '?' + new URLSearchParams(params) : '');
-  const r = await fetch(url, cuerpo ? {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(cuerpo)} : {});
+  const r = await fetch(url, cuerpo ? {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(cuerpo)} : {cache:'no-store'});
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
@@ -683,10 +683,11 @@ $('#forma').addEventListener('submit', async e => {
     nombre: $('#f-nombre').value, tipoDocumento: TIPOS[tipoTxt] || 'CC', documento: $('#f-doc').value, correo: $('#f-correo').value,
     whatsapp: $('#f-wa').value.trim() || $('#f-tel').value, ciudad: $('#f-ciudad').value, direccion: $('#f-dir').value,
     adultos: a, menores: m, comentarios: notas, mayorDeEdad: $('#f-mayor').checked, autorizaDatos: $('#f-datos').checked, web: $('#f-web').value};
-  const boton = $('#f-enviar'); boton.disabled = true;
+  const boton = $('#f-enviar'); if (boton.disabled) return; boton.disabled = true;
   aviso(msg, '', 'Enviando tu solicitud…');
   try {
     const r = await api(null, datos);
+    if (r.ok && !String(r.idReserva ?? '').trim()) throw new Error();
     if (r.ok) {
       aviso(msg, 'ok', 'Solicitud recibida. Guarda este número para consultarla' + ' · ' + r.idReserva + '. Las fechas están pendientes de confirmación.');
       const ver = document.createElement('button');
@@ -700,9 +701,11 @@ $('#forma').addEventListener('submit', async e => {
     }
     else aviso(msg, 'error', r.errores.join(' '));
   } catch (x) {
-    aviso(msg, 'error', 'No pudimos enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.');
+    aviso(msg, 'error', 'No pudimos confirmar la recepción. Antes de reenviar, revisa tu correo o consulta la solicitud con tu correo y documento.');
   } finally { boton.disabled = false; }
 });
+const datoReserva = v => String(v ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;') || '—';
+const importeReserva = v => (typeof v === 'number' || typeof v === 'string' && v.trim()) && Number.isFinite(Number(v)) ? pesos(Number(v)) : '—';
 $('#consulta').addEventListener('submit', async e => {
   e.preventDefault();
   const d = {accion: 'consultar', reserva: $('#c-res').value.trim(), correo: $('#c-correo').value.trim(), documento: $('#c-doc').value.trim()};
@@ -718,15 +721,15 @@ $('#consulta').addEventListener('submit', async e => {
       return;
     }
     msg.hidden = true;
-    lista.innerHTML = r.reservas.map(x => `<div class="c-ficha"><h3 class="lu-h3">${x.reserva}</h3><dl>
-      <div><dt>Estado</dt><dd>${x.estado}</dd></div>
-      <div><dt>Fechas</dt><dd>${fLarga(x.llegada)} al ${fLarga(x.salida)} · ${x.noches} ${x.noches === 1 ? 'noche' : 'noches'}</dd></div>
-      <div><dt>Huéspedes</dt><dd>${x.huespedes}</dd></div>
-      <div><dt>Valor del hospedaje</dt><dd>${pesos(x.total)}</dd></div>
-      <div><dt>Pagado</dt><dd>${pesos(x.pagado)}</dd></div>
-      <div><dt>Saldo</dt><dd>${pesos(x.saldo)}${x.saldo > 0 && !x.pasada ? ` · hasta el ${fLarga(x.fechaLimiteSaldo)}` : ''}</dd></div>
-      <div><dt>Garantía</dt><dd>${pesos(x.garantia)}, aparte, al llegar</dd></div>
-      <div><dt>Contrato</dt><dd>${x.contrato}</dd></div></dl>${x.pasada ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${x.llegada}&salida=${x.salida}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
+    lista.innerHTML = r.reservas.map(x => `<div class="c-ficha"><h3 class="lu-h3">${datoReserva(x.reserva)}</h3><dl>
+      <div><dt>Estado</dt><dd>${datoReserva(x.estado)}</dd></div>
+      <div><dt>Fechas</dt><dd>${fLarga(x.llegada)} al ${fLarga(x.salida)} · ${datoReserva(x.noches)} ${x.noches === 1 ? 'noche' : 'noches'}</dd></div>
+      <div><dt>Huéspedes</dt><dd>${datoReserva(x.huespedes)}</dd></div>
+      <div><dt>Valor del hospedaje</dt><dd>${importeReserva(x.total)}</dd></div>
+      <div><dt>Pagado</dt><dd>${importeReserva(x.pagado)}</dd></div>
+      <div><dt>Saldo</dt><dd>${importeReserva(x.saldo)}${x.saldo > 0 && x.fechaLimiteSaldo && !x.pasada ? ` · hasta el ${fLarga(x.fechaLimiteSaldo)}` : ''}</dd></div>
+      <div><dt>Garantía</dt><dd>${importeReserva(x.garantia)}, aparte, al llegar</dd></div>
+      <div><dt>Contrato</dt><dd>${datoReserva(x.contrato)}</dd></div></dl>${x.pasada ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${encodeURIComponent(x.llegada)}&salida=${encodeURIComponent(x.salida)}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
   } catch (x) {
     aviso(msg, 'error', 'No pudimos consultar. Revisa tu conexión e inténtalo de nuevo.');
   } finally { boton.disabled = false; }
