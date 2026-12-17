@@ -182,7 +182,7 @@ function pintar(r){
 
     <label class="acepto"><input type="checkbox" id="acepto"> <span>Leí el contrato completo y lo acepto. Mis datos son correctos y autorizo su uso según la <a href="../politica-de-datos.html" target="_blank" rel="noopener">política de datos</a>.</span></label>
     <input type="text" name="web" id="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-    <div id="error"></div>
+    <div id="error" role="alert"></div>
     <button class="enviar" id="enviar" type="submit">Firmar contrato</button>
     <p class="pie">Cuando La U acepte, recibirás el contrato firmado por ambas partes en tu correo. La U te informará por separado cuando confirme tu reserva.</p>
   </form>`;
@@ -208,7 +208,17 @@ const firma = {
     c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin); c.addEventListener('pointerleave', fin);
   },
   punto(e){ const r = this.c.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; },
-  ajustar(){ const r = this.c.getBoundingClientRect(), d = window.devicePixelRatio || 1; this.c.width = r.width * d; this.c.height = r.height * d; this.ctx = this.c.getContext('2d'); this.ctx.setTransform(d,0,0,d,0,0); this.dibujar(); },
+  ajustar(){ const r = this.c.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (!r.width || !r.height) return;
+    if (this.ancho && (r.width !== this.ancho || r.height !== this.alto)) {
+      const escala = Math.min(r.width / this.ancho, r.height / this.alto);
+      for (const trazo of this.trazos) for (const p of trazo) {
+        p.x = r.width / 2 + (p.x - this.ancho / 2) * escala;
+        p.y = r.height / 2 + (p.y - this.alto / 2) * escala;
+      }
+      this.actual = null;
+    }
+    this.ancho = r.width; this.alto = r.height;
+    this.c.width = r.width * d; this.c.height = r.height * d; this.ctx = this.c.getContext('2d'); this.ctx.setTransform(d,0,0,d,0,0); this.dibujar(); },
   trazar(ctx, escala, dx, dy){
     ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E2430'; ctx.lineWidth = 2.6 * escala;
     this.trazos.forEach(t => {
@@ -219,7 +229,7 @@ const firma = {
     });
   },
   dibujar(){ const r = this.c.getBoundingClientRect(); this.ctx.clearRect(0, 0, r.width, r.height); this.trazar(this.ctx, 1, 0, 0); },
-  borrar(){ this.trazos = []; this.largo = 0; this.dibujar(); document.querySelector('.guia').style.display = ''; },
+  borrar(){ this.actual = null; this.trazos = []; this.largo = 0; this.dibujar(); document.querySelector('.guia').style.display = ''; },
   vacia(){ return this.largo < 60; },
   png(){
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
