@@ -85,7 +85,8 @@ function mensaje(titulo, texto){
 }
 
 async function api(url, cuerpo){
-  const r = await fetch(url, cuerpo ? {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(cuerpo)} : {});
+  const r = await fetch(url, {cache:'no-store',referrerPolicy:'no-referrer',...(cuerpo ? {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(cuerpo)} : {})});
+  if (!r.ok) throw new Error('No pudimos verificar el estado. Abre el enlace de nuevo antes de reintentar.');
   return r.json();
 }
 
@@ -124,9 +125,13 @@ async function iniciar(){
   try { r = await api(API + '?accion=contrato&t=' + encodeURIComponent(token)); }
   catch (e) { return mensaje('Sin conexión', 'No pudimos cargar el contrato. Revisa tu conexión e inténtalo de nuevo.'); }
   if (!r.ok) return mensaje('No pudimos abrir el contrato', esc((r.errores || []).join(' ')));
-  if (r.estado === 'FIRMADO_CLIENTE' || r.estado === 'COMPLETADO') return mensaje('Contrato firmado', 'Ya recibimos tu firma. Te enviaremos el contrato firmado por ambas partes a tu correo.');
+  if (r.estado === 'FIRMADO_CLIENTE') return mensaje('Recibimos tu firma', 'Falta la firma del representante de La U. Cuando ambas partes hayan firmado, recibirás una copia por correo.');
+  if (r.estado === 'COMPLETADO') return mensaje('Contrato firmado por ambas partes', 'Revisa tu correo para consultar la copia. Si no la encuentras, escríbenos.');
   if (r.estado === 'VENCIDO') return mensaje('Este enlace venció', 'Escríbenos por WhatsApp y te enviamos uno nuevo.');
   if (r.estado !== 'ENVIADO') return mensaje('Este enlace no está activo', 'Escríbenos por WhatsApp.');
+  if (typeof r.texto !== 'string' || !r.texto.trim() || !String(r.huellaTexto || '').trim()) {
+    return mensaje('Contrato incompleto', 'No pudimos verificar el documento. Solicita un nuevo enlace antes de firmar.');
+  }
   datos = r;
   pintar(r);
 }
@@ -179,7 +184,7 @@ function pintar(r){
     <input type="text" name="web" id="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
     <div id="error"></div>
     <button class="enviar" id="enviar" type="submit">Firmar contrato</button>
-    <p class="pie">Cuando La U acepte, recibirás el contrato firmado por ambas partes en tu correo. Tu reserva se confirma al verificar el pago inicial.</p>
+    <p class="pie">Cuando La U acepte, recibirás el contrato firmado por ambas partes en tu correo. La U te informará por separado cuando confirme tu reserva.</p>
   </form>`;
 
   ['tipo','doc','ciudad','dir'].forEach(id => document.getElementById(id).addEventListener('input', refrescarCampos));
@@ -197,9 +202,9 @@ const firma = {
     const c = this.c = document.getElementById('c');
     this.ajustar();
     window.addEventListener('resize', () => this.ajustar());
-    c.addEventListener('pointerdown', e => { e.preventDefault(); c.setPointerCapture(e.pointerId); this.actual = [this.punto(e)]; this.trazos.push(this.actual); this.dibujar(); document.querySelector('.guia').style.display = 'none'; });
-    c.addEventListener('pointermove', e => { if (!this.actual) return; e.preventDefault(); const p = this.punto(e), u = this.actual[this.actual.length - 1]; this.largo += Math.hypot(p.x - u.x, p.y - u.y); this.actual.push(p); this.dibujar(); });
-    const fin = () => { this.actual = null; };
+    c.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button !== 0) return; e.preventDefault(); this.pointer = e.pointerId; c.setPointerCapture(e.pointerId); this.actual = [this.punto(e)]; this.trazos.push(this.actual); this.dibujar(); document.querySelector('.guia').style.display = 'none'; });
+    c.addEventListener('pointermove', e => { if (!this.actual || e.pointerId !== this.pointer) return; e.preventDefault(); const p = this.punto(e), u = this.actual[this.actual.length - 1]; this.largo += Math.hypot(p.x - u.x, p.y - u.y); this.actual.push(p); this.dibujar(); });
+    const fin = e => { if (e.pointerId === this.pointer) this.actual = null; };
     c.addEventListener('pointerup', fin); c.addEventListener('pointercancel', fin); c.addEventListener('pointerleave', fin);
   },
   punto(e){ const r = this.c.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; },
@@ -231,6 +236,7 @@ const firma = {
 async function enviar(ev){
   ev.preventDefault();
   const err = document.getElementById('error'), b = document.getElementById('enviar');
+  if (b.disabled) return;
   const faltan = [];
   if (val('doc').length < 4) faltan.push('tu número de documento');
   if (val('ciudad').length < 2) faltan.push('tu ciudad');
