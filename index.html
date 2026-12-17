@@ -29,7 +29,14 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .rev{background:var(--lu-arena);font-size:13px;text-align:center;padding:8px 16px;color:var(--lu-pizarra)}
-.lu-nav .lu-logo{font-size:30px}
+.lu-nav .lu-logo{font-size:30px;white-space:nowrap}
+.lu-nav>.lu-wrap{gap:clamp(6px,1.4vw,20px)}
+.lu-nav .consulta-nav{min-height:42px;padding:0 15px;font-size:13px;white-space:nowrap;letter-spacing:normal;text-transform:none}
+#mi-reserva{scroll-margin-top:88px}
+@media(max-width:1200px){.lu-nav .lu-nav-links{column-gap:12px}.nav-wa span{display:none}.lu-nav .nav-wa{padding:0 8px!important}}
+@media(max-width:1000px){.lu-nav:not(.abierto) .lu-nav-links{display:none}.lu-nav .lu-nav-menu{display:inline-flex}.lu-nav.abierto .lu-nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;background:white;padding:18px;gap:14px}.lu-nav .consulta-nav{margin-left:auto}}
+@media(max-width:480px){.lu-nav .consulta-nav{font-size:12px;padding:0 9px}.lu-nav .lu-logo{font-size:24px}.lu-nav>.lu-wrap{gap:5px}.lu-nav .nav-wa{min-width:32px;padding:0 4px!important}}
+@media(max-width:359px){.lu-nav .nav-wa{display:none}}
 .lu-dia small{font-size:9.5px;letter-spacing:0}
 .hero{position:relative;height:min(calc(100svh - 68px),900px);min-height:560px;color:#fff;overflow:hidden;background:var(--lu-arena)}
 .hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -184,6 +191,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 <header class="lu-nav"><div class="lu-wrap">
  <a class="lu-logo" href="#inicio" aria-label="La U, inicio">La U</a>
  <nav class="lu-nav-links" aria-label="Principal"><a href="#disponibilidad">Reserva</a><a href="#casa">La casa</a><a href="#habitaciones">Habitaciones</a><a href="#espacios">Espacios</a><a href="#condiciones">Condiciones</a><a href="#preguntas">Preguntas</a><a href="en.html" lang="en" hreflang="en">English</a></nav>
+ <a class="lu-btn consulta-nav" href="#mi-reserva">Consultar mi reserva</a>
  <a class="lu-btn lu-btn-sec nav-wa" href="https://wa.me/573117814920" style="min-height:42px;padding:0 16px" aria-label="Escríbenos por WhatsApp"><svg class="lu-i"><use href="#i-mensaje"/></svg><span>WhatsApp</span></a>
  <button class="lu-icon-btn lu-nav-menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="lu-i"><use href="#i-menu"/></svg></button>
 </div></header>
@@ -404,7 +412,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div><span class="lu-etiqueta">Instagram y correo</span><p style="margin-top:8px"><a class="lu-a" href="https://www.instagram.com/u.playaelfrances/">@u.playaelfrances</a></p><p><a class="lu-a" href="mailto:elfrancesu@gmail.com">elfrancesu@gmail.com</a></p></div>
  <div><span class="lu-etiqueta">Ubicación</span><p style="margin-top:8px">Guacamaya, Playa El Francés<br>Santiago de Tolú, Sucre</p><p><a class="lu-a" href="https://maps.app.goo.gl/yUxTVKH5ueRu1UmUA">Ver en Google Maps</a></p><p><a class="lu-a" href="politica-de-datos.html">Política de datos</a></p><p><a class="lu-a" href="en.html" lang="en">English</a></p></div>
 </div>
- <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a> · <a class="lu-a" href="#mi-reserva">Consultar mi reserva</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p></div></footer>
+ <div class="lu-wrap pie-legal"><p>RNT 88903 · <a class="lu-a" href="politica-de-datos.html">Política de datos</a> · <a class="lu-a" href="https://www.sic.gov.co/" target="_blank" rel="noopener">Superintendencia de Industria y Comercio</a></p><p>La U rechaza la explotación sexual de niñas, niños y adolescentes. Es un delito en Colombia.</p><p style="margin-top:1.5rem;font-size:0.75rem"><a class="lu-a" href="./admin/" rel="nofollow" style="display:inline-block;padding:6px 0;font-weight:400">Acceso administrativo</a></p></div></footer>
 
 <dialog class="lu-visor" id="visor" aria-label="Fotos">
  <div class="lu-visor-top"><span class="lu-h3" id="v-titulo"></span><button class="lu-icon-btn" id="v-cerrar" type="button" aria-label="Cerrar"><svg class="lu-i"><use href="#i-cerrar"/></svg></button></div>
