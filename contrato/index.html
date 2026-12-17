@@ -28,7 +28,13 @@ h2{font-family:var(--lu-titulo);font-weight:600;font-size:20px;color:var(--lu-ti
 .resumen dd{margin:2px 0 0;font-weight:600;color:var(--lu-tinta);font-size:16px}
 .resumen .ancho{grid-column:1/-1;background:var(--lu-arena)}
 .texto{border:1px solid var(--lu-linea);border-radius:14px;padding:18px 18px 8px;max-height:55vh;overflow:auto;font-size:15px;line-height:1.6;background:#fff;-webkit-overflow-scrolling:touch}
-.texto p{margin:0 0 10px}
+.texto p{margin:0 0 12px;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;widows:3;orphans:3}
+.texto .tit{text-align:left;hyphens:none;break-after:avoid}
+@media print{
+ .texto{max-height:none;overflow:visible;border:0;padding:0;font-size:11pt;line-height:1.45}
+ .top,.lead,#f,.pie{display:none}
+ .texto .campo{padding:0;background:none;color:inherit}
+}
 .texto .tit{font-weight:600;color:var(--lu-tinta);margin-top:16px}
 .campo{background:var(--lu-cielo);color:var(--lu-cielo-texto);border-radius:4px;padding:0 4px;font-weight:500}
 .campo.lleno{background:var(--lu-ok-fondo);color:var(--lu-ok-texto)}
@@ -156,7 +162,7 @@ function pintar(r){
   </dl>
 
   <h2>Contrato</h2>
-  <div class="texto" id="texto">${textoHTML(r.texto || '')}</div>
+  <div class="texto" id="texto" tabindex="0" role="region" aria-label="Texto del contrato">${textoHTML(r.texto || '')}</div>
   <p class="ayuda">Los espacios en azul se llenan con lo que escribas abajo.</p>
 
   <form id="f" novalidate autocomplete="on">
