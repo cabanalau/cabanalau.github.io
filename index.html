@@ -579,7 +579,13 @@ $('#faq').innerHTML = FAQ.map(([q, a]) => `<details><summary><span>${q}</span></
 // ---------- Disponibilidad (noches reservadas, sin nombres) ----------
 let OCUPADAS = [];
 const ocupada = f => OCUPADAS.some(o => f >= o.llegada && f < o.salida);
-const hoyD = new Date();
+const hoyD = new Date(new Intl.DateTimeFormat('sv-SE', {timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()) + 'T12:00:00');
+function fechaValida(f) {
+  if (typeof f !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(f)) return false;
+  const d = new Date(f + 'T00:00:00Z');
+  return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === f;
+}
+const cruzaReserva = (a,b) => OCUPADAS.some(o => a < o.salida && b > o.llegada);
 const HOY = hoyD.getFullYear() + '-' + String(hoyD.getMonth() + 1).padStart(2, '0') + '-' + String(hoyD.getDate()).padStart(2, '0');
 let vista = [hoyD.getFullYear(), hoyD.getMonth()];
 let llegada = null, salida = null, huesp = 20;
@@ -625,7 +631,7 @@ function mes(y, m) {
     if (f === HOY) c += ' hoy';
     const lab = f === llegada ? '<small>Llegada</small>' : f === salida ? '<small>Salida</small>' : '';
     // Un día reservado puede ser día de SALIDA si es el primero ocupado después de la llegada.
-    const salidaPosible = est === 'ocupado' && llegada && !salida && f > llegada && !ocupada(sumarDias(f, -1));
+    const salidaPosible = est === 'ocupado' && llegada && !salida && f > llegada && !cruzaReserva(llegada, f);
     h += `<button type="button" class="${c}" data-estado="${est}" data-f="${f}" ${est === 'pasado' || (est === 'ocupado' && !salidaPosible) ? 'aria-disabled="true"' : ''} aria-label="${fLarga(f)}${est === 'ocupado' ? ', reservado' : est === 'pasado' ? ', fecha pasada' : ''}">${d}${lab}</button>`;
   }
   return h + '</div></div>';
@@ -650,7 +656,7 @@ $('#meses').addEventListener('click', e => {
     $('#espera').hidden = true;
     llegada = f; salida = null;
   } else {
-    for (let x = llegada; x < f; x = sumarDias(x, 1)) if (ocupada(x)) { aviso($('#msg'), 'error', 'Tu rango incluye noches reservadas. Elige otra fecha de salida o una nueva llegada.'); return; }
+    if (cruzaReserva(llegada, f)) { aviso($('#msg'), 'error', 'Tu rango incluye noches reservadas. Elige otra fecha de salida o una nueva llegada.'); return; }
     salida = f;
   }
   pintarCal(); cotizar();
@@ -860,9 +866,9 @@ if (OPINIONES.length) { $('#opiniones').hidden = false; $('#opi-lista').innerHTM
 // ---------- Fechas desde el enlace ----------
 function fechasDelEnlace() {
   const q = new URLSearchParams(location.search), a = q.get('llegada'), b = q.get('salida'), h = validarHuesp(q.get('huespedes') || '20');
-  const iso = /^\d{4}-\d{2}-\d{2}$/;
-  if (!h.ok || !iso.test(a || '') || !iso.test(b || '') || a >= b || a < HOY) return false;
-  for (let x = a; x < b; x = sumarDias(x, 1)) if (ocupada(x)) { aviso($('#msg'), 'error', 'Las fechas del enlace ya no están disponibles. Elige otras.'); return false; }
+
+  if (!h.ok || !fechaValida(a) || !fechaValida(b) || a >= b || a < HOY) return false;
+  if (cruzaReserva(a, b)) { aviso($('#msg'), 'error', 'Las fechas del enlace ya no están disponibles. Elige otras.'); return false; }
   llegada = a; salida = b; if (h.ok) { huesp = h.valor; $('#huespedes').value = huesp; }
   const [y, m] = a.split('-').map(Number); vista = [y, m - 1];
   return true;
@@ -875,8 +881,8 @@ async function conectarCalendario() {
   let reloj;
   try {
     const j = await Promise.race([api({accion: 'disponibilidad'}),new Promise((_,fallo)=>{reloj=setTimeout(fallo,20000);})]);
-    const fecha = /^\d{4}-\d{2}-\d{2}$/;
-    if (!j.ok || !Array.isArray(j.ocupadas) || !j.ocupadas.every(o=>o && fecha.test(o.llegada) && fecha.test(o.salida) && o.llegada < o.salida)) throw Error();
+
+    if (!j.ok || !Array.isArray(j.ocupadas) || !j.ocupadas.every(o=>o && fechaValida(o.llegada) && fechaValida(o.salida) && o.llegada < o.salida)) throw Error();
     OCUPADAS = j.ocupadas; modoApi = true; proximasFechas();
     const desdeEnlace = fechasDelEnlace();
     panel.style.removeProperty('display'); panel.removeAttribute('inert');
