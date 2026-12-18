@@ -352,7 +352,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
     <div class="lu-campo"><label for="f-adultos">Adultos</label><input class="lu-input" id="f-adultos" type="number" min="1" max="20" readonly aria-describedby="f-reparto" required></div>
     <div class="lu-campo"><label for="f-menores">Menores</label><input class="lu-input" id="f-menores" type="number" inputmode="numeric" min="0" max="19" step="1" value="0"><span class="lu-ayuda" id="f-reparto">Los adultos se calculan automáticamente según el total de huéspedes.</span></div>
    </div>
-   <div class="lu-campo"><label for="f-cupon">Código de cliente frecuente (opcional)</label><input class="lu-input" id="f-cupon" autocomplete="off" maxlength="20" placeholder="LAU-…" style="text-transform:uppercase"><button type="button" class="lu-btn lu-btn-sec" id="f-validar-cupon" style="margin-top:8px">Validar código</button><p class="lu-ayuda">Introduce el código que te entregó La U y el mismo correo de tu estadía anterior.</p><p id="f-cupon-msg" aria-live="polite" class="lu-ayuda"></p></div>
    <div class="lu-campo"><label for="f-mascotas">¿Viajan con mascotas? Cuéntanos cuáles para pedir autorización</label><input class="lu-input" id="f-mascotas"></div>
    <div class="lu-campo"><label for="f-obs">Observaciones</label><textarea class="lu-textarea lu-input" id="f-obs" rows="3"></textarea></div>
    <label class="lu-check" style="margin-bottom:14px"><input type="checkbox" id="f-mayor">Soy mayor de edad y tengo capacidad legal para contratar.</label>
@@ -736,7 +735,6 @@ async function cotizar() {
    <div class="cot-acc"><button class="lu-btn lu-btn-texto" type="button" id="b-enlace">Compartir estas fechas</button><button class="lu-btn lu-btn-texto" type="button" id="b-copiar">Copiar cotización</button></div>
    <p class="lu-legal" style="margin-top:12px">Incluye dos colaboradoras de 7:00 a. m. a 4:00 p. m. y mayordomo. No incluye alimentos, bebidas ni transporte. Las fechas no quedan reservadas con esta cotización.</p>`;
   $('#b-sol').onclick = () => {
-    if (typeof limpiarCupon === 'function') limpiarCupon();
     $('#f-menores').max = String(Number(r.huespedes)-1);
     $('#f-menores').value = '0';
     $('#f-adultos').value = String(r.huespedes);
@@ -767,22 +765,6 @@ $('#f-menores').addEventListener('input', () => {
 });
 $('#f-menores').addEventListener('blur', () => { if ($('#f-menores').value === '') $('#f-menores').value = '0'; });
 
-let cuponValidado = null;
-function limpiarCupon() { cuponValidado = null; const el=$('#f-cupon-msg');if(el)el.textContent=''; }
-function claveCupon(){return ultima?[$('#f-cupon').value.trim().toUpperCase(),$('#f-correo').value.trim().toLowerCase(),ultima.llegada,ultima.salida,ultima.huespedes].join('|'):'';}
-['#f-cupon','#f-correo'].forEach(sel=>$(sel).addEventListener('input',limpiarCupon));
-$('#f-validar-cupon').addEventListener('click', async () => {
- const el=$('#f-cupon-msg'),b=$('#f-validar-cupon');limpiarCupon();
- const code=$('#f-cupon').value.trim().toUpperCase(),email=$('#f-correo').value.trim().toLowerCase();
- if(!ultima||!code||!email){el.textContent="Elige las fechas y escribe tu correo y código.";return;}
- const key=claveCupon();b.disabled=true;el.textContent="Validando código…";
- try{
-   const res=await api(null,{accion:'cupon',cupon:code,correo:email,llegada:ultima.llegada,salida:ultima.salida,huespedes:ultima.huespedes});
-   if(key!==claveCupon())return;
-   if(!res.ok){el.textContent=(res.errores||["No pudimos validar el código. Intenta de nuevo."]).join(' ');return;}
-   cuponValidado=key;el.textContent="Descuento del 5%: "+pesos(res.descuento)+' · '+"Nuevo valor del hospedaje: "+pesos(res.total)+' · '+"Pago inicial: "+pesos(res.anticipo);
- }catch(e){if(key===claveCupon())el.textContent="No pudimos validar el código. Intenta de nuevo.";}finally{b.disabled=false;}
-});
 $('#forma').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#f-msg');
@@ -794,7 +776,6 @@ $('#forma').addEventListener('submit', async e => {
   else if (!ultima) err = 'Primero elige tus fechas en el calendario.';
   else if (a + m !== ultima.huespedes) err = `Adultos más menores debe sumar ${ultima.huespedes}, el número de la cotización.`;
   else if (!$('#f-mayor').checked || !$('#f-datos').checked) err = 'Debes aceptar las dos casillas para enviar.';
-  if (!err && $('#f-cupon').value.trim() && cuponValidado !== claveCupon()) err = "Valida tu código de cliente frecuente antes de enviar.";
   if (err) { aviso(msg, 'error', err); return; }
   if (!modoApi) { aviso(msg, 'info', 'Todo está correcto. Esta vista previa no está conectada: no se envió ni se guardó ningún dato.'); return; }
   if (!SOLICITUDES_ACTIVAS) { aviso(msg, 'info', 'Las solicitudes en línea abrirán muy pronto. Por ahora envíanos tu cotización por WhatsApp y te respondemos.'); return; }
@@ -804,7 +785,7 @@ $('#forma').addEventListener('submit', async e => {
   const datos = {accion: 'solicitud', llegada: ultima.llegada, salida: ultima.salida,
     nombre: $('#f-nombre').value, tipoDocumento: TIPOS[tipoTxt] || 'CC', documento: $('#f-doc').value, correo: $('#f-correo').value,
     whatsapp: $('#f-wa').value.trim() || $('#f-tel').value, ciudad: $('#f-ciudad').value, direccion: $('#f-dir').value,
-    adultos: a, menores: m, comentarios: notas, cupon: $('#f-cupon').value.trim().toUpperCase(), mayorDeEdad: $('#f-mayor').checked, autorizaDatos: $('#f-datos').checked, web: $('#f-web').value};
+    adultos: a, menores: m, comentarios: notas, mayorDeEdad: $('#f-mayor').checked, autorizaDatos: $('#f-datos').checked, web: $('#f-web').value};
   const boton = $('#f-enviar'); if (boton.disabled) return; boton.disabled = true;
   aviso(msg, '', 'Enviando tu solicitud…');
   try {
@@ -812,7 +793,7 @@ $('#forma').addEventListener('submit', async e => {
     if (r.ok && !String(r.idReserva ?? '').trim()) throw new Error();
     if (r.ok) {
       if (typeof window.lauMetaLead === 'function') window.lauMetaLead();
-      aviso(msg, 'ok', 'Solicitud recibida. Guarda este número para consultarla' + ' · ' + r.idReserva + '. Las fechas están pendientes de confirmación.' + (r.cotizacion?.descuento?" Valor del hospedaje con descuento: "+pesos(r.cotizacion.total)+'.':''));
+      aviso(msg, 'ok', 'Solicitud recibida. Guarda este número para consultarla' + ' · ' + r.idReserva + '. Las fechas están pendientes de confirmación.' );
       const ver = document.createElement('button');
       ver.type = 'button'; ver.className = 'lu-btn lu-btn-sec'; ver.style.margin = '12px 0 0';
       ver.textContent = 'Ver mi solicitud';
@@ -820,7 +801,7 @@ $('#forma').addEventListener('submit', async e => {
         $('#c-res').value = r.idReserva; $('#c-correo').value = datos.correo.trim(); $('#c-doc').value = '';
         $('#mi-reserva').scrollIntoView(); $('#consulta').requestSubmit();
       };
-      msg.append(document.createElement('br'), ver); $('#forma').reset(); limpiarCupon();
+      msg.append(document.createElement('br'), ver); $('#forma').reset();
     }
     else aviso(msg, 'error', r.errores.join(' '));
   } catch (x) {
