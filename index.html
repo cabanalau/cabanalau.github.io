@@ -804,7 +804,7 @@ $('#consulta').addEventListener('submit', async e => {
       <div><dt>Pagado</dt><dd>${importeReserva(x.pagado)}</dd></div>
       <div><dt>Saldo</dt><dd>${importeReserva(x.saldo)}${x.saldo > 0 && x.fechaLimiteSaldo && !x.pasada ? ` · hasta el ${fLarga(x.fechaLimiteSaldo)}` : ''}</dd></div>
       <div><dt>Garantía</dt><dd>${importeReserva(x.garantia)}, aparte, al llegar</dd></div>
-      <div><dt>Contrato</dt><dd>${datoReserva(x.contrato)}</dd></div></dl>${x.pasada ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${encodeURIComponent(x.llegada)}&salida=${encodeURIComponent(x.salida)}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
+      <div><dt>Contrato</dt><dd>${datoReserva(x.contrato)}</dd></div></dl>${(x.pasada || x.saldo == null || String(x.saldo).trim() === '' || !Number.isFinite(Number(x.saldo)) || Number(x.saldo) > 0 || !(Number(x.total)>0) || !(Number(x.pagado)>=Number(x.total))) ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${encodeURIComponent(x.llegada)}&salida=${encodeURIComponent(x.salida)}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
   } catch (x) {
     aviso(msg, 'error', 'No pudimos consultar. Revisa tu conexión e inténtalo de nuevo.');
   } finally { boton.disabled = false; }
