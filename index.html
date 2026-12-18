@@ -327,8 +327,8 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
    </div>
    <div class="lu-campo campo-extra"><label for="f-dir">Dirección de residencia</label><input class="lu-input" id="f-dir" autocomplete="street-address" required></div>
    <div class="lu-dos">
-    <div class="lu-campo"><label for="f-adultos">Adultos</label><input class="lu-input" id="f-adultos" type="number" inputmode="numeric" min="1" max="20" required></div>
-    <div class="lu-campo"><label for="f-menores">Menores</label><input class="lu-input" id="f-menores" type="number" inputmode="numeric" min="0" max="19" value="0"></div>
+    <div class="lu-campo"><label for="f-adultos">Adultos</label><input class="lu-input" id="f-adultos" type="number" min="1" max="20" readonly aria-describedby="f-reparto" required></div>
+    <div class="lu-campo"><label for="f-menores">Menores</label><input class="lu-input" id="f-menores" type="number" inputmode="numeric" min="0" max="19" step="1" value="0"><span class="lu-ayuda" id="f-reparto">Los adultos se calculan automáticamente según el total de huéspedes.</span></div>
    </div>
    <div class="lu-campo"><label for="f-mascotas">¿Viajan con mascotas? Cuéntanos cuáles para pedir autorización</label><input class="lu-input" id="f-mascotas"></div>
    <div class="lu-campo"><label for="f-obs">Observaciones</label><textarea class="lu-textarea lu-input" id="f-obs" rows="3"></textarea></div>
@@ -680,6 +680,9 @@ async function cotizar() {
    <div class="cot-acc"><button class="lu-btn lu-btn-texto" type="button" id="b-enlace">Compartir estas fechas</button><button class="lu-btn lu-btn-texto" type="button" id="b-copiar">Copiar cotización</button></div>
    <p class="lu-legal" style="margin-top:12px">Incluye dos colaboradoras de 7:00 a. m. a 4:00 p. m. y mayordomo. No incluye alimentos, bebidas ni transporte. Las fechas no quedan reservadas con esta cotización.</p>`;
   $('#b-sol').onclick = () => {
+    $('#f-menores').max = String(Number(r.huespedes)-1);
+    $('#f-menores').value = '0';
+    $('#f-adultos').value = String(r.huespedes);
     $('#solicitud').hidden = false;
     $('#sol-resumen').textContent = `${r.numeroNoches} ${r.numeroNoches === 1 ? 'noche' : 'noches'}, del ${fLarga(r.llegada)} al ${fLarga(r.salida)}, para ${r.huespedes} huéspedes. Hospedaje ${pesos(r.total)}.`;
     $('#solicitud').scrollIntoView();
@@ -698,6 +701,14 @@ function textoCot(r) {
 }
 
 // ---------- Solicitud ----------
+$('#f-menores').addEventListener('input', () => {
+  if (!ultima) return;
+  const total = Number(ultima.huespedes), campo = $('#f-menores');
+  const m = Math.max(0, Math.min(total-1, Math.trunc(Number(campo.value)||0)));
+  if (campo.value !== '') campo.value = String(m);
+  $('#f-adultos').value = String(total-m);
+});
+$('#f-menores').addEventListener('blur', () => { if ($('#f-menores').value === '') $('#f-menores').value = '0'; });
 $('#forma').addEventListener('submit', async e => {
   e.preventDefault();
   const msg = $('#f-msg');
