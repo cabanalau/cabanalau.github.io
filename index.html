@@ -282,7 +282,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
 
 <section class="lu-banda" id="disponibilidad"><div class="lu-wrap">
  <div class="cab"><div><div class="lu-pasos" style="margin-bottom:20px"><b>Paso 1 de 2</b><span>Fechas y huéspedes</span><span class="lu-barra"><i style="width:50%"></i></span></div><h2 class="lu-h1">Disponibilidad</h2></div><p class="lu-lead">Elige la llegada y la salida. Los días tachados ya están reservados.</p></div>
- <div id="proximas-fechas" hidden style="max-width:760px;margin:0 auto 28px"></div>
  <div id="estado-cal" class="lu-nota" role="status">Consultando disponibilidad…</div>
  <div class="reserva" inert style="display:none">
   <div class="cal-caja" style="border:1px solid var(--lu-linea)">
@@ -298,6 +297,7 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
     <button class="lu-btn lu-btn-sec" type="button" id="e-enviar">Avísenme</button>
     <div class="lu-aviso" id="e-msg" role="status" style="margin-top:12px" hidden></div>
    </div>
+   <div id="proximas-fechas" hidden style="margin-top:20px;padding-top:14px;border-top:1px solid var(--lu-linea);font-size:13px"></div>
   </div>
   <aside class="cot" aria-label="Tu cotización">
    <div class="fechas"><div><span class="lu-etiqueta">Llegada</span><b id="f-in" class="vacio">Elegir</b></div><div><span class="lu-etiqueta">Salida</span><b id="f-out" class="vacio">Elegir</b></div></div>
@@ -607,9 +607,9 @@ function proximasFechas(){
   if(libre)opciones.push({a:iso(inicio),b:iso(fin),n:Math.round((fin-inicio)/86400000)});
  }
  if(!opciones.length)return;
- const titulo=document.createElement('h3');titulo.className='lu-h3';titulo.textContent='Próximas fechas disponibles';panel.append(titulo);
- for(const o of opciones){const btn=document.createElement('button');btn.type='button';btn.className='lu-btn lu-btn-sec';btn.style.cssText='width:100%;justify-content:space-between;margin-top:10px;text-align:left;white-space:normal';btn.textContent=fCorta(o.a)+' – '+fCorta(o.b)+' · '+o.n+' noches'+(o.n>2?' · Puente festivo':'')+' →';btn.onclick=()=>{llegada=o.a;salida=o.b;const [y,m]=o.a.split('-').map(Number);vista=[y,m-1];pintarCal();cotizar();$('#meses').scrollIntoView({behavior:'smooth',block:'center'});};panel.append(btn);}
- const nota=document.createElement('p');nota.className='lu-nota';nota.textContent='Sujeto a confirmación y condiciones de la estadía.';panel.append(nota);panel.hidden=false;
+ const titulo=document.createElement('h3');titulo.className='lu-nota';titulo.style.cssText='font-size:13px;font-weight:600;margin:0 0 6px';titulo.textContent='Recomendación: fines de semana disponibles';panel.append(titulo);
+ for(const o of opciones){const btn=document.createElement('button');btn.type='button';btn.className='lu-btn lu-btn-sec';btn.style.cssText='width:100%;justify-content:space-between;margin-top:4px;text-align:left;white-space:normal;font-size:12px;min-height:30px;padding:5px 9px';btn.textContent=fCorta(o.a)+' – '+fCorta(o.b)+' · '+o.n+' noches'+(o.n>2?' · Puente festivo':'')+' →';btn.onclick=()=>{llegada=o.a;salida=o.b;const [y,m]=o.a.split('-').map(Number);vista=[y,m-1];pintarCal();cotizar();$('#meses').scrollIntoView({behavior:'smooth',block:'center'});};panel.append(btn);}
+ const nota=document.createElement('p');nota.className='lu-nota';nota.style.cssText='font-size:11px;margin:7px 0 0';nota.textContent='Sujeto a confirmación y condiciones de la estadía.';panel.append(nota);panel.hidden=false;
 }
 
 function mes(y, m) {
