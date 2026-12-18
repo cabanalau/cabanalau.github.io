@@ -168,6 +168,22 @@ footer p{margin:0 0 8px;font-size:15px}
 @media(max-width:520px){footer .cols{grid-template-columns:1fr}}
 input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:light}
 </style>
+
+<style>
+.lu-registro{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--lu-linea)}
+.lu-registro h4{font-size:18px;margin:0 0 8px;font-weight:600}
+.lu-registro p{font-size:14px;margin:8px 0 12px}
+.lu-registro-lista{display:grid;gap:12px;margin:14px 0}
+.lu-registro-persona{border:1px solid var(--lu-linea);border-radius:10px;padding:14px;min-width:0}
+.lu-registro-persona legend{font-size:14px;font-weight:600;padding:0 5px}
+.lu-registro-campos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.lu-registro-campos .lu-r-nombre{grid-column:1/-1}
+.lu-registro-campos label{display:grid;gap:5px;font-size:13px}
+.lu-registro-persona .lu-input{min-width:0;width:100%;font-size:16px}
+.lu-registro .lu-registro-consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:12px 0}
+.lu-registro .lu-registro-consent input{margin-top:4px;flex:none}
+@media(max-width:520px){.lu-registro-campos{grid-template-columns:1fr}.lu-registro-persona{padding:10px}}
+</style>
 </head>
 <body class="lu">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -353,24 +369,6 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  </div>
 </div></section>
 
-<section class="lu-banda" id="cerca"><div class="lu-wrap">
- <div class="cab"><h2 class="lu-h1">Cerca de La U</h2><p class="lu-lead">Los tiempos son aproximados. Confirma horarios y precios con quien preste el servicio.</p></div>
- <div class="cerca">
-  <div><h3 class="lu-h3">Islas de San Bernardo</h3><p>Paseos en lancha desde el muelle de Tolú a Múcura, Tintipán y Santa Cruz del Islote. Cerca de una hora de trayecto. Se reserva con un día de anticipación y depende del estado del mar.</p></div>
-  <div><h3 class="lu-h3">Tolú</h3><p>Malecón, restaurantes de pescado y tiendas. Buen sitio para hacer el mercado antes de llegar.</p></div>
-  <div><h3 class="lu-h3">Mercado en Tolú</h3><p>Éxito, Olímpica y Tiendas D1, entre otros. Para domicilios a la casa, pídenos los contactos que conocemos.</p></div>
-  <div><h3 class="lu-h3">Coveñas</h3><p>Playas, restaurantes y supermercados, por la vía de la costa.</p></div>
-  <div><h3 class="lu-h3">Manglares de La Caimanera</h3><p>Recorridos en canoa por la ciénaga, entre Tolú y Coveñas.</p></div>
-  <div><h3 class="lu-h3">Bahía de Cispatá</h3><p>Manglares y paseos en lancha en San Antero (Córdoba), siguiendo la vía de la costa.</p></div>
-  <div><h3 class="lu-h3">Lancha privada a San Bernardo</h3><p>Un día solo para tu grupo, con paradas para nadar y hacer snorkel en aguas cristalinas, a tu ritmo y sin compartir el bote.</p></div>
-  <div><h3 class="lu-h3">Buceo y snorkel</h3><p>Centros de buceo certificados en Coveñas, con salidas a arrecifes del golfo y del archipiélago. También hay cursos para principiantes.</p></div>
-  <div><h3 class="lu-h3">Atardecer en velero</h3><p>Paseo en los veleros artesanales de Tolú para ver la puesta del sol desde el mar.</p></div>
-  <div><h3 class="lu-h3">Pesca deportiva</h3><p>Salidas en lancha privada con pescadores de la zona, de madrugada o al final de la tarde.</p></div>
-  <div><h3 class="lu-h3">Rincón del Mar</h3><p>Pueblo de pescadores con playas tranquilas y aguas calmadas, al norte por la vía de la costa.</p></div>
-  <div><h3 class="lu-h3">Volcán de lodo de San Antero</h3><p>Baño de lodo en el volcán, cerca de la bahía de Cispatá. Se combina bien con el paseo por los manglares.</p></div>
- </div>
-</div></section>
-
 <section class="lu-banda lu-banda-arena" id="eventos"><div class="lu-wrap">
  <div class="cab"><h2 class="lu-h1">Celebraciones frente al mar</h2><p class="lu-lead">Un escenario especial para bodas, cumpleaños, aniversarios y encuentros privados.</p></div>
  <div style="max-width:760px;margin:32px auto 0;text-align:center">
@@ -411,6 +409,24 @@ input,select,textarea{background-color:#fff;color:var(--lu-tinta);color-scheme:l
  <div class="cab"><h2 class="lu-h1">Preguntas frecuentes</h2><p class="lu-lead">Si te queda alguna duda, escríbenos por WhatsApp.</p></div>
  <div class="lu-acordeon" id="faq" style="max-width:860px"></div>
 </div></section>
+<section class="lu-banda" id="cerca"><div class="lu-wrap">
+ <div class="cab"><h2 class="lu-h1">Cerca de La U</h2><p class="lu-lead">Los tiempos son aproximados. Confirma horarios y precios con quien preste el servicio.</p></div>
+ <div class="cerca">
+  <div><h3 class="lu-h3">Islas de San Bernardo</h3><p>Paseos en lancha desde el muelle de Tolú a Múcura, Tintipán y Santa Cruz del Islote. Cerca de una hora de trayecto. Se reserva con un día de anticipación y depende del estado del mar.</p></div>
+  <div><h3 class="lu-h3">Tolú</h3><p>Malecón, restaurantes de pescado y tiendas. Buen sitio para hacer el mercado antes de llegar.</p></div>
+  <div><h3 class="lu-h3">Mercado en Tolú</h3><p>Éxito, Olímpica y Tiendas D1, entre otros. Para domicilios a la casa, pídenos los contactos que conocemos.</p></div>
+  <div><h3 class="lu-h3">Coveñas</h3><p>Playas, restaurantes y supermercados, por la vía de la costa.</p></div>
+  <div><h3 class="lu-h3">Manglares de La Caimanera</h3><p>Recorridos en canoa por la ciénaga, entre Tolú y Coveñas.</p></div>
+  <div><h3 class="lu-h3">Bahía de Cispatá</h3><p>Manglares y paseos en lancha en San Antero (Córdoba), siguiendo la vía de la costa.</p></div>
+  <div><h3 class="lu-h3">Lancha privada a San Bernardo</h3><p>Un día solo para tu grupo, con paradas para nadar y hacer snorkel en aguas cristalinas, a tu ritmo y sin compartir el bote.</p></div>
+  <div><h3 class="lu-h3">Buceo y snorkel</h3><p>Centros de buceo certificados en Coveñas, con salidas a arrecifes del golfo y del archipiélago. También hay cursos para principiantes.</p></div>
+  <div><h3 class="lu-h3">Atardecer en velero</h3><p>Paseo en los veleros artesanales de Tolú para ver la puesta del sol desde el mar.</p></div>
+  <div><h3 class="lu-h3">Pesca deportiva</h3><p>Salidas en lancha privada con pescadores de la zona, de madrugada o al final de la tarde.</p></div>
+  <div><h3 class="lu-h3">Rincón del Mar</h3><p>Pueblo de pescadores con playas tranquilas y aguas calmadas, al norte por la vía de la costa.</p></div>
+  <div><h3 class="lu-h3">Volcán de lodo de San Antero</h3><p>Baño de lodo en el volcán, cerca de la bahía de Cispatá. Se combina bien con el paseo por los manglares.</p></div>
+ </div>
+</div></section>
+
 </main>
 
 <footer><div class="lu-wrap cols">
@@ -787,6 +803,85 @@ $('#forma').addEventListener('submit', async e => {
 });
 const datoReserva = v => String(v ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;') || '—';
 const importeReserva = v => (typeof v === 'number' || typeof v === 'string' && v.trim()) && Number.isFinite(Number(v)) ? pesos(Number(v)) : '—';
+
+const registroTextos = {"title":"Registro de huéspedes","complete":"La lista de huéspedes ya está registrada.","review":"Escríbenos por WhatsApp para revisar el número de huéspedes de tu reserva.","intro":"Registra a todas las personas que se alojarán en La U antes de llegar.","titular":"El titular de la reserva ya está incluido.","person":"Huésped","holder":"Titular de la reserva","name":"Nombres y apellidos completos","type":"Tipo de documento","number":"Número de documento","choose":"Selecciona una opción","cc":"Cédula de ciudadanía","ti":"Tarjeta de identidad","rc":"Registro civil","pa":"Pasaporte","ce":"Cédula de extranjería","ppt":"Permiso por protección temporal","group":"Tipo de huésped","adult":"Adulto","minor":"Menor de edad","consent":"Estoy autorizado para proporcionar los datos de los huéspedes de esta estadía.","privacy":"Política de datos","submit":"Guardar lista de huéspedes","working":"Guardando…","error":"Revisa los datos e inténtalo nuevamente.","saved":"Lista de huéspedes registrada correctamente.","progress":"Incluidos en esta lista","counts":"adultos · menores","contact":"Si necesitas hacer un cambio, escríbenos por WhatsApp."};
+function mostrarRegistroHuespedes(ficha, reserva) {
+  const r = reserva.registroHuespedes, t = registroTextos;
+  if (!r) return;
+  const bloque = document.createElement('section');
+  bloque.className = 'lu-registro';
+  const h = document.createElement('h4'); h.textContent = t.title; bloque.append(h);
+  const p = document.createElement('p'); bloque.append(p);
+  if (r.estado === 'COMPLETO') { p.textContent = t.complete + ' ' + t.contact; ficha.append(bloque); return; }
+  if (r.estado === 'REVISAR') { p.textContent = t.review; ficha.append(bloque); return; }
+  if (r.estado !== 'PENDIENTE' || !r.token || !Number.isInteger(r.total) || r.total < 1 || r.total > 20) return;
+  p.textContent = t.intro + (r.titularIncluido ? ' ' + t.titular : '');
+  const form = document.createElement('form');
+  const detalle = document.createElement('p'); detalle.className = 'lu-nota';
+  const lista = document.createElement('div'); lista.className = 'lu-registro-lista';
+  const campos = [];
+  const tipos = [['CC',t.cc],['TI',t.ti],['RC',t.rc],['PA',t.pa],['CE',t.ce],['PPT',t.ppt]];
+  const campo = (padre, titulo, input, clase) => {
+    const l = document.createElement('label'); if (clase) l.className = clase;
+    const span = document.createElement('span'); span.textContent = titulo; l.append(span,input); padre.append(l); return l;
+  };
+  function selector(opciones) {
+    const s = document.createElement('select'); s.className = 'lu-input'; s.required = true;
+    for (const [v, txt] of [['',t.choose],...opciones]) { const o = document.createElement('option'); o.value = v; o.textContent = txt; s.append(o); }
+    return s;
+  }
+  function grupoDe(c) {
+    if (c.tipo.value === 'CC' || c.titular && ['PA','CE','PPT'].includes(c.tipo.value)) return 'ADULTO';
+    if (['TI','RC'].includes(c.tipo.value)) return 'MENOR';
+    return c.grupo.value;
+  }
+  function actualizar() {
+    const grupos = campos.map(grupoDe);
+    const a = grupos.filter(g=>g==='ADULTO').length+(r.titularIncluido?1:0), m=grupos.filter(g=>g==='MENOR').length;
+    detalle.textContent = 'Adultos: '+a+'/'+r.adultos+' · Menores: '+m+'/'+r.menores;
+    detalle.style.color = a>r.adultos || m>r.menores ? '#a02b2b' : '';
+  }
+  for(let i=0;i<r.total-(r.titularIncluido?1:0);i++){
+    const titular=!r.titularIncluido&&i===0;
+    const field = document.createElement('fieldset'); field.className='lu-registro-persona';
+    const legend=document.createElement('legend'); legend.textContent = titular?t.holder:(t.person+' '+(i+(r.titularIncluido?2:1))); field.append(legend);
+    const grid=document.createElement('div');grid.className='lu-registro-campos';field.append(grid);
+    const nombre=document.createElement('input');nombre.className='lu-input';nombre.type='text';nombre.required=true;nombre.maxLength=120;nombre.autocomplete='off';
+    campo(grid,t.name,nombre,'lu-r-nombre');
+    const tipo=selector(titular?tipos.filter(x=>!['TI','RC'].includes(x[0])):tipos);campo(grid,t.type,tipo);
+    const doc=document.createElement('input');doc.className='lu-input';doc.type='text';doc.required=true;doc.minLength=3;doc.maxLength=30;doc.autocomplete='off';campo(grid,t.number,doc);
+    const grupo=selector([['ADULTO',t.adult],['MENOR',t.minor]]), grupoLabel=campo(grid,t.group,grupo);
+    const c={nombre,tipo,doc,grupo,titular}; campos.push(c);
+    const cambio=()=>{const ambiguo=!titular&&['PA','CE','PPT'].includes(tipo.value);grupoLabel.hidden=!ambiguo;grupoLabel.style.display=ambiguo?'grid':'none';grupo.disabled=!ambiguo;grupo.required=ambiguo;if(!ambiguo)grupo.value='';actualizar();};
+    tipo.addEventListener('change',cambio);grupo.addEventListener('change',actualizar);cambio();lista.append(field);
+  }
+  form.append(detalle,lista);
+  const consent=document.createElement('label');consent.className='lu-registro-consent';
+  const check=document.createElement('input');check.type='checkbox';check.required=true;
+  const copy=document.createElement('span');copy.textContent=t.consent+' ';
+  const priv=document.createElement('a');priv.href='politica-de-datos.html';priv.target='_blank';priv.rel='noopener';priv.className='lu-a';priv.textContent=t.privacy;
+  copy.append(priv);consent.append(check,copy);form.append(consent);
+  const submit=document.createElement('button');submit.type='submit';submit.className='lu-btn lu-btn-pri';submit.textContent=t.submit;form.append(submit);
+  const msg=document.createElement('p');msg.setAttribute('role','status');form.append(msg);
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!form.reportValidity())return;
+    const viajeros=campos.map(c=>({nombre:c.nombre.value.trim(),tipo:c.tipo.value,documento:c.doc.value.trim(),grupo:grupoDe(c)}));
+    const adultos=viajeros.filter(v=>v.grupo==='ADULTO').length+(r.titularIncluido?1:0);
+    if(adultos!==r.adultos||r.total-adultos!==r.menores){msg.textContent=detalle.textContent+' · '+t.error;msg.style.color='#a02b2b';return;}
+    const docs=viajeros.map(v=>v.documento.replace(/[^0-9a-z]/gi,'').toUpperCase());
+    if(new Set(docs).size!==docs.length){msg.textContent='Hay un número de documento repetido.';msg.style.color='#a02b2b';return;}
+    submit.disabled=true;submit.textContent=t.working;msg.textContent='';
+    try{
+      const resp=await api(null,{accion:'registrarHuespedes',token:r.token,viajeros,autoriza:check.checked});
+      if(!resp.ok)throw new Error((resp.errores||[]).join(' ')||t.error);
+      form.remove();p.textContent=t.saved+' '+t.contact;
+    }catch(err){msg.textContent=err.message||t.error;msg.style.color='#a02b2b';}
+    finally{submit.disabled=false;submit.textContent=t.submit;}
+  });
+  bloque.append(form);ficha.append(bloque);actualizar();
+}
+
 $('#consulta').addEventListener('submit', async e => {
   e.preventDefault();
   const d = {accion: 'consultar', reserva: $('#c-res').value.trim(), correo: $('#c-correo').value.trim(), documento: $('#c-doc').value.trim()};
@@ -810,7 +905,8 @@ $('#consulta').addEventListener('submit', async e => {
       <div><dt>Pagado</dt><dd>${importeReserva(x.pagado)}</dd></div>
       <div><dt>Saldo</dt><dd>${importeReserva(x.saldo)}${x.saldo > 0 && x.fechaLimiteSaldo && !x.pasada ? ` · hasta el ${fLarga(x.fechaLimiteSaldo)}` : ''}</dd></div>
       <div><dt>Garantía</dt><dd>${importeReserva(x.garantia)}, aparte, al llegar</dd></div>
-      <div><dt>Contrato</dt><dd>${datoReserva(x.contrato)}</dd></div></dl>${(x.pasada || x.saldo == null || String(x.saldo).trim() === '' || !Number.isFinite(Number(x.saldo)) || Number(x.saldo) > 0 || !(Number(x.total)>0) || !(Number(x.pagado)>=Number(x.total))) ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${encodeURIComponent(x.llegada)}&salida=${encodeURIComponent(x.salida)}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
+      <div><dt>Contrato</dt><dd>${datoReserva(x.contrato)}</dd></div></dl>${!x.guiaDisponible ? '' : `<a class="lu-btn lu-btn-sec" style="margin-top:16px" href="guia-de-llegada.html?llegada=${encodeURIComponent(x.llegada)}&salida=${encodeURIComponent(x.salida)}">Guía de llegada para compartir con el grupo</a>`}</div>`).join('');
+    Array.from(lista.querySelectorAll('.c-ficha')).forEach((f,i)=>mostrarRegistroHuespedes(f,r.reservas[i]));
   } catch (x) {
     aviso(msg, 'error', 'No pudimos consultar. Revisa tu conexión e inténtalo de nuevo.');
   } finally { boton.disabled = false; }
