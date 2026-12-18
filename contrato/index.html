@@ -65,7 +65,22 @@ input:focus,select:focus{outline:2px solid var(--lu-cielo-borde);outline-offset:
 .listo img{height:56px;width:auto;margin-bottom:18px}
 .pie{font-size:13px;color:var(--lu-suave);margin-top:28px}
 .pie a,.acepto a{color:var(--lu-cielo-texto)}
-@media (max-width:520px){.doble{grid-template-columns:1fr}.resumen{grid-template-columns:1fr 1fr}}
+input[type=text],select{box-sizing:border-box;min-width:0}
+.resumen div{min-width:0;overflow-wrap:anywhere}
+@media (max-width:520px){
+ .doble{grid-template-columns:1fr}
+ .resumen{grid-template-columns:1fr 1fr}
+ .cont{padding:24px 16px calc(48px + env(safe-area-inset-bottom,0px))}
+ .texto{max-height:none;overflow:visible;padding:14px;font-size:15px}
+ .opciones{grid-template-columns:1fr}
+}
+@media print{
+ @page{margin:18mm}
+ .cont{max-width:none;padding:0}
+ .resumen{break-inside:avoid}
+ .texto p{widows:3;orphans:3}
+ .texto .tit{break-after:avoid;page-break-after:avoid}
+}
 </style>
 </head>
 <body>
